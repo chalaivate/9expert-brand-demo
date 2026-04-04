@@ -3,8 +3,13 @@
 import { Clock, ArrowRight, Check } from "lucide-react";
 import SectionHeader from "./SectionHeader";
 import { useInView } from "@/hooks/useInView";
+import Link from "next/link";
 
-const courses = [
+const courses: {
+  title: string; category: string; categoryColor: string;
+  duration: string; price: string; badge: string | null;
+  gradient: string; href?: string;
+}[] = [
   {
     title: "Power BI Desktop for Business Analytics",
     category: "Microsoft",
@@ -36,10 +41,11 @@ const courses = [
     title: "Claude AI Agent for Business",
     category: "AI",
     categoryColor: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300",
-    duration: "1 วัน (7 ชม.)",
-    price: "฿5,900",
+    duration: "2 วัน (12 ชม.)",
+    price: "฿14,900",
     badge: "ใหม่",
     gradient: "from-9e-navy to-9e-primary",
+    href: "/course/claude-ai-agent",
   },
   {
     title: "Manus AI for Business Owner",
@@ -104,42 +110,47 @@ export default function LiveExamples() {
         <div ref={coursesRef} className={`mb-20 transition-all duration-700 ${coursesVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
           <h3 className="text-lg font-bold text-9e-navy dark:text-white mb-6">หลักสูตรแนะนำ</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {courses.map((course) => (
-              <div
-                key={course.title}
-                className="group rounded-2xl overflow-hidden bg-white dark:bg-9e-card-dark border border-9e-navy/5 dark:border-9e-border-dark hover:shadow-lg hover:-translate-y-1 transition-all duration-200"
-              >
-                <div className={`h-40 bg-gradient-to-br ${course.gradient} relative`}>
-                  {course.badge && (
-                    <span className={`absolute top-3 left-3 px-2.5 py-1 text-xs font-bold rounded-lg ${
-                      course.badge === "ยอดนิยม" ? "bg-9e-lime text-9e-navy" :
-                      course.badge === "ใหม่" ? "bg-9e-primary text-white" :
-                      "bg-white/90 text-9e-navy"
-                    }`}>
-                      {course.badge}
+            {courses.map((course) => {
+              const cardContent = (
+                <>
+                  <div className={`h-40 bg-gradient-to-br ${course.gradient} relative`}>
+                    {course.badge && (
+                      <span className={`absolute top-3 left-3 px-2.5 py-1 text-xs font-bold rounded-lg ${
+                        course.badge === "ยอดนิยม" ? "bg-9e-lime text-9e-navy" :
+                        course.badge === "ใหม่" ? "bg-9e-primary text-white" :
+                        "bg-white/90 text-9e-navy"
+                      }`}>
+                        {course.badge}
+                      </span>
+                    )}
+                  </div>
+                  <div className="p-5">
+                    <span className={`inline-block px-2.5 py-1 text-xs font-semibold rounded-lg ${course.categoryColor}`}>
+                      {course.category}
                     </span>
-                  )}
-                </div>
-                <div className="p-5">
-                  <span className={`inline-block px-2.5 py-1 text-xs font-semibold rounded-lg ${course.categoryColor}`}>
-                    {course.category}
-                  </span>
-                  <h4 className="mt-3 font-bold text-9e-navy dark:text-white text-sm leading-snug">
-                    {course.title}
-                  </h4>
-                  <div className="mt-2 flex items-center gap-1.5 text-xs text-9e-slate">
-                    <Clock size={12} />
-                    {course.duration}
+                    <h4 className="mt-3 font-bold text-9e-navy dark:text-white text-sm leading-snug">
+                      {course.title}
+                    </h4>
+                    <div className="mt-2 flex items-center gap-1.5 text-xs text-9e-slate">
+                      <Clock size={12} />
+                      {course.duration}
+                    </div>
+                    <div className="mt-4 flex items-center justify-between">
+                      <span className="text-xl font-extrabold text-9e-primary">{course.price}</span>
+                      <span className="inline-flex items-center gap-1 text-xs font-bold text-9e-primary group-hover:text-9e-bright transition-colors group-hover:gap-2">
+                        ดูรายละเอียด <ArrowRight size={14} />
+                      </span>
+                    </div>
                   </div>
-                  <div className="mt-4 flex items-center justify-between">
-                    <span className="text-xl font-extrabold text-9e-primary">{course.price}</span>
-                    <button className="inline-flex items-center gap-1 text-xs font-bold text-9e-primary hover:text-9e-bright transition-colors group-hover:gap-2">
-                      ดูรายละเอียด <ArrowRight size={14} />
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ))}
+                </>
+              );
+              const cls = "group rounded-2xl overflow-hidden bg-white dark:bg-9e-card-dark border border-9e-navy/5 dark:border-9e-border-dark hover:shadow-lg hover:-translate-y-1 transition-all duration-200 block";
+              return course.href ? (
+                <Link key={course.title} href={course.href} className={cls}>{cardContent}</Link>
+              ) : (
+                <div key={course.title} className={cls}>{cardContent}</div>
+              );
+            })}
           </div>
         </div>
 

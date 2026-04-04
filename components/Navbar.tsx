@@ -4,12 +4,14 @@ import { useState, useEffect } from "react";
 import { useTheme } from "next-themes";
 import { Sun, Moon, Menu, X } from "lucide-react";
 import Image from "next/image";
+import { useRouter, usePathname } from "next/navigation";
 
 const navLinks = [
-  { label: "หน้าแรก", href: "#hero" },
-  { label: "หลักสูตร", href: "#courses" },
-  { label: "เกี่ยวกับ", href: "#stats" },
-  { label: "ติดต่อ", href: "#footer" },
+  { label: "หน้าแรก", href: "/#hero" },
+  { label: "หลักสูตร", href: "/#courses" },
+  { label: "บทความ", href: "/articles/claude-cowork-mode" },
+  { label: "เกี่ยวกับ", href: "/#stats" },
+  { label: "ติดต่อ", href: "/#footer" },
 ];
 
 export default function Navbar() {
@@ -25,10 +27,21 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const router = useRouter();
+  const pathname = usePathname();
+
   const handleNavClick = (href: string) => {
     setMobileOpen(false);
-    const el = document.querySelector(href);
-    el?.scrollIntoView({ behavior: "smooth" });
+    if (href.startsWith("/#")) {
+      if (pathname === "/") {
+        const el = document.querySelector(href.replace("/", ""));
+        el?.scrollIntoView({ behavior: "smooth" });
+      } else {
+        router.push(href);
+      }
+    } else {
+      router.push(href);
+    }
   };
 
   return (
@@ -43,7 +56,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
           <button
-            onClick={() => handleNavClick("#hero")}
+            onClick={() => handleNavClick("/#hero")}
             className="flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-9e-primary rounded-lg"
             aria-label="กลับหน้าแรก"
           >
