@@ -11,7 +11,7 @@ const navLinks = [
   { label: "หลักสูตร", href: "/#courses" },
   { label: "บทความ", href: "/articles/claude-cowork-mode" },
   { label: "เกี่ยวกับ", href: "/#stats" },
-  { label: "ติดต่อ", href: "/#footer" },
+  { label: "ติดต่อ", href: "/contact" },
 ];
 
 export default function Navbar() {
@@ -98,6 +98,7 @@ export default function Navbar() {
 
             {/* CTA Button */}
             <button
+              onClick={() => handleNavClick("/register")}
               className="hidden sm:inline-flex items-center px-5 py-2.5 text-sm font-bold rounded-xl bg-9e-lime text-9e-navy hover:bg-9e-lime-lt active:bg-9e-lime-dk transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-9e-primary"
             >
               สมัครเรียน
@@ -128,7 +129,10 @@ export default function Navbar() {
                 {link.label}
               </button>
             ))}
-            <button className="w-full mt-2 px-5 py-3 text-sm font-bold rounded-xl bg-9e-lime text-9e-navy hover:bg-9e-lime-lt transition-colors">
+            <button
+              onClick={() => handleNavClick("/register")}
+              className="w-full mt-2 px-5 py-3 text-sm font-bold rounded-xl bg-9e-lime text-9e-navy hover:bg-9e-lime-lt transition-colors"
+            >
               สมัครเรียน
             </button>
           </div>
