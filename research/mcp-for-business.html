@@ -1,0 +1,1115 @@
+<title>MCP สำหรับธุรกิจ — คู่มือเลือกใช้กับ Claude</title>
+<style>
+:root{
+  --paper:#F5F6F3;
+  --card:#FFFFFF;
+  --ink:#151E1A;
+  --ink-2:#3D4B45;
+  --muted:#6E7D76;
+  --line:#DDE2DD;
+  --line-soft:#E9ECE8;
+  --accent:#1C6B58;
+  --accent-soft:#E4EFEA;
+  --lv1:#2E7D5B;
+  --lv2:#A9722A;
+  --lv3:#9C4230;
+  --focus:#1C6B58;
+  --bar-empty:#D3DAD5;
+  --shadow:0 1px 2px rgba(21,30,26,.05);
+
+  --f-display:Georgia,"Noto Serif Thai","Sarabun","Times New Roman",serif;
+  --f-body:"IBM Plex Sans Thai Looped","IBM Plex Sans Thai","Noto Sans Thai","Sarabun","Leelawadee UI",Thonburi,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --f-mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Courier New",monospace;
+
+  --step--1:0.8125rem;
+  --step-0:0.95rem;
+  --step-1:1.1rem;
+  --step-2:1.4rem;
+  --step-3:1.9rem;
+  --step-4:2.6rem;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1512;
+    --card:#161E1A;
+    --ink:#E7EEE9;
+    --ink-2:#BCC9C2;
+    --muted:#8B9C93;
+    --line:#2A352F;
+    --line-soft:#212B26;
+    --accent:#63C1A4;
+    --accent-soft:#1B2F28;
+    --lv1:#5FBE90;
+    --lv2:#D0A05B;
+    --lv3:#D97B63;
+    --focus:#63C1A4;
+    --bar-empty:#3A473F;
+    --shadow:0 1px 2px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1512;
+  --card:#161E1A;
+  --ink:#E7EEE9;
+  --ink-2:#BCC9C2;
+  --muted:#8B9C93;
+  --line:#2A352F;
+  --line-soft:#212B26;
+  --accent:#63C1A4;
+  --accent-soft:#1B2F28;
+  --lv1:#5FBE90;
+  --lv2:#D0A05B;
+  --lv3:#D97B63;
+  --focus:#63C1A4;
+  --bar-empty:#3A473F;
+  --shadow:0 1px 2px rgba(0,0,0,.35);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-size:var(--step-0);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{
+  outline:2px solid var(--focus);
+  outline-offset:2px;
+  border-radius:2px;
+}
+code,kbd{font-family:var(--f-mono);font-size:.85em}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* ---------- masthead ---------- */
+.masthead{border-bottom:1px solid var(--line);background:var(--card)}
+.masthead-in{
+  display:grid;gap:28px;padding:44px 0 34px;
+  grid-template-columns:minmax(0,1fr);
+}
+@media(min-width:900px){.masthead-in{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:end}}
+.eyebrow{
+  font-family:var(--f-mono);font-size:.72rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 14px;
+}
+h1{
+  font-family:var(--f-display);font-weight:400;
+  font-size:var(--step-4);line-height:1.15;margin:0 0 14px;
+  text-wrap:balance;letter-spacing:-.01em;
+}
+h1 em{font-style:italic;color:var(--accent)}
+.lede{margin:0;color:var(--ink-2);max-width:62ch;font-size:var(--step-1)}
+.counts{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.counts div{
+  flex:1 1 33%;padding:14px 16px;border-right:1px solid var(--line-soft);
+}
+.counts div:last-child{border-right:0}
+.counts b{
+  display:block;font-family:var(--f-mono);font-size:var(--step-2);
+  font-variant-numeric:tabular-nums;line-height:1.2;color:var(--ink);
+}
+.counts span{font-size:var(--step--1);color:var(--muted)}
+
+/* ---------- generic section ---------- */
+.band{padding:52px 0;border-bottom:1px solid var(--line)}
+.band-head{margin:0 0 26px}
+h2{
+  font-family:var(--f-display);font-weight:400;font-size:var(--step-3);
+  margin:0 0 8px;letter-spacing:-.01em;text-wrap:balance;
+}
+.band-head p{margin:0;color:var(--muted);max-width:66ch}
+
+.triple{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.note{
+  background:var(--card);border:1px solid var(--line);border-radius:3px;
+  padding:20px;box-shadow:var(--shadow);
+}
+.note h3{
+  font-family:var(--f-mono);font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--accent);margin:0 0 10px;font-weight:500;
+}
+.note p{margin:0;color:var(--ink-2)}
+.note p + p{margin-top:10px}
+
+pre{
+  margin:12px 0 0;padding:12px 14px;background:var(--paper);
+  border:1px solid var(--line-soft);border-radius:3px;
+  overflow-x:auto;font-family:var(--f-mono);font-size:.78rem;line-height:1.6;color:var(--ink-2);
+}
+
+/* ---------- catalog layout ---------- */
+.catalog{display:grid;gap:32px;align-items:start}
+@media(min-width:1000px){.catalog{grid-template-columns:250px minmax(0,1fr);gap:40px}}
+
+.panel{
+  background:var(--card);border:1px solid var(--line);border-radius:3px;
+  padding:18px;box-shadow:var(--shadow);
+}
+@media(min-width:1000px){.panel{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto}}
+.panel-toggle{display:none}
+@media(max-width:999px){
+  .panel-toggle{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
+    padding:10px 12px;border:1px solid var(--line);border-radius:3px;
+    background:var(--paper);color:var(--ink);font:inherit;font-size:var(--step--1);cursor:pointer;
+  }
+  .panel-toggle .state{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+  .panel[data-open="false"] .panel-body{display:none}
+  .panel-body{margin-top:16px}
+}
+.panel h3{
+  font-family:var(--f-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 10px;font-weight:500;
+}
+.panel h3 + *{margin-top:0}
+.fgroup + .fgroup{margin-top:22px;padding-top:20px;border-top:1px solid var(--line-soft)}
+
+.search{
+  width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:3px;
+  background:var(--paper);color:var(--ink);font:inherit;font-size:var(--step--1);
+}
+.search::placeholder{color:var(--muted)}
+
+.chips{display:flex;flex-direction:column;gap:5px}
+.chip{
+  display:flex;align-items:center;gap:9px;width:100%;
+  padding:7px 9px;border:1px solid transparent;border-radius:3px;
+  background:transparent;color:var(--ink-2);font:inherit;font-size:var(--step--1);
+  text-align:left;cursor:pointer;line-height:1.4;
+  transition:background .12s ease,border-color .12s ease;
+}
+.chip:hover{background:var(--paper)}
+.chip .tick{
+  flex:0 0 auto;width:13px;height:13px;border:1px solid var(--line);border-radius:2px;
+  background:var(--card);position:relative;
+}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+.chip[aria-pressed="true"] .tick{background:var(--accent);border-color:var(--accent)}
+.chip[aria-pressed="true"] .tick::after{
+  content:"";position:absolute;inset:0;margin:auto;width:4px;height:7px;
+  border:solid var(--card);border-width:0 1.5px 1.5px 0;transform:translateY(-1px) rotate(45deg);
+}
+.chip .lbl{flex:1 1 auto;min-width:0}
+.chip .num{
+  font-family:var(--f-mono);font-size:.72rem;color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.chip[aria-pressed="true"] .num{color:var(--accent)}
+
+.toggle-row{display:flex;align-items:flex-start;gap:9px;font-size:var(--step--1);color:var(--ink-2);cursor:pointer}
+.toggle-row input{margin:5px 0 0;accent-color:var(--accent)}
+
+.reset{
+  margin-top:18px;width:100%;padding:8px;border:1px solid var(--line);border-radius:3px;
+  background:transparent;color:var(--muted);font:inherit;font-size:var(--step--1);cursor:pointer;
+}
+.reset:hover{color:var(--ink);border-color:var(--muted)}
+
+/* ---------- results ---------- */
+.result-bar{
+  display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;
+  padding-bottom:14px;margin-bottom:20px;border-bottom:1px solid var(--line);
+}
+.result-bar strong{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-weight:500}
+.result-bar span{color:var(--muted);font-size:var(--step--1)}
+
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:3px;
+  padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow);
+}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.cat{
+  font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);
+}
+.card h3{
+  font-family:var(--f-display);font-weight:400;font-size:var(--step-2);
+  margin:2px 0 0;line-height:1.25;letter-spacing:-.01em;
+}
+.by{font-size:.78rem;color:var(--muted);margin:2px 0 0}
+.by .official{color:var(--accent)}
+
+.level{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:0 0 auto}
+.bars{display:flex;gap:2px}
+.bars i{width:5px;height:13px;background:var(--bar-empty);border-radius:1px;display:block}
+.lv-easy i:nth-child(-n+1){background:var(--lv1)}
+.lv-med i:nth-child(-n+2){background:var(--lv2)}
+.lv-hard i{background:var(--lv3)}
+.level small{font-size:.68rem;color:var(--muted);white-space:nowrap}
+
+.card p.desc{margin:0;color:var(--ink-2);font-size:var(--step--1)}
+.dl{margin:0;display:flex;flex-direction:column;gap:9px;border-top:1px solid var(--line-soft);padding-top:12px}
+.dl div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:baseline}
+.dl dt{
+  font-family:var(--f-mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);
+}
+.dl dd{margin:0;font-size:var(--step--1);color:var(--ink-2)}
+.ep{
+  font-family:var(--f-mono);font-size:.72rem;color:var(--ink-2);
+  background:var(--paper);border:1px solid var(--line-soft);border-radius:3px;
+  padding:7px 9px;overflow-x:auto;white-space:nowrap;
+}
+.card-foot{margin-top:auto;padding-top:4px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.card-foot a{font-size:var(--step--1);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
+.card-foot a:hover{border-bottom-style:dashed}
+.tag-demo{
+  font-family:var(--f-mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--accent);border:1px solid var(--accent);border-radius:2px;padding:2px 6px;
+}
+.empty{
+  padding:44px 20px;text-align:center;color:var(--muted);
+  border:1px dashed var(--line);border-radius:3px;
+}
+
+/* ---------- lesson plans ---------- */
+.plans{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:20px;box-shadow:var(--shadow)}
+.plan .mins{
+  font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);
+}
+.plan h3{font-family:var(--f-display);font-weight:400;font-size:var(--step-1);margin:6px 0 10px}
+.plan ol{margin:0;padding-left:1.1em;color:var(--ink-2);font-size:var(--step--1)}
+.plan li{margin-bottom:5px}
+.plan .uses{
+  margin-top:12px;padding-top:11px;border-top:1px solid var(--line-soft);
+  font-size:.76rem;color:var(--muted);
+}
+
+/* ---------- links ---------- */
+.links{display:grid;gap:0;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--card)}
+.links a{
+  display:grid;gap:2px 16px;padding:14px 18px;text-decoration:none;color:var(--ink);
+  border-bottom:1px solid var(--line-soft);
+}
+@media(min-width:700px){.links a{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:baseline}}
+.links a:last-child{border-bottom:0}
+.links a:hover{background:var(--paper)}
+.links a b{font-weight:500}
+.links a span{color:var(--muted);font-size:var(--step--1)}
+
+footer{padding:36px 0 56px;color:var(--muted);font-size:var(--step--1)}
+footer p{margin:0 0 8px;max-width:74ch}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <div>
+      <p class="eyebrow">คู่มือเลือกใช้ · ตรวจสอบข้อมูล 10 สิงหาคม 2569</p>
+      <h1>MCP ที่ธุรกิจ<em>ใช้ได้จริง</em> กับ Claude</h1>
+      <p class="lede">
+        รวม MCP Server 49 ตัวที่เชื่อมกับ Claude ได้ทันที — คัดเฉพาะตัวที่มีเจ้าของชัดเจน
+        มีเอกสารทางการ และเห็นผลลัพธ์ทางธุรกิจภายในไม่กี่นาที เหมาะกับการหยิบไปทำคลิปสาธิตหรือใช้สอนในห้องเรียน
+        เลื่อนลงไปกรองตามหมวดงานและระดับความยากในการติดตั้งได้เลย
+      </p>
+    </div>
+    <div class="counts">
+      <div><b>49</b><span>MCP Server</span></div>
+      <div><b>11</b><span>หมวดงานธุรกิจ</span></div>
+      <div><b>21</b><span>ติดตั้งง่ายระดับคลิกเดียว</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <div class="band-head">
+      <h2>MCP คืออะไร ในสามย่อหน้า</h2>
+      <p>อธิบายแบบที่ใช้เปิดคลิปหรือเปิดคาบเรียนได้เลย ไม่ต้องมีพื้นฐานเขียนโปรแกรม</p>
+    </div>
+    <div class="triple">
+      <div class="note">
+        <h3>ปลั๊กมาตรฐาน</h3>
+        <p>Model Context Protocol (MCP) คือ “ช่องเสียบมาตรฐาน” ให้ AI คุยกับระบบภายนอก ผู้ให้บริการเขียนครั้งเดียว
+          แล้วใช้ได้กับทุกเครื่องมือที่รองรับ MCP — เทียบได้กับ USB-C ของโลก AI</p>
+      </div>
+      <div class="note">
+        <h3>อ่านได้ และลงมือทำได้</h3>
+        <p>MCP Server เปิดสองอย่างให้ Claude คือ <b>ข้อมูล</b> (อ่านอีเมล ใบแจ้งหนี้ ตั๋วงาน) และ <b>เครื่องมือ</b>
+          (สร้างเอกสาร ส่งข้อความ ออกใบเสร็จ) จุดเปลี่ยนคือ AI ไม่ได้แค่ตอบ แต่ทำงานให้เสร็จในระบบจริง</p>
+      </div>
+      <div class="note">
+        <h3>สิทธิ์เท่าที่คุณให้</h3>
+        <p>เชื่อมผ่าน OAuth ทำให้ Claude เห็นเท่าที่บัญชีคุณเห็น และ Claude จะถามยืนยันก่อนลงมือทุกครั้งที่เป็นการเขียนข้อมูล
+          ควรเริ่มจากสิทธิ์อ่านอย่างเดียวก่อนเสมอเมื่อทดลองกับข้อมูลจริง</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="band-head">
+      <h2>สามวิธีเชื่อมต่อ เรียงจากง่ายไปยาก</h2>
+      <p>ตัวเลข “ระดับความยาก” บนการ์ดแต่ละใบ อ้างอิงจากสามวิธีนี้</p>
+    </div>
+    <div class="triple">
+      <div class="note">
+        <h3>▮▯▯ ง่าย — Connector สำเร็จรูป</h3>
+        <p>เปิด Claude → Settings → Connectors → เลือกจากไดเรกทอรี → กด Connect แล้วล็อกอินด้วยบัญชีที่มีอยู่
+          ไม่ต้องติดตั้งอะไรในเครื่อง ใช้ได้ทั้งบนเว็บ เดสก์ท็อป และมือถือ เหมาะที่สุดสำหรับผู้เรียนสายธุรกิจ</p>
+      </div>
+      <div class="note">
+        <h3>▮▮▯ ปานกลาง — ใส่ URL หรือ API key</h3>
+        <p>ถ้าเจ้าของบริการมี Remote MCP Server แต่ยังไม่อยู่ในไดเรกทอรี ให้เพิ่มเองด้วย URL หรือรันตัวเซิร์ฟเวอร์ในเครื่องด้วย
+          <code>npx</code> / <code>uvx</code> พร้อมใส่ API key</p>
+        <pre>claude mcp add --transport http notion https://mcp.notion.com/mcp
+
+claude mcp add filesystem -- \
+  npx -y @modelcontextprotocol/server-filesystem ~/Documents</pre>
+      </div>
+      <div class="note">
+        <h3>▮▮▮ ยาก — วางระบบเอง</h3>
+        <p>เซิร์ฟเวอร์ที่ต่อกับคลังข้อมูลหรือคลาวด์ขององค์กร ต้องมีทีมไอทีดูแลเรื่องเครือข่าย สิทธิ์เข้าถึง และการตรวจสอบย้อนหลัง
+          ไม่เหมาะจะสาธิตสด แต่เหมาะเป็นบทเรียนสำหรับกลุ่มผู้ดูแลระบบ</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="catalog">
+  <div class="wrap">
+    <div class="band-head">
+      <h2>แคตตาล็อก MCP Server</h2>
+      <p>เลือกหมวดงานและระดับความยาก ผลลัพธ์จะกรองทันที และลิงก์บนแถบที่อยู่จะจำตัวกรองไว้ ส่งต่อให้ผู้เรียนได้เลย</p>
+    </div>
+
+    <div class="catalog">
+      <aside class="panel" id="panel" data-open="true" aria-label="ตัวกรอง">
+        <button class="panel-toggle" type="button" id="panelToggle" aria-expanded="true" aria-controls="panelBody">
+          <span>ตัวกรอง</span><span class="state" id="panelState">ซ่อน</span>
+        </button>
+        <div class="panel-body" id="panelBody">
+        <div class="fgroup">
+          <h3>ค้นหา</h3>
+          <input id="q" class="search" type="search" placeholder="ชื่อ เช่น Notion, บัญชี, SEO" aria-label="ค้นหา MCP Server">
+        </div>
+
+        <div class="fgroup">
+          <h3>หมวดงานธุรกิจ</h3>
+          <div class="chips" id="catChips"></div>
+        </div>
+
+        <div class="fgroup">
+          <h3>ระดับความยากในการติดตั้ง</h3>
+          <div class="chips" id="lvlChips"></div>
+        </div>
+
+        <div class="fgroup">
+          <h3>มุมมองผู้สอน</h3>
+          <label class="toggle-row">
+            <input type="checkbox" id="demoOnly">
+            <span>เฉพาะตัวที่สาธิตสดแล้วเห็นผลทันที เหมาะถ่ายคลิป</span>
+          </label>
+        </div>
+
+        <button class="reset" id="reset" type="button">ล้างตัวกรองทั้งหมด</button>
+        </div>
+      </aside>
+
+      <div>
+        <div class="result-bar">
+          <strong id="shown">49</strong>
+          <span id="summary">แสดงทั้งหมด 49 รายการ</span>
+        </div>
+        <div class="grid" id="grid"></div>
+        <div class="empty" id="empty" hidden>ไม่พบรายการที่ตรงกับตัวกรอง ลองลดเงื่อนไขลงหรือกดล้างตัวกรอง</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="band-head">
+      <h2>สี่บทเรียนสำเร็จรูป หยิบไปถ่ายคลิปได้เลย</h2>
+      <p>แต่ละบทใช้ Server ที่ติดตั้งง่ายเป็นหลัก ความยาวประมาณ 8–12 นาทีต่อคลิป</p>
+    </div>
+    <div class="plans">
+      <article class="plan">
+        <p class="mins">บทที่ 1 · ผู้บริหาร</p>
+        <h3>ปิดงบเดือนโดยไม่เปิดโปรแกรมบัญชี</h3>
+        <ol>
+          <li>เชื่อม FlowAccount AI Connector ให้ผู้เรียนดูสด</li>
+          <li>ถามยอดขายเดือนนี้เทียบเดือนก่อน</li>
+          <li>ให้หาลูกหนี้ค้างชำระเกิน 60 วัน</li>
+          <li>สั่งร่างใบวางบิลใหม่จากรายชื่อที่ได้</li>
+          <li>สรุปเป็นข้อความสั้นส่งเข้า LINE OA</li>
+        </ol>
+        <p class="uses">ใช้: FlowAccount · LINE Messaging API</p>
+      </article>
+      <article class="plan">
+        <p class="mins">บทที่ 2 · การตลาด</p>
+        <h3>จากคีย์เวิร์ดสู่โพสต์พร้อมภาพ</h3>
+        <ol>
+          <li>ใช้ Semrush หาคีย์เวิร์ดที่คู่แข่งติดอันดับ</li>
+          <li>ให้ Firecrawl ดึงหน้าคู่แข่งมาวิเคราะห์มุมที่ยังว่าง</li>
+          <li>ร่างโครงบทความและหัวข้อคลิป</li>
+          <li>สั่ง Canva สร้างภาพประกอบจากโครงที่ได้</li>
+          <li>บันทึกทั้งหมดเป็นหน้าใหม่ใน Notion</li>
+        </ol>
+        <p class="uses">ใช้: Semrush · Firecrawl · Canva · Notion</p>
+      </article>
+      <article class="plan">
+        <p class="mins">บทที่ 3 · ปฏิบัติการ</p>
+        <h3>เช้าวันจันทร์ที่สรุปตัวเองได้</h3>
+        <ol>
+          <li>ให้สรุปอีเมลค้างในกล่องขาเข้า</li>
+          <li>ดึงประเด็นค้างจากห้องแชททีม</li>
+          <li>เทียบกับตั๋วงานที่เลยกำหนด</li>
+          <li>ให้เสนอลำดับความสำคัญของสัปดาห์</li>
+          <li>สร้างตั๋วงานใหม่และนัดประชุมติดตามผล</li>
+        </ol>
+        <p class="uses">ใช้: Google Workspace · Slack · Linear หรือ Jira</p>
+      </article>
+      <article class="plan">
+        <p class="mins">บทที่ 4 · ข้อมูล</p>
+        <h3>ถามฐานข้อมูลด้วยภาษาคน</h3>
+        <ol>
+          <li>เชื่อม Supabase หรือ MCP Toolbox กับฐานข้อมูลตัวอย่าง</li>
+          <li>ถามคำถามธุรกิจแบบไม่ต้องเขียน SQL</li>
+          <li>ให้แสดง SQL ที่ใช้จริงเพื่อสอนเรื่องความโปร่งใส</li>
+          <li>ชี้จุดที่ AI ตอบผิดเมื่อคำถามกำกวม</li>
+          <li>ปิดท้ายด้วยการตั้งสิทธิ์อ่านอย่างเดียว</li>
+        </ol>
+        <p class="uses">ใช้: Supabase · MCP Toolbox for Databases</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="band-head">
+      <h2>แหล่งอ้างอิงหลัก</h2>
+      <p>เปิดไว้ข้าง ๆ ตอนสอน เพราะรายชื่อ Connector เปลี่ยนแทบทุกสัปดาห์</p>
+    </div>
+    <div class="links">
+      <a href="https://claude.com/docs/connectors/directory" target="_blank" rel="noopener">
+        <b>Connectors Directory ของ Claude</b>
+        <span>รายชื่อทางการที่กดเชื่อมได้ในหน้าตั้งค่า ใช้เป็นแหล่งจริงเสมอ</span>
+      </a>
+      <a href="https://support.claude.com/en/articles/14503689-mcp-connectors" target="_blank" rel="noopener">
+        <b>วิธีเพิ่ม MCP Connector</b>
+        <span>ขั้นตอนเพิ่ม Connector ทั้งแบบสำเร็จรูปและแบบใส่ URL เอง</span>
+      </a>
+      <a href="https://platform.claude.com/docs/en/agents-and-tools/remote-mcp-servers" target="_blank" rel="noopener">
+        <b>Remote MCP Servers · เอกสารนักพัฒนา</b>
+        <span>สำหรับผู้เรียนที่ต้องการต่อ MCP เข้ากับ API ของตัวเอง</span>
+      </a>
+      <a href="https://github.com/modelcontextprotocol/servers" target="_blank" rel="noopener">
+        <b>Reference Servers ของ Anthropic</b>
+        <span>ซอร์สโค้ดตัวอย่างที่ใช้สอนหลักการทำงานของ MCP ได้ดีที่สุด</span>
+      </a>
+      <a href="https://github.com/mcp" target="_blank" rel="noopener">
+        <b>MCP Registry</b>
+        <span>ทะเบียนกลางที่ตรวจสอบชื่อและปลายทางจริงของแต่ละเซิร์ฟเวอร์ได้</span>
+      </a>
+      <a href="https://flowaccount.com/blog/what-is-model-context-protocol/" target="_blank" rel="noopener">
+        <b>บทความ MCP ภาษาไทย โดย FlowAccount</b>
+        <span>อธิบายแนวคิดเป็นภาษาไทย ใช้แจกผู้เรียนเป็นการบ้านก่อนเข้าคลาสได้</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>ข้อมูลในหน้านี้รวบรวมและตรวจลิงก์เมื่อ 10 สิงหาคม 2569 ระบบนิเวศ MCP เปลี่ยนเร็วมาก
+      ก่อนใช้สอนจริงควรเปิดไดเรกทอรีของ Claude ตรวจสอบชื่อและสถานะล่าสุดอีกครั้ง</p>
+    <p>ระดับความยากเป็นการประเมินจากมุมผู้ใช้ทางธุรกิจ ไม่ใช่ค่าที่ผู้ให้บริการกำหนด
+      และ “ทางการ” หมายถึงเซิร์ฟเวอร์ที่ดูแลโดยเจ้าของผลิตภัณฑ์นั้นเอง</p>
+  </div>
+</footer>
+
+<script>
+const CATS = [
+  ["core",       "พื้นฐานและการทำงานของ Claude"],
+  ["docs",       "เอกสารและคลังความรู้"],
+  ["comm",       "สื่อสารและลูกค้าสัมพันธ์"],
+  ["pm",         "บริหารงานและโปรเจกต์"],
+  ["finance",    "การเงินและบัญชี"],
+  ["gtm",        "การตลาด ขาย และคอนเทนต์"],
+  ["data",       "ข้อมูลและ BI"],
+  ["design",     "ออกแบบและมีเดีย"],
+  ["dev",        "พัฒนาระบบและไอที"],
+  ["automation", "ออโตเมชันเชื่อมทุกแอป"],
+  ["research",   "ค้นหาและวิจัยข้อมูล"]
+];
+
+const LEVELS = [
+  ["easy", "ง่าย · กดเชื่อมผ่าน Connector"],
+  ["med",  "ปานกลาง · ใส่ URL หรือ API key"],
+  ["hard", "ยาก · ต้องมีทีมไอทีวางระบบ"]
+];
+
+const LEVEL_LABEL = { easy:"ง่าย", med:"ปานกลาง", hard:"ยาก" };
+
+const SERVERS = [
+  /* ---------- พื้นฐาน ---------- */
+  { n:"Filesystem", by:"Anthropic", official:true, cat:"core", lv:"med", demo:true,
+    d:"ให้ Claude อ่านและเขียนไฟล์เฉพาะโฟลเดอร์ที่คุณอนุญาต เป็นตัวแรกที่ควรสอนเพราะเห็นขอบเขตสิทธิ์ชัดที่สุด",
+    use:"รวมไฟล์ใบเสนอราคาทั้งโฟลเดอร์เป็นสรุปเดียว หรือจัดชื่อไฟล์ให้เป็นระบบ",
+    idea:"ชี้ไปที่โฟลเดอร์เอกสารตัวอย่าง แล้วสั่งให้ตั้งชื่อไฟล์ใหม่ตามรูปแบบเดียวกันทั้งหมด",
+    ep:"npx -y @modelcontextprotocol/server-filesystem ~/Documents",
+    url:"https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem" },
+
+  { n:"Memory", by:"Anthropic", official:true, cat:"core", lv:"med", demo:true,
+    d:"ความจำระยะยาวแบบกราฟความรู้ ทำให้ Claude จำข้อมูลข้ามบทสนทนาได้",
+    use:"จำโปรไฟล์ลูกค้า เงื่อนไขสัญญา หรือศัพท์เฉพาะขององค์กร",
+    idea:"สอนข้อมูลบริษัทหนึ่งรอบ แล้วเปิดแชทใหม่ให้ตอบได้ทันที เป็นภาพจำที่ผู้เรียนชอบมาก",
+    ep:"npx -y @modelcontextprotocol/server-memory",
+    url:"https://github.com/modelcontextprotocol/servers/tree/main/src/memory" },
+
+  { n:"Sequential Thinking", by:"Anthropic", official:true, cat:"core", lv:"med", demo:false,
+    d:"บังคับให้โมเดลคิดเป็นลำดับขั้นและย้อนกลับมาทบทวนสมมติฐานได้",
+    use:"วางแผนโครงการ วิเคราะห์สาเหตุปัญหา หรือประเมินทางเลือกหลายทาง",
+    idea:"ถามโจทย์วางแผนเดียวกันสองครั้ง เปิดและปิดเซิร์ฟเวอร์ แล้วเทียบคุณภาพคำตอบ",
+    ep:"npx -y @modelcontextprotocol/server-sequential-thinking",
+    url:"https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking" },
+
+  { n:"Time", by:"Anthropic", official:true, cat:"core", lv:"med", demo:false,
+    d:"ให้เวลาปัจจุบันและแปลงเขตเวลาอย่างแม่นยำ แก้ปัญหาคลาสสิกที่โมเดลเดาวันที่ผิด",
+    use:"นัดประชุมข้ามประเทศ คำนวณกำหนดส่งงานตามเขตเวลาลูกค้า",
+    idea:"ใช้เป็นตัวอย่างสอนว่าทำไม AI ต้องพึ่งเครื่องมือภายนอกแทนการเดา",
+    ep:"uvx mcp-server-time",
+    url:"https://github.com/modelcontextprotocol/servers/tree/main/src/time" },
+
+  /* ---------- เอกสารและคลังความรู้ ---------- */
+  { n:"Notion", by:"Notion", official:true, cat:"docs", lv:"easy", demo:true,
+    d:"ค้น อ่าน สร้าง และแก้ไขหน้ากับฐานข้อมูลใน Notion ผ่านการล็อกอินครั้งเดียว",
+    use:"ทำคลังความรู้ทีม บันทึกสรุปประชุม หรือสร้างฐานข้อมูลโครงการจากบทสนทนา",
+    idea:"ถามหาข้อมูลใน workspace แล้วสั่งสร้างหน้าใหม่พร้อมตารางสรุปในคลิปเดียว",
+    ep:"https://mcp.notion.com/mcp",
+    url:"https://developers.notion.com/guides/mcp/get-started-with-mcp" },
+
+  { n:"Google Workspace", by:"Google", official:true, cat:"docs", lv:"easy", demo:true,
+    d:"เซิร์ฟเวอร์ทางการสำหรับ Gmail, Drive, Calendar และ Docs ทั้งอ่านและลงมือทำ",
+    use:"สรุปอีเมลค้าง ร่างคำตอบ ค้นไฟล์ใน Drive และจัดตารางประชุม",
+    idea:"สั่งงานเดียวจบสามระบบ — สรุปอีเมลสัปดาห์นี้ ร่างตอบสามฉบับ แล้วนัดประชุมตาม",
+    ep:"",
+    url:"https://developers.google.com/workspace/guides/configure-mcp-servers" },
+
+  { n:"Gmail MCP", by:"Google", official:true, cat:"docs", lv:"easy", demo:true,
+    d:"แยกเฉพาะส่วน Gmail สำหรับองค์กรที่อยากเปิดสิทธิ์แค่อีเมลอย่างเดียว",
+    use:"คัดกรองอีเมลลูกค้า ร่างจดหมายตอบกลับ ค้นหาข้อตกลงที่เคยคุยไว้",
+    idea:"เดโมการตั้งขอบเขตสิทธิ์ เปิดเฉพาะร่างจดหมายแต่ไม่ให้ส่งเอง",
+    ep:"",
+    url:"https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server" },
+
+  { n:"Microsoft MCP Catalog", by:"Microsoft", official:true, cat:"docs", lv:"hard", demo:false,
+    d:"รวมเซิร์ฟเวอร์ทางการของไมโครซอฟท์ทั้งชุด ครอบคลุม Microsoft 365, Azure, Dataverse และ Fabric",
+    use:"องค์กรที่ยืนอยู่บน Microsoft 365 และต้องการต่อ AI เข้ากับข้อมูลภายใน",
+    idea:"ใช้เป็นบทเรียนสำหรับผู้ดูแลระบบ ไม่เหมาะสาธิตสดเพราะต้องตั้งสิทธิ์ระดับองค์กรก่อน",
+    ep:"",
+    url:"https://github.com/microsoft/mcp" },
+
+  { n:"Microsoft 365 Release Communications", by:"Microsoft", official:true, cat:"docs", lv:"med", demo:false,
+    d:"ดึงข้อมูล Roadmap และประกาศอัปเดตของ Microsoft 365 กับ Azure เข้ามาตอบคำถามได้โดยตรง",
+    use:"ทีมไอทีวางแผนสื่อสารการเปลี่ยนแปลงฟีเจอร์ให้พนักงานล่วงหน้า",
+    idea:"ถามว่าเดือนหน้ามีอะไรเปลี่ยนใน Teams บ้าง แล้วให้ร่างประกาศภายในองค์กร",
+    ep:"",
+    url:"https://learn.microsoft.com/en-us/microsoft-365/admin/manage/mrc-mcp?view=o365-worldwide" },
+
+  { n:"Airtable", by:"Airtable", official:true, cat:"docs", lv:"easy", demo:true,
+    d:"อ่านและเขียนตารางใน Airtable base ได้โดยตรง เหมาะกับทีมที่ทำระบบเองโดยไม่เขียนโค้ด",
+    use:"ฐานข้อมูลลูกค้า สินค้าคงคลัง หรือคิวงานที่ทีมไม่ใช่ไอทีดูแลเอง",
+    idea:"สั่งเพิ่มเรกคอร์ดจากบทสนทนา แล้วให้สรุปสถิติจากตารางเดิมในคำสั่งเดียว",
+    ep:"https://mcp.airtable.com/mcp",
+    url:"https://support.airtable.com/docs/using-the-airtable-mcp-server" },
+
+  /* ---------- สื่อสาร ---------- */
+  { n:"Slack", by:"Slack", official:true, cat:"comm", lv:"easy", demo:true,
+    d:"ค้นข้อความและไฟล์ อ่านห้องแชทและเธรด ส่งข้อความ รวมถึงจัดการ Canvas",
+    use:"สรุปห้องแชทที่ตามไม่ทัน ตามหาข้อสรุปที่เคยตกลงกันไว้ หรือแจ้งเตือนอัตโนมัติ",
+    idea:"สรุปห้อง #general ย้อนหลังเจ็ดวันเป็นห้าหัวข้อ แล้วโพสต์กลับเข้าห้องทันที",
+    ep:"https://mcp.slack.com/mcp",
+    url:"https://docs.slack.dev/ai/slack-mcp-server/" },
+
+  { n:"LINE Messaging API", by:"LINE", official:true, cat:"comm", lv:"med", demo:true,
+    d:"ส่งข้อความ Flex Message และ Broadcast ผ่าน LINE Official Account พร้อมดูโควตาข้อความคงเหลือ",
+    use:"ธุรกิจไทยที่ใช้ LINE OA เป็นช่องทางหลักในการคุยกับลูกค้า",
+    idea:"ตัวเดโมที่คนไทยอินที่สุด — ให้ Claude ออกแบบ Flex Message โปรโมชันแล้วส่งเข้ามือถือตัวเองสด",
+    ep:"npx @line/line-bot-mcp-server",
+    url:"https://github.com/line/line-bot-mcp-server" },
+
+  { n:"Miro", by:"Miro", official:true, cat:"comm", lv:"easy", demo:true,
+    d:"อ่านและสร้างบอร์ด สติ๊กกี้โน้ต และไดอะแกรมบนไวท์บอร์ดออนไลน์",
+    use:"เก็บผลเวิร์กช็อประดมสมองแล้วแปลงเป็นแผนงานที่ทำต่อได้จริง",
+    idea:"ถ่ายภาพบอร์ดหลังเวิร์กช็อป ให้จัดกลุ่มไอเดียใหม่และสร้างบอร์ดสรุปให้",
+    ep:"",
+    url:"https://developers.miro.com/docs/miro-mcp" },
+
+  /* ---------- บริหารงาน ---------- */
+  { n:"Linear", by:"Linear", official:true, cat:"pm", lv:"easy", demo:true,
+    d:"จัดการ issue โปรเจกต์ รอบการทำงาน และคอมเมนต์ ผ่านเซิร์ฟเวอร์ทางการของ Linear",
+    use:"สร้างงานจากบทสนทนา สรุปความคืบหน้ารอบนี้ หรือหางานที่ค้างเกินกำหนด",
+    idea:"เล่าปัญหาลูกค้าให้ฟังหนึ่งย่อหน้า แล้วให้แตกเป็น issue พร้อมผู้รับผิดชอบ",
+    ep:"https://mcp.linear.app/mcp",
+    url:"https://linear.app/docs/mcp" },
+
+  { n:"Atlassian", by:"Atlassian", official:true, cat:"pm", lv:"easy", demo:true,
+    d:"เซิร์ฟเวอร์ทางการที่ครอบคลุม Jira, Confluence, Jira Service Management, Bitbucket และ Compass",
+    use:"องค์กรที่ใช้ Jira เป็นศูนย์กลาง ต้องการสรุปสถานะสปรินต์หรือค้นเอกสารใน Confluence",
+    idea:"ถามว่ามีงานอะไรเลยกำหนดบ้าง แล้วให้ร่างรายงานสถานะส่งผู้บริหาร",
+    ep:"https://mcp.atlassian.com/v1/sse",
+    url:"https://github.com/atlassian/atlassian-mcp-server" },
+
+  /* ---------- การเงิน ---------- */
+  { n:"FlowAccount AI Connector", by:"FlowAccount", official:true, cat:"finance", lv:"easy", demo:true,
+    d:"เชื่อมข้อมูลบัญชีจริงของธุรกิจไทยเข้ากับ Claude ทั้งใบเสนอราคา ใบกำกับภาษี ใบเสร็จ รายจ่าย และรายงานทางการเงิน",
+    use:"เอสเอ็มอีไทยที่อยากถามยอดขาย ลูกหนี้ค้างชำระ หรือสร้างเอกสารขายจากแชทโดยไม่เปิดโปรแกรม",
+    idea:"เดโมเรือธงสำหรับผู้ฟังชาวไทย — ถามหาลูกหนี้ค้างเกิน 60 วัน แล้วสั่งร่างใบวางบิลต่อทันที",
+    ep:"",
+    url:"https://flowaccount.com/blog/flowaccount-ai-connector-mcp/" },
+
+  { n:"FlowAccount MCP (โอเพนซอร์ส)", by:"ชุมชนนักพัฒนา", official:false, cat:"finance", lv:"hard", demo:false,
+    d:"เซิร์ฟเวอร์โอเพนซอร์สที่ต่อกับ FlowAccount API โดยตรง ครอบคลุมเอกสารขายและรายจ่ายแบบสร้าง อ่าน แก้ไข ลบ",
+    use:"ทีมที่อยากคุมโค้ดเองหรือดัดแปลงชุดเครื่องมือให้ตรงกับกระบวนการภายใน",
+    idea:"ใช้สอนโครงสร้างของ MCP Server ให้เห็นว่า tool หนึ่งตัวแมปกับ API endpoint อย่างไร",
+    ep:"",
+    url:"https://github.com/todsawat/FlowAccountMCP" },
+
+  { n:"Stripe", by:"Stripe", official:true, cat:"finance", lv:"easy", demo:true,
+    d:"จัดการลูกค้า สินค้า การชำระเงิน การคืนเงิน ลิงก์รับชำระ และค้นเอกสารประกอบการพัฒนา",
+    use:"ธุรกิจที่รับชำระออนไลน์ ต้องการสรุปรายได้หรือออกลิงก์จ่ายเงินให้ลูกค้าอย่างรวดเร็ว",
+    idea:"สร้างลิงก์รับชำระของคอร์สใหม่จากแชท แล้วเปิดลิงก์ให้ผู้ชมเห็นว่าใช้ได้จริง",
+    ep:"https://mcp.stripe.com",
+    url:"https://docs.stripe.com/mcp" },
+
+  /* ---------- การตลาด ขาย คอนเทนต์ ---------- */
+  { n:"HubSpot", by:"HubSpot", official:true, cat:"gtm", lv:"easy", demo:true,
+    d:"เข้าถึงข้อมูล CRM ทั้งผู้ติดต่อ ดีล ตั๋วบริการ และไปป์ไลน์การขาย ผ่านเซิร์ฟเวอร์ทางการ",
+    use:"ทีมขายสรุปไปป์ไลน์ อัปเดตดีลจากบทสนทนา หรือร่างอีเมลตามบริบทลูกค้ารายนั้น",
+    idea:"ถามว่าดีลไหนน่าจะปิดไม่ทันไตรมาสนี้ แล้วให้ร่างอีเมลติดตามทีละราย",
+    ep:"https://mcp.hubspot.com",
+    url:"https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server" },
+
+  { n:"Semrush", by:"Semrush", official:true, cat:"gtm", lv:"med", demo:true,
+    d:"เปิดข้อมูล SEO ทางการให้ AI ใช้ ทั้งคีย์เวิร์ด การวิเคราะห์โดเมน และลิงก์ย้อนกลับ",
+    use:"วางแผนคอนเทนต์จากข้อมูลจริงแทนการเดา และเทียบตำแหน่งกับคู่แข่ง",
+    idea:"ให้หาคีย์เวิร์ดที่คู่แข่งติดอันดับแต่เรายังไม่มี แล้วแปลงเป็นหัวข้อคลิปสิบเรื่อง",
+    ep:"",
+    url:"https://developer.semrush.com/api/v4/introduction/semrush-mcp/" },
+
+  { n:"vidIQ", by:"vidIQ", official:true, cat:"gtm", lv:"easy", demo:true,
+    d:"วิเคราะห์ช่องและวิดีโอบนยูทูบ ทั้งคีย์เวิร์ด คลิปที่ผลงานพุ่ง คู่แข่ง และการให้คะแนนชื่อเรื่องกับภาพปก",
+    use:"ทีมคอนเทนต์วางแผนคลิป ตั้งชื่อ และออกแบบภาพปกจากข้อมูลผู้ชมจริง",
+    idea:"เอาชื่อคลิปที่กำลังจะถ่ายไปให้คะแนน แล้วให้เสนอชื่อทางเลือกอีกห้าแบบสด ๆ",
+    ep:"",
+    url:"https://claude.com/docs/connectors/directory" },
+
+  /* ---------- ข้อมูล ---------- */
+  { n:"Supabase", by:"Supabase", official:true, cat:"data", lv:"easy", demo:true,
+    d:"จัดการโปรเจกต์ ตาราง และรันคำสั่ง SQL บนฐานข้อมูล Postgres ที่โฮสต์ให้",
+    use:"ทีมที่ต้องการถามฐานข้อมูลด้วยภาษาคน โดยยังเห็น SQL ที่ระบบใช้จริง",
+    idea:"บทเรียนถามฐานข้อมูลโดยไม่ต้องเขียน SQL พร้อมโชว์คำสั่งเบื้องหลังเพื่อสอนความโปร่งใส",
+    ep:"https://mcp.supabase.com/mcp",
+    url:"https://supabase.com/docs/guides/ai-tools/mcp" },
+
+  { n:"MCP Toolbox for Databases", by:"Google", official:true, cat:"data", lv:"med", demo:true,
+    d:"เซิร์ฟเวอร์ตัวเดียวที่ต่อได้หลายฐานข้อมูล ทั้ง PostgreSQL, MySQL, BigQuery, Spanner และอื่น ๆ",
+    use:"องค์กรที่มีฐานข้อมูลหลายชนิด แต่ไม่อยากติดตั้งเซิร์ฟเวอร์แยกทีละตัว",
+    idea:"เดโมความต่างระหว่างเปิดสิทธิ์อ่านอย่างเดียวกับเปิดสิทธิ์เขียน ให้ผู้เรียนเห็นความเสี่ยง",
+    ep:"",
+    url:"https://github.com/googleapis/mcp-toolbox" },
+
+  { n:"Snowflake", by:"Snowflake", official:true, cat:"data", lv:"hard", demo:false,
+    d:"ต่อกับคลังข้อมูล Snowflake ครอบคลุม Cortex AI การจัดการอ็อบเจ็กต์ และการสั่งงาน SQL",
+    use:"องค์กรขนาดใหญ่ที่ให้ผู้ใช้ธุรกิจถามคลังข้อมูลได้เองภายใต้สิทธิ์ที่กำหนด",
+    idea:"เหมาะเป็นบทเรียนสำหรับทีมข้อมูล ต้องเตรียม warehouse และสิทธิ์ล่วงหน้า",
+    ep:"",
+    url:"https://github.com/Snowflake-Labs/mcp" },
+
+  { n:"Tableau", by:"Tableau", official:true, cat:"data", lv:"hard", demo:false,
+    d:"ให้เอเจนต์เข้าถึงและเข้าใจข้อมูลที่อยู่ในแดชบอร์ดและแหล่งข้อมูลของ Tableau",
+    use:"องค์กรที่ลงทุนกับ Tableau แล้วอยากให้ถามตอบเป็นภาษาคนบนข้อมูลชุดเดียวกัน",
+    idea:"ใช้สอนแนวคิด semantic layer ว่าทำไม AI ตอบแม่นขึ้นเมื่อข้อมูลถูกนิยามไว้ดี",
+    ep:"",
+    url:"https://github.com/tableau/tableau-mcp" },
+
+  { n:"dbt", by:"dbt Labs", official:true, cat:"data", lv:"hard", demo:false,
+    d:"เข้าถึงเมตาดาตาของโปรเจกต์ dbt โมเดล และการสอบถามผ่าน Semantic Layer",
+    use:"ทีมวิศวกรข้อมูลที่ต้องการให้ AI เข้าใจนิยามตัวชี้วัดขององค์กร",
+    idea:"เปรียบเทียบคำตอบเมื่อถามตัวชี้วัดที่มีนิยามชัดกับที่ไม่มี",
+    ep:"",
+    url:"https://github.com/dbt-labs/dbt-mcp" },
+
+  { n:"ClickHouse", by:"ClickHouse", official:true, cat:"data", lv:"med", demo:false,
+    d:"สำรวจสคีมาและรันคิวรีวิเคราะห์บนฐานข้อมูลเชิงคอลัมน์ที่เร็วมาก",
+    use:"วิเคราะห์ล็อกหรือเหตุการณ์ปริมาณมหาศาลแบบเรียลไทม์",
+    idea:"โชว์ความเร็วของการถามข้อมูลหลายล้านแถวให้เห็นทันตาในคลิป",
+    ep:"",
+    url:"https://github.com/ClickHouse/mcp-clickhouse" },
+
+  /* ---------- ออกแบบและมีเดีย ---------- */
+  { n:"Canva", by:"Canva", official:true, cat:"design", lv:"easy", demo:true,
+    d:"สร้าง แก้ไข ค้นหา และส่งออกงานออกแบบในบัญชี Canva ของคุณโดยไม่ต้องออกจากแชท",
+    use:"ทำสไลด์ โพสต์โซเชียล หรือสื่อการตลาดตามแบรนด์ที่ตั้งไว้",
+    idea:"เล่าโจทย์โปรโมชันหนึ่งย่อหน้า แล้วให้สร้างโพสต์สามขนาดพร้อมกันในคลิปเดียว",
+    ep:"https://mcp.canva.com/mcp",
+    url:"https://www.canva.dev/docs/mcp/" },
+
+  { n:"Figma", by:"Figma", official:true, cat:"design", lv:"easy", demo:true,
+    d:"ดึงบริบทของงานออกแบบ ทั้งตัวแปร คอมโพเนนต์ และภาพหน้าจอ เข้ามาให้ AI ใช้เขียนโค้ด",
+    use:"ส่งต่อดีไซน์เป็นหน้าเว็บจริงโดยยังคงระยะห่าง สี และฟอนต์ตามระบบดีไซน์",
+    idea:"วางลิงก์เฟรมใน Figma แล้วให้สร้างหน้าเว็บที่หน้าตาตรงกันในไม่กี่นาที",
+    ep:"https://mcp.figma.com/mcp",
+    url:"https://developers.figma.com/docs/figma-mcp-server/" },
+
+  { n:"ElevenLabs", by:"ElevenLabs", official:true, cat:"design", lv:"med", demo:true,
+    d:"สร้างเสียงพูดจากข้อความ โคลนเสียง และถอดเสียงเป็นข้อความ",
+    use:"ทำเสียงบรรยายคลิปสอน หรือถอดเทปประชุมเป็นบันทึกที่ค้นหาได้",
+    idea:"เขียนสคริปต์เปิดคลิปแล้วให้แปลงเป็นเสียงบรรยายทันทีในคาบเดียว",
+    ep:"uvx elevenlabs-mcp",
+    url:"https://github.com/elevenlabs/elevenlabs-mcp" },
+
+  { n:"Hugging Face", by:"Hugging Face", official:true, cat:"design", lv:"easy", demo:true,
+    d:"ค้นหาโมเดล ชุดข้อมูล และ Spaces บนฮับ พร้อมเรียกใช้งานบางส่วนได้โดยตรง",
+    use:"ทีมที่ต้องเลือกโมเดลเฉพาะทาง เช่น แยกประเภทเอกสารหรือประมวลผลภาษาไทย",
+    idea:"ให้ค้นโมเดลภาษาไทยที่เหมาะกับงานหนึ่ง แล้วสรุปข้อดีข้อเสียเทียบกัน",
+    ep:"",
+    url:"https://huggingface.co/docs/hub/en/agents-mcp" },
+
+  /* ---------- พัฒนาระบบและไอที ---------- */
+  { n:"GitHub", by:"GitHub", official:true, cat:"dev", lv:"easy", demo:true,
+    d:"เซิร์ฟเวอร์ทางการของ GitHub ครอบคลุม repository, issue, pull request และ Actions",
+    use:"ทีมพัฒนาที่อยากให้ AI อ่านโค้ด สรุป PR หรือเปิด issue จากบทสนทนา",
+    idea:"ให้สรุปว่าสัปดาห์นี้ทีมส่งงานอะไรไปบ้าง จาก PR ที่ merge แล้ว",
+    ep:"https://api.githubcopilot.com/mcp/",
+    url:"https://github.com/github/github-mcp-server" },
+
+  { n:"Git", by:"Anthropic", official:true, cat:"dev", lv:"med", demo:false,
+    d:"อ่าน ค้นหา และจัดการ repository ที่อยู่ในเครื่องโดยไม่ต้องผ่านบริการภายนอก",
+    use:"ทีมที่ทำงานกับโค้ดในเครือข่ายปิด หรือระหว่างตรวจสอบก่อนเผยแพร่",
+    idea:"ใช้คู่กับ Filesystem เพื่อสอนว่า MCP ทำงานได้แม้ไม่มีอินเทอร์เน็ต",
+    ep:"uvx mcp-server-git",
+    url:"https://github.com/modelcontextprotocol/servers/tree/main/src/git" },
+
+  { n:"Playwright", by:"Microsoft", official:true, cat:"dev", lv:"med", demo:true,
+    d:"ให้ Claude ควบคุมเบราว์เซอร์จริง คลิก กรอกฟอร์ม และอ่านโครงสร้างหน้าเว็บ",
+    use:"ทดสอบเว็บอัตโนมัติ ดึงข้อมูลจากระบบที่ไม่มี API หรือทำงานซ้ำ ๆ บนเว็บภายใน",
+    idea:"เดโมที่ดูตื่นตาที่สุด — เปิดเบราว์เซอร์ให้ผู้ชมเห็น แล้วให้ AI กรอกฟอร์มเองสด ๆ",
+    ep:"npx -y @playwright/mcp@latest",
+    url:"https://github.com/microsoft/playwright-mcp" },
+
+  { n:"Chrome DevTools", by:"Google", official:true, cat:"dev", lv:"med", demo:true,
+    d:"เปิดเครื่องมือนักพัฒนาของ Chrome ให้ AI ตรวจ performance เครือข่าย และ console บนหน้าเว็บจริง",
+    use:"หาสาเหตุที่เว็บช้าหรือพัง โดยให้ AI อ่านผลวัดจริงแทนการเดา",
+    idea:"เอาเว็บที่โหลดช้าให้วินิจฉัย แล้วให้เสนอสิ่งที่ต้องแก้เรียงตามผลกระทบ",
+    ep:"npx -y chrome-devtools-mcp@latest",
+    url:"https://github.com/ChromeDevTools/chrome-devtools-mcp" },
+
+  { n:"Sentry", by:"Sentry", official:true, cat:"dev", lv:"easy", demo:true,
+    d:"เข้าถึงข้อผิดพลาด issue และ trace ของแอปพลิเคชันที่กำลังทำงานอยู่จริง",
+    use:"ทีมที่ต้องรู้ว่าลูกค้าเจอปัญหาอะไรอยู่ตอนนี้ และเกิดจากโค้ดส่วนไหน",
+    idea:"ถามว่ามีข้อผิดพลาดใหม่อะไรหลังปล่อยเวอร์ชันล่าสุด แล้วให้เสนอแนวทางแก้",
+    ep:"https://mcp.sentry.dev/mcp",
+    url:"https://github.com/getsentry/sentry-mcp" },
+
+  { n:"Vercel", by:"Vercel", official:true, cat:"dev", lv:"easy", demo:true,
+    d:"จัดการโปรเจกต์ ดูล็อกการ deploy และสอบถามข้อมูล Web Analytics",
+    use:"ทีมที่ deploy เว็บบน Vercel และอยากตรวจสอบปัญหาหลังปล่อยได้เร็ว",
+    idea:"ให้หาสาเหตุที่ build ล้มเหลวจากล็อก แล้วอธิบายเป็นภาษาคน",
+    ep:"https://mcp.vercel.com",
+    url:"https://vercel.com/docs/agent-resources/vercel-mcp" },
+
+  { n:"Cloudflare", by:"Cloudflare", official:true, cat:"dev", lv:"med", demo:false,
+    d:"ชุดเซิร์ฟเวอร์หลายตัวแยกตามหน้าที่ ทั้งเอกสาร การสังเกตการณ์ ข้อมูล Radar และการเรนเดอร์เบราว์เซอร์",
+    use:"ทีมโครงสร้างพื้นฐานที่ดูแลโดเมน ความปลอดภัย และประสิทธิภาพเว็บ",
+    idea:"ใช้ Radar ถามแนวโน้มทราฟฟิกอินเทอร์เน็ตของไทย เป็นเดโมข้อมูลเปิดที่ไม่ต้องใช้บัญชีองค์กร",
+    ep:"https://docs.mcp.cloudflare.com/mcp",
+    url:"https://github.com/cloudflare/mcp-server-cloudflare" },
+
+  { n:"AWS MCP Servers", by:"AWS", official:true, cat:"dev", lv:"hard", demo:false,
+    d:"ชุดเซิร์ฟเวอร์ทางการของ AWS ครอบคลุมงานสถาปัตยกรรม ค่าใช้จ่าย และบริการหลักหลายสิบตัว",
+    use:"องค์กรที่ระบบอยู่บน AWS และต้องการให้ AI ช่วยออกแบบหรือตรวจสอบทรัพยากร",
+    idea:"เหมาะสอนกลุ่มผู้ดูแลระบบ ควรใช้บัญชีทดสอบและจำกัดสิทธิ์ให้อ่านอย่างเดียว",
+    ep:"",
+    url:"https://github.com/awslabs/mcp" },
+
+  { n:"Terraform", by:"HashiCorp", official:true, cat:"dev", lv:"hard", demo:false,
+    d:"ต่อกับระบบนิเวศ Terraform ทั้ง Registry และเวิร์กสเปซบน HCP Terraform",
+    use:"ทีมที่จัดการโครงสร้างพื้นฐานเป็นโค้ด และอยากให้ AI ช่วยร่างหรืออธิบายแผน",
+    idea:"ให้อธิบายผลของ terraform plan เป็นภาษาคนก่อนอนุมัติ เป็นบทเรียนเรื่องความปลอดภัย",
+    ep:"",
+    url:"https://github.com/hashicorp/terraform-mcp-server" },
+
+  { n:"Grafana", by:"Grafana Labs", official:true, cat:"dev", lv:"hard", demo:false,
+    d:"เข้าถึงแดชบอร์ด แหล่งข้อมูล และการแจ้งเตือนในระบบเฝ้าระวังของ Grafana",
+    use:"ทีมปฏิบัติการที่ต้องวินิจฉัยเหตุขัดข้องจากกราฟและการแจ้งเตือนจำนวนมาก",
+    idea:"จำลองเหตุระบบล่ม แล้วให้ไล่หาสาเหตุจากแดชบอร์ดให้ดูเป็นขั้นตอน",
+    ep:"",
+    url:"https://github.com/grafana/mcp-grafana" },
+
+  /* ---------- ออโตเมชัน ---------- */
+  { n:"Zapier MCP", by:"Zapier", official:true, cat:"automation", lv:"easy", demo:true,
+    d:"ปลายทางเดียวที่เปิดประตูไปยังแอปกว่าเก้าพันตัวและแอ็กชันกว่าสี่หมื่นแบบ",
+    use:"ธุรกิจที่ไม่มีทีมพัฒนา แต่ต้องเชื่อมหลายระบบเข้าด้วยกันให้ได้เร็วที่สุด",
+    idea:"ทางลัดสำหรับสอน — เลือกแอปที่ผู้เรียนใช้จริงในห้อง แล้วต่อให้ดูภายในห้านาที",
+    ep:"https://mcp.zapier.com/api/v1/connect",
+    url:"https://docs.zapier.com/mcp/home" },
+
+  { n:"n8n", by:"n8n", official:true, cat:"automation", lv:"med", demo:true,
+    d:"ให้ Claude เรียกใช้เวิร์กโฟลว์ที่สร้างไว้ใน n8n ได้โดยตรง",
+    use:"องค์กรที่วางระบบอัตโนมัติเองและอยากให้ AI เป็นหน้าบ้านสั่งงาน",
+    idea:"สร้างเวิร์กโฟลว์ง่าย ๆ ในคลิป แล้วสั่งจากแชทให้เห็นว่าเชื่อมกันจริง",
+    ep:"",
+    url:"https://docs.n8n.io/connect/connect-to-n8n-mcp-server" },
+
+  { n:"Make", by:"Make", official:true, cat:"automation", lv:"med", demo:false,
+    d:"เปิดสถานการณ์อัตโนมัติที่สร้างไว้ใน Make ให้ AI เรียกใช้เป็นเครื่องมือ",
+    use:"ทีมที่ใช้ Make อยู่แล้วและต้องการเพิ่มหน้าบ้านแบบสนทนา",
+    idea:"เทียบให้เห็นความต่างระหว่างสั่งงานผ่านแชทกับกดปุ่มในระบบเดิม",
+    ep:"",
+    url:"https://www.make.com/en/blog/model-context-protocol-mcp-server" },
+
+  /* ---------- ค้นหาและวิจัย ---------- */
+  { n:"Fetch", by:"Anthropic", official:true, cat:"research", lv:"med", demo:true,
+    d:"ดึงหน้าเว็บมาแปลงเป็นข้อความที่โมเดลอ่านเข้าใจ เป็นตัวอย่างที่เล็กและเข้าใจง่ายที่สุด",
+    use:"อ่านประกาศราชการ ข่าวอุตสาหกรรม หรือหน้าเว็บคู่แข่งมาสรุป",
+    idea:"วางลิงก์ข่าวหนึ่งชิ้น แล้วให้สรุปเป็นโพสต์สามบรรทัดพร้อมมุมที่ธุรกิจได้ประโยชน์",
+    ep:"uvx mcp-server-fetch",
+    url:"https://github.com/modelcontextprotocol/servers/tree/main/src/fetch" },
+
+  { n:"Firecrawl", by:"Firecrawl", official:true, cat:"research", lv:"med", demo:true,
+    d:"เก็บข้อมูลเว็บทั้งไซต์ ค้นหา และแปลงเป็นข้อความสะอาดพร้อมป้อนให้โมเดล",
+    use:"วิจัยตลาด เก็บราคาคู่แข่ง หรือรวบรวมรีวิวสินค้าเป็นชุดข้อมูล",
+    idea:"เก็บหน้าคอร์สของคู่แข่งทั้งเว็บ แล้วให้สรุปช่องว่างที่เรายังไม่มีหลักสูตร",
+    ep:"npx -y firecrawl-mcp",
+    url:"https://github.com/firecrawl/firecrawl-mcp-server" },
+
+  { n:"Exa", by:"Exa", official:true, cat:"research", lv:"med", demo:true,
+    d:"ค้นหาเว็บเชิงความหมายที่ออกแบบมาให้ AI ใช้ ได้ผลลัพธ์ตรงเจตนามากกว่าคำค้นตรงตัว",
+    use:"หางานวิจัย ข่าวเฉพาะทาง หรือบริษัทที่มีลักษณะคล้ายกัน",
+    idea:"เทียบผลค้นหาแบบคำค้นธรรมดากับแบบเชิงความหมายให้ผู้เรียนเห็นความต่าง",
+    ep:"npx -y exa-mcp-server",
+    url:"https://github.com/exa-labs/exa-mcp-server" },
+
+  { n:"Apify", by:"Apify", official:true, cat:"research", lv:"med", demo:true,
+    d:"เรียกใช้ Actor สำเร็จรูปหลายพันตัวสำหรับเก็บข้อมูลเว็บและงานอัตโนมัติ",
+    use:"เก็บข้อมูลโซเชียล แผนที่ร้านค้า หรือประกาศงาน มาวิเคราะห์ต่อ",
+    idea:"เก็บรีวิวร้านคู่แข่งจากแผนที่ แล้วให้จัดกลุ่มคำชมกับคำติเป็นตาราง",
+    ep:"",
+    url:"https://docs.apify.com/integrations/mcp" },
+
+  { n:"Google Developer Knowledge", by:"Google", official:true, cat:"research", lv:"easy", demo:false,
+    d:"ค้นเอกสารสำหรับนักพัฒนาของ Google ได้ตรงจากแหล่งจริง ลดปัญหาโมเดลตอบจากความจำเก่า",
+    use:"ทีมที่ทำงานกับ Google Cloud, Android หรือ Workspace API",
+    idea:"ใช้สอนเรื่องข้อมูลล้าสมัย — ถามฟีเจอร์ใหม่โดยเปิดและปิดเซิร์ฟเวอร์แล้วเทียบคำตอบ",
+    ep:"",
+    url:"https://developers.google.com/knowledge/mcp" }
+];
+
+/* ---------- state ---------- */
+const catName = Object.fromEntries(CATS);
+const state = { cats:new Set(), lvls:new Set(), q:"", demoOnly:false };
+
+const $ = id => document.getElementById(id);
+const grid = $("grid"), empty = $("empty");
+
+function matchesExceptCat(s){
+  return (!state.lvls.size || state.lvls.has(s.lv))
+    && (!state.demoOnly || s.demo)
+    && matchesQuery(s);
+}
+function matchesExceptLvl(s){
+  return (!state.cats.size || state.cats.has(s.cat))
+    && (!state.demoOnly || s.demo)
+    && matchesQuery(s);
+}
+function matchesQuery(s){
+  if(!state.q) return true;
+  const hay = (s.n+" "+s.by+" "+s.d+" "+s.use+" "+s.idea+" "+catName[s.cat]).toLowerCase();
+  return hay.includes(state.q);
+}
+function matchesAll(s){
+  return (!state.cats.size || state.cats.has(s.cat))
+    && (!state.lvls.size || state.lvls.has(s.lv))
+    && (!state.demoOnly || s.demo)
+    && matchesQuery(s);
+}
+
+/* ---------- chips ---------- */
+function buildChips(host, items, key){
+  host.innerHTML = "";
+  items.forEach(([id,label])=>{
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.dataset.id = id;
+    b.setAttribute("aria-pressed","false");
+    b.innerHTML = '<span class="tick" aria-hidden="true"></span><span class="lbl"></span><span class="num"></span>';
+    b.querySelector(".lbl").textContent = label;
+    b.addEventListener("click", ()=>{
+      const set = state[key];
+      set.has(id) ? set.delete(id) : set.add(id);
+      render();
+    });
+    host.appendChild(b);
+  });
+}
+
+function syncChips(host, key, counter){
+  host.querySelectorAll(".chip").forEach(b=>{
+    const id = b.dataset.id;
+    b.setAttribute("aria-pressed", state[key].has(id) ? "true" : "false");
+    b.querySelector(".num").textContent = counter(id);
+  });
+}
+
+/* ---------- cards ---------- */
+function levelClass(lv){ return lv==="easy" ? "lv-easy" : lv==="med" ? "lv-med" : "lv-hard"; }
+
+function card(s){
+  const el = document.createElement("article");
+  el.className = "card";
+
+  const top = document.createElement("div");
+  top.className = "card-top";
+
+  const head = document.createElement("div");
+  const cat = document.createElement("p");
+  cat.className = "cat"; cat.textContent = catName[s.cat];
+  const h = document.createElement("h3"); h.textContent = s.n;
+  const by = document.createElement("p"); by.className = "by";
+  by.innerHTML = s.official
+    ? 'ดูแลโดย ' + esc(s.by) + ' · <span class="official">ทางการ</span>'
+    : 'ดูแลโดย ' + esc(s.by) + ' · ชุมชน';
+  head.append(cat, h, by);
+
+  const lvl = document.createElement("div");
+  lvl.className = "level";
+  lvl.innerHTML = '<span class="bars ' + levelClass(s.lv) + '" aria-hidden="true"><i></i><i></i><i></i></span><small></small>';
+  lvl.querySelector("small").textContent = LEVEL_LABEL[s.lv];
+  lvl.querySelector(".bars").setAttribute("role","img");
+  lvl.querySelector(".bars").setAttribute("aria-label","ระดับความยาก " + LEVEL_LABEL[s.lv]);
+
+  top.append(head, lvl);
+
+  const desc = document.createElement("p");
+  desc.className = "desc"; desc.textContent = s.d;
+
+  const dl = document.createElement("dl");
+  dl.className = "dl";
+  dl.appendChild(row("ใช้ทำ", s.use));
+  dl.appendChild(row("ไอเดียเดโม", s.idea));
+
+  el.append(top, desc, dl);
+
+  if(s.ep){
+    const ep = document.createElement("div");
+    ep.className = "ep"; ep.textContent = s.ep;
+    el.appendChild(ep);
+  }
+
+  const foot = document.createElement("div");
+  foot.className = "card-foot";
+  const a = document.createElement("a");
+  a.href = s.url; a.target = "_blank"; a.rel = "noopener";
+  a.textContent = "เอกสารทางการ";
+  foot.appendChild(a);
+  if(s.demo){
+    const t = document.createElement("span");
+    t.className = "tag-demo"; t.textContent = "เดโมเห็นผลไว";
+    foot.appendChild(t);
+  }
+  el.appendChild(foot);
+  return el;
+}
+
+function row(label, value){
+  const d = document.createElement("div");
+  const dt = document.createElement("dt"); dt.textContent = label;
+  const dd = document.createElement("dd"); dd.textContent = value;
+  d.append(dt, dd);
+  return d;
+}
+
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+/* ---------- render ---------- */
+function render(){
+  const list = SERVERS.filter(matchesAll);
+
+  grid.innerHTML = "";
+  list.forEach(s => grid.appendChild(card(s)));
+  empty.hidden = list.length > 0;
+
+  $("shown").textContent = list.length;
+  const parts = [];
+  if(state.cats.size) parts.push(state.cats.size + " หมวด");
+  if(state.lvls.size) parts.push(state.lvls.size + " ระดับความยาก");
+  if(state.demoOnly)  parts.push("เฉพาะตัวที่เดโมเห็นผลไว");
+  if(state.q)         parts.push('คำค้น “' + state.q + '”');
+  $("summary").textContent = parts.length
+    ? "จาก " + SERVERS.length + " รายการ · กรองด้วย " + parts.join(" · ")
+    : "แสดงทั้งหมด " + SERVERS.length + " รายการ";
+
+  syncChips($("catChips"), "cats", id => SERVERS.filter(s => s.cat===id && matchesExceptCat(s)).length);
+  syncChips($("lvlChips"), "lvls", id => SERVERS.filter(s => s.lv===id  && matchesExceptLvl(s)).length);
+
+  writeHash();
+}
+
+/* ---------- shareable filters ---------- */
+let muteHash = false;
+function writeHash(){
+  if(muteHash) return;
+  const p = new URLSearchParams();
+  if(state.cats.size) p.set("cat", [...state.cats].join(","));
+  if(state.lvls.size) p.set("lv",  [...state.lvls].join(","));
+  if(state.demoOnly)  p.set("demo","1");
+  if(state.q)         p.set("q", state.q);
+  const h = p.toString();
+  history.replaceState(null, "", h ? "#" + h : location.pathname + location.search);
+}
+function readHash(){
+  const p = new URLSearchParams(location.hash.slice(1));
+  const valid = { cat:new Set(CATS.map(c=>c[0])), lv:new Set(LEVELS.map(l=>l[0])) };
+  (p.get("cat")||"").split(",").filter(v=>valid.cat.has(v)).forEach(v=>state.cats.add(v));
+  (p.get("lv") ||"").split(",").filter(v=>valid.lv.has(v)).forEach(v=>state.lvls.add(v));
+  state.demoOnly = p.get("demo")==="1";
+  state.q = (p.get("q")||"").toLowerCase();
+  $("demoOnly").checked = state.demoOnly;
+  $("q").value = p.get("q") || "";
+}
+
+/* ---------- wire up ---------- */
+buildChips($("catChips"), CATS, "cats");
+buildChips($("lvlChips"), LEVELS, "lvls");
+
+$("q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); render(); });
+$("demoOnly").addEventListener("change", e => { state.demoOnly = e.target.checked; render(); });
+$("reset").addEventListener("click", ()=>{
+  state.cats.clear(); state.lvls.clear();
+  state.q = ""; state.demoOnly = false;
+  $("q").value = ""; $("demoOnly").checked = false;
+  render();
+});
+
+/* filter panel opens with the page on desktop, stays tucked away on small screens */
+const wide = window.matchMedia("(min-width:1000px)");
+const panel = $("panel"), panelToggle = $("panelToggle"), panelState = $("panelState");
+function setPanel(open){
+  panel.dataset.open = open ? "true" : "false";
+  panelToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  panelState.textContent = open ? "ซ่อน" : "แสดง";
+}
+setPanel(wide.matches);
+wide.addEventListener("change", e => setPanel(e.matches));
+panelToggle.addEventListener("click", () => setPanel(panel.dataset.open !== "true"));
+
+muteHash = true; readHash(); muteHash = false;
+render();
+</script>
