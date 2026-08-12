@@ -2,8 +2,8 @@
 <style>
 :root{
   --ground:#F8FAFD; --surface:#FFFFFF; --surface-2:#EEF4FC;
-  --ink:#0D1B2A; --ink-2:#42546A; --ink-3:#7F8B9A;
-  --rule:#DCE6F2; --blue:#2486FF; --blue-deep:#005CFF; --sky:#48B0FF;
+  --ink:#0D1B2A; --ink-2:#42546A; --ink-3:#67748A;
+  --rule:#DCE6F2; --th-bg:#005CFF; --blue:#2486FF; --blue-deep:#005CFF; --sky:#48B0FF;
   --lime:#D4F73F; --lime-dk:#B8D930;
   --navy:#0D1B2A; --navy-2:#132638; --on-navy:#F8FAFD; --on-navy-2:#93A4B8;
   --shadow:0 1px 2px rgba(13,27,42,.04), 0 8px 26px rgba(13,27,42,.06);
@@ -12,7 +12,7 @@
   :root:not([data-theme="light"]){
     --ground:#0B1622; --surface:#132638; --surface-2:#18304a;
     --ink:#F0F5FB; --ink-2:#AFC0D3; --ink-3:#8296AC;
-    --rule:#22384F; --blue:#5AA6FF; --blue-deep:#3B8FFF; --sky:#6EC0FF;
+    --rule:#22384F; --th-bg:#16457E; --blue:#5AA6FF; --blue-deep:#3B8FFF; --sky:#6EC0FF;
     --navy:#050E17; --navy-2:#0F2233; --on-navy:#F0F5FB; --on-navy-2:#8FA3B8;
     --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 26px rgba(0,0,0,.35);
   }
@@ -20,7 +20,7 @@
 :root[data-theme="dark"]{
   --ground:#0B1622; --surface:#132638; --surface-2:#18304a;
   --ink:#F0F5FB; --ink-2:#AFC0D3; --ink-3:#8296AC;
-  --rule:#22384F; --blue:#5AA6FF; --blue-deep:#3B8FFF; --sky:#6EC0FF;
+  --rule:#22384F; --th-bg:#16457E; --blue:#5AA6FF; --blue-deep:#3B8FFF; --sky:#6EC0FF;
   --navy:#050E17; --navy-2:#0F2233; --on-navy:#F0F5FB; --on-navy-2:#8FA3B8;
   --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 26px rgba(0,0,0,.35);
 }
@@ -57,7 +57,7 @@ main{padding:44px 0 20px}
   box-shadow:var(--shadow); margin-bottom:28px; overflow:hidden}
 .ehead{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:baseline;
   padding:20px 26px 0}
-.edate{font-size:12.5px; font-weight:700; color:var(--blue); letter-spacing:.04em}
+.edate{font-size:12.5px; font-weight:700; color:var(--blue-deep); letter-spacing:.04em}
 .erung{font-size:11.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
   background:var(--surface-2); color:var(--ink-2); padding:3px 10px; border-radius:999px}
 .ebody{padding:10px 26px 26px}
