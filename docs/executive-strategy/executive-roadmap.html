@@ -1,0 +1,867 @@
+<title>The Judgment Gap</title>
+<style>
+:root{
+  --ground:#F8FAFD; --surface:#FFFFFF; --surface-2:#EEF4FC;
+  --ink:#0D1B2A; --ink-2:#42546A; --ink-3:#7F8B9A;
+  --rule:#DCE6F2; --rule-2:#C6D6E8;
+  --blue:#2486FF; --blue-deep:#005CFF; --sky:#48B0FF;
+  --lime:#D4F73F; --lime-dk:#B8D930;
+  --navy:#0D1B2A; --navy-2:#132638; --on-navy:#F8FAFD; --on-navy-2:#93A4B8;
+  --shadow:0 1px 2px rgba(13,27,42,.04), 0 8px 28px rgba(13,27,42,.06);
+  --maxw:74ch;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#0B1622; --surface:#132638; --surface-2:#18304a;
+    --ink:#F0F5FB; --ink-2:#AFC0D3; --ink-3:#8296AC;
+    --rule:#22384F; --rule-2:#2E4B69;
+    --blue:#5AA6FF; --blue-deep:#3B8FFF; --sky:#6EC0FF;
+    --navy:#050E17; --navy-2:#0F2233; --on-navy:#F0F5FB; --on-navy-2:#8FA3B8;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 28px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0B1622; --surface:#132638; --surface-2:#18304a;
+  --ink:#F0F5FB; --ink-2:#AFC0D3; --ink-3:#8296AC;
+  --rule:#22384F; --rule-2:#2E4B69;
+  --blue:#5AA6FF; --blue-deep:#3B8FFF; --sky:#6EC0FF;
+  --navy:#050E17; --navy-2:#0F2233; --on-navy:#F0F5FB; --on-navy-2:#8FA3B8;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 28px rgba(0,0,0,.35);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:"LINE Seed Sans TH","Noto Sans Thai","IBM Plex Sans Thai",Sarabun,
+    -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  font-size:16px; line-height:1.72; -webkit-font-smoothing:antialiased;
+}
+.mono{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  font-variant-numeric:tabular-nums; letter-spacing:.02em}
+
+/* ---------- shell ---------- */
+.wrap{max-width:1180px; margin:0 auto; padding:0 24px}
+.col{max-width:var(--maxw)}
+main{display:block}
+section{padding:64px 0; border-top:1px solid var(--rule)}
+section:first-of-type{border-top:0}
+
+/* ---------- type ---------- */
+h1,h2,h3,h4{text-wrap:balance; line-height:1.18; margin:0}
+h1{font-size:clamp(38px,7vw,64px); font-weight:800; letter-spacing:-.03em}
+h2{font-size:clamp(25px,3.6vw,34px); font-weight:800; letter-spacing:-.02em}
+h3{font-size:19px; font-weight:700; letter-spacing:-.01em}
+h4{font-size:15px; font-weight:700}
+p{margin:0 0 1.05em}
+.lede{font-size:clamp(17px,2.1vw,20px); line-height:1.65; color:var(--ink-2)}
+.eyebrow{font-size:11.5px; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-3); margin:0 0 14px}
+.snum{display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.16em;
+  color:var(--blue); margin-bottom:10px}
+.sub{color:var(--ink-2)}
+.small{font-size:14px; line-height:1.6}
+strong{font-weight:700; color:var(--ink)}
+em{font-style:normal; background:linear-gradient(transparent 62%, rgba(212,247,63,.55) 62%);
+  padding:0 1px}
+:root[data-theme="dark"] em, :root:not([data-theme="light"]) em{
+  background:linear-gradient(transparent 62%, rgba(212,247,63,.28) 62%)}
+a{color:var(--blue-deep); text-decoration-thickness:1px; text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue); outline-offset:3px; border-radius:4px}
+
+/* ---------- hero ---------- */
+.hero{background:var(--navy); color:var(--on-navy); padding:84px 0 72px; border-top:0;
+  position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; inset:auto 0 0 0; height:5px;
+  background:linear-gradient(90deg,var(--lime) 0 22%, var(--blue) 22% 100%)}
+.hero .eyebrow{color:var(--lime)}
+.hero h1{color:#fff}
+.hero .lede{color:var(--on-navy-2); max-width:62ch; margin-top:22px}
+.herometa{display:flex; flex-wrap:wrap; gap:10px; margin-top:32px}
+.chip{font-size:12.5px; font-weight:600; padding:6px 13px; border-radius:999px;
+  border:1px solid rgba(255,255,255,.2); color:var(--on-navy-2)}
+.chip.on{background:var(--lime); color:#0D1B2A; border-color:var(--lime)}
+
+/* ---------- primitives ---------- */
+.card{background:var(--surface); border:1px solid var(--rule); border-radius:14px;
+  padding:22px 24px; box-shadow:var(--shadow)}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:820px){.g2,.g3{grid-template-columns:1fr}}
+
+.rail{border-left:3px solid var(--lime); padding:2px 0 2px 18px; margin:26px 0}
+.rail .small{color:var(--ink-2)}
+
+/* ---------- signal band ---------- */
+.band{background:var(--navy-2); color:var(--on-navy); border-radius:16px; padding:8px 4px;
+  margin:28px 0 8px}
+.stats{display:grid; grid-template-columns:repeat(3,1fr)}
+@media(max-width:820px){.stats{grid-template-columns:1fr}}
+.stat{padding:22px 24px; border-right:1px solid rgba(255,255,255,.09)}
+.stat:nth-child(3n){border-right:0}
+@media(max-width:820px){.stat{border-right:0; border-bottom:1px solid rgba(255,255,255,.09)}
+  .stat:last-child{border-bottom:0}}
+.stat b{display:block; font-size:38px; font-weight:800; line-height:1; letter-spacing:-.03em;
+  color:var(--lime); font-variant-numeric:tabular-nums}
+.stat .lbl{display:block; margin-top:10px; font-size:14px; font-weight:600; color:#fff; line-height:1.45}
+.stat .src{display:block; margin-top:6px; font-size:12px; color:var(--on-navy-2); line-height:1.5}
+
+/* ---------- positioning matrix ---------- */
+.mtx{display:grid; grid-template-columns:auto 1fr 1fr; grid-template-rows:auto auto auto;
+  gap:10px; margin:26px 0 10px; align-items:stretch}
+.mtx .axl{writing-mode:vertical-rl; transform:rotate(180deg); font-size:11.5px; font-weight:700;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3);
+  display:flex; align-items:center; justify-content:center; grid-row:1 / span 2}
+.mtx .axb{grid-column:2 / span 2; text-align:center; font-size:11.5px; font-weight:700;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3)}
+.q{border:1px solid var(--rule); border-radius:12px; padding:16px 18px; background:var(--surface)}
+.q h4{margin-bottom:5px}
+.q p{margin:0; font-size:13.5px; line-height:1.55; color:var(--ink-3)}
+.q.you{background:var(--navy); border-color:var(--navy); color:#fff}
+.q.you h4{color:var(--lime)} .q.you p{color:var(--on-navy-2)}
+.q.you .tag{display:inline-block; font-size:11px; font-weight:700; letter-spacing:.1em;
+  text-transform:uppercase; background:var(--lime); color:#0D1B2A; padding:3px 9px;
+  border-radius:999px; margin-bottom:9px}
+@media(max-width:820px){.mtx{grid-template-columns:1fr}
+  .mtx .axl{writing-mode:horizontal-tb; transform:none; grid-row:auto; justify-content:flex-start}
+  .mtx .axb{grid-column:1}}
+
+/* ---------- ladder ---------- */
+.ladder{margin:28px 0 10px; display:flex; flex-direction:column-reverse; gap:10px}
+.rung{display:grid; grid-template-columns:64px 1fr; gap:18px; align-items:start;
+  border:1px solid var(--rule); border-radius:12px; background:var(--surface); padding:16px 20px;
+  position:relative}
+.rung .lv{font-size:11px; font-weight:700; letter-spacing:.12em; color:var(--ink-3);
+  text-transform:uppercase}
+.rung .lv b{display:block; font-size:30px; font-weight:800; color:var(--blue); letter-spacing:-.03em;
+  line-height:1; margin-top:3px; font-variant-numeric:tabular-nums}
+.rung h4{margin-bottom:4px}
+.rung p{margin:0; font-size:14px; line-height:1.6; color:var(--ink-2)}
+.rung .ask{display:block; margin-top:9px; font-size:13px; color:var(--ink-3); font-style:italic}
+.rung.here{border-color:var(--lime-dk); border-width:1px; box-shadow:inset 4px 0 0 var(--lime)}
+.rung.here .lv b{color:var(--ink)}
+.rung.top{background:var(--navy); border-color:var(--navy)}
+.rung.top h4{color:var(--lime)} .rung.top p{color:var(--on-navy-2)}
+.rung.top .lv{color:var(--on-navy-2)} .rung.top .lv b{color:#fff}
+.rung.top .ask{color:var(--on-navy-2)}
+@media(max-width:600px){.rung{grid-template-columns:1fr; gap:8px}
+  .rung .lv b{display:inline-block; margin:0 0 0 8px; font-size:22px}}
+
+/* ---------- run of show ---------- */
+.ros{margin:26px 0 0; border-top:1px solid var(--rule)}
+.slot{display:grid; grid-template-columns:104px 1fr; gap:24px; padding:20px 0;
+  border-bottom:1px solid var(--rule)}
+.slot .t{font-size:13.5px; font-weight:700; color:var(--ink); padding-top:2px}
+.slot .t span{display:block; font-weight:400; font-size:12.5px; color:var(--ink-3); margin-top:2px}
+.slot h4{margin-bottom:6px}
+.slot p{margin:0 0 .5em; font-size:14.5px; line-height:1.65; color:var(--ink-2)}
+.slot ul{margin:.4em 0 0; padding-left:1.1em}
+.slot li{font-size:14px; line-height:1.6; color:var(--ink-2); margin-bottom:5px}
+.moment{display:inline-flex; align-items:center; gap:7px; font-size:11px; font-weight:700;
+  letter-spacing:.1em; text-transform:uppercase; background:var(--lime); color:#0D1B2A;
+  padding:3px 10px; border-radius:999px; margin-bottom:9px}
+.slot.brk{opacity:.62}
+.slot.brk h4{font-weight:600; font-size:15px}
+@media(max-width:600px){.slot{grid-template-columns:1fr; gap:6px}}
+
+/* ---------- learning agenda ---------- */
+.dom{border:1px solid var(--rule); border-radius:12px; background:var(--surface); padding:20px 22px}
+.dom .k{font-size:11.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--blue); margin-bottom:8px}
+.dom h4{margin-bottom:8px; font-size:17px}
+.dom p{margin:0 0 .8em; font-size:14px; line-height:1.65; color:var(--ink-2)}
+.dom dl{margin:14px 0 0; padding-top:13px; border-top:1px solid var(--rule);
+  display:grid; grid-template-columns:auto 1fr; gap:5px 14px; font-size:13px}
+.dom dt{color:var(--ink-3); font-weight:600; white-space:nowrap}
+.dom dd{margin:0; color:var(--ink-2)}
+
+/* ---------- steps / phases ---------- */
+.phase{display:grid; grid-template-columns:132px 1fr; gap:24px; padding:22px 0;
+  border-bottom:1px solid var(--rule)}
+.phase:last-child{border-bottom:0}
+.phase .p{font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-3)}
+.phase .p b{display:block; font-size:16px; letter-spacing:-.01em; color:var(--ink);
+  text-transform:none; margin-top:4px}
+.phase ul{margin:0; padding-left:1.1em}
+.phase li{font-size:14.5px; line-height:1.62; color:var(--ink-2); margin-bottom:6px}
+@media(max-width:600px){.phase{grid-template-columns:1fr; gap:8px}}
+
+/* ---------- tables ---------- */
+.tw{overflow-x:auto; margin:22px 0; border:1px solid var(--rule); border-radius:12px}
+table{border-collapse:collapse; width:100%; min-width:520px; font-size:14px; background:var(--surface)}
+th{background:var(--blue); color:#fff; text-align:left; font-weight:700; padding:11px 16px;
+  font-size:13.5px; white-space:nowrap}
+td{padding:11px 16px; border-top:1px solid var(--rule); color:var(--ink-2); vertical-align:top}
+td:first-child{color:var(--ink); font-weight:600}
+tbody tr:nth-child(even) td{background:var(--surface-2)}
+
+/* ---------- email spec ---------- */
+.spec{background:var(--navy); color:var(--on-navy); border-radius:16px; padding:28px 30px; margin:26px 0 0}
+.spec h3{color:#fff; margin-bottom:4px}
+.spec>p{color:var(--on-navy-2); font-size:14.5px}
+.speclist{list-style:none; margin:20px 0 0; padding:0; display:grid; gap:12px}
+.speclist li{display:grid; grid-template-columns:26px 1fr; gap:14px; align-items:start}
+.speclist .n{font-size:12px; font-weight:700; color:var(--lime); padding-top:3px;
+  font-variant-numeric:tabular-nums}
+.speclist b{color:#fff; display:block; font-size:14.5px}
+.speclist span{color:var(--on-navy-2); font-size:13.5px; line-height:1.6}
+
+/* ---------- footer ---------- */
+footer{background:var(--navy); color:var(--on-navy-2); padding:52px 0 60px; margin-top:0}
+footer h3{color:#fff; font-size:16px; margin-bottom:14px}
+footer ol{margin:0; padding-left:1.2em; font-size:13px; line-height:1.75; columns:2; column-gap:38px}
+@media(max-width:760px){footer ol{columns:1}}
+footer li{margin-bottom:5px; break-inside:avoid}
+footer a{color:var(--sky)}
+.sig{margin-top:34px; padding-top:22px; border-top:1px solid rgba(255,255,255,.12);
+  font-size:13px; display:flex; flex-wrap:wrap; gap:8px 20px; justify-content:space-between}
+.sig b{color:#fff}
+</style>
+
+<header class="hero">
+  <div class="wrap col">
+    <p class="eyebrow">9Expert Training · Executive Knowledge Expansion</p>
+    <h1>The Judgment Gap</h1>
+    <p class="lede">
+      องค์กรไม่ได้ล้มเหลวเรื่อง AI เพราะเครื่องมือไม่เก่งพอ แต่ล้มเหลวเพราะ<em>ไม่มีใครเขียนคำว่า “ดี” ออกมาเป็นเกณฑ์</em>
+      — และนั่นคืองานของผู้บริหาร ไม่ใช่งานของโมเดล นี่คือแผนย้ายจุดยืนจาก “ผู้สอนเครื่องมือที่เก่งที่สุดในไทย”
+      ไปสู่ “คนที่ห้องบอร์ดเรียกไปถาม” ภายใน 18 เดือน
+    </p>
+    <div class="herometa">
+      <span class="chip on">Thought Leader / Keynote</span>
+      <span class="chip on">Executive AI Advisor</span>
+      <span class="chip">กลุ่มเป้าหมาย: C-Suite / บอร์ด</span>
+      <span class="chip">ชิ้นแรก: Signature Seminar 1 วัน</span>
+      <span class="chip mono">11 ส.ค. 2569</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section>
+  <div class="wrap col">
+    <p class="snum">00 — ข้อสรุปหน้าเดียว</p>
+    <h2>สินทรัพย์ที่อาจารย์มีอยู่แล้วแต่ยังไม่ได้ขาย</h2>
+    <p class="lede" style="margin-top:16px">
+      ตลาด executive AI ในไทยตอนนี้เต็มไปด้วยคนสองแบบ: ที่ปรึกษากลยุทธ์ที่พูดเรื่อง transformation ได้สวยแต่ไม่เคยต่อ data pipeline
+      กับเทรนเนอร์เครื่องมือที่ทำได้ทุกอย่างแต่เล่าเป็นภาษาห้องบอร์ดไม่ได้
+      อาจารย์เป็นคนกลุ่มที่สามที่หายากมาก — และหลักฐานไม่ได้อยู่ที่ประกาศนียบัตร แต่อยู่ที่ระบบที่อาจารย์ใช้บริหาร 9Expert อยู่ทุกวัน
+    </p>
+    <div class="rail">
+      <p class="small" style="margin:0">
+        <strong>ข้อได้เปรียบที่ลอกไม่ได้:</strong> อาจารย์มี dashboard ยอดขายจาก FlowAccount ย้อนหลังตั้งแต่ปี 2023,
+        ระบบติดตามการจองอบรมรายห้องรายวัน, ระบบสรุปการลงทะเบียนจากอีเมลอัตโนมัติ และ pipeline ทำความสะอาดข้อมูลด้วย AI
+        ที่ออกแบบมาให้ประหยัด token — <strong>ทั้งหมดนี้อาจารย์สร้างเอง ใช้จริง และตัดสินใจธุรกิจจากมันจริง</strong>
+        นี่คือสิ่งที่วิทยากร AI 99% บนเวทีไทยไม่มี และเป็นวัตถุดิบของ keynote ที่เลียนแบบไม่ได้
+      </p>
+    </div>
+    <div class="grid g2" style="margin-top:26px">
+      <div class="card">
+        <h4>สิ่งที่ต้องหยุดทำ</h4>
+        <p class="small sub" style="margin:8px 0 0">
+          หยุดขายตัวเองด้วยรายชื่อเครื่องมือ ทุกครั้งที่แนะนำตัวว่า “สอน Power BI, Power Automate, Copilot Studio”
+          ห้องบอร์ดจะจัดอาจารย์เข้าช่อง “ผู้ขายการอบรม” ทันที และงบที่อนุมัติจะมาจากกระเป๋า HR ไม่ใช่กระเป๋ากลยุทธ์
+        </p>
+      </div>
+      <div class="card">
+        <h4>สิ่งที่ต้องเริ่มทำ</h4>
+        <p class="small sub" style="margin:8px 0 0">
+          เริ่มขายด้วย <strong>ปัญหาที่บอร์ดกลัว</strong> — “ทำไมโครงการ AI ของเราถึงไม่เคยขึ้น production”
+          แล้วค่อยเผยว่าอาจารย์รู้คำตอบเพราะเคยลงมือทำเองทุกชั้น ตั้งแต่ต่อข้อมูลจนถึงวัดผล
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="col">
+      <p class="snum">01 — สัญญาณตลาด</p>
+      <h2>ทำไมหน้าต่างนี้เปิดอยู่ตอนนี้ และจะไม่เปิดนาน</h2>
+      <p class="sub" style="margin-top:14px">
+        ตัวเลขชุดนี้ไม่ได้มีไว้ใส่สไลด์ให้ดูน่าเชื่อถือ แต่มีไว้เป็น “โครงกระดูก” ของ keynote —
+        แต่ละตัวคือประโยคเปิดที่ทำให้ผู้บริหารในห้องนิ่งไปสองวินาที
+      </p>
+    </div>
+
+    <div class="band">
+      <div class="stats">
+        <div class="stat">
+          <b>88%</b>
+          <span class="lbl">ของโครงการนำร่อง AI agent ไม่เคยขึ้นใช้งานจริง</span>
+          <span class="src">Gartner / IDC, 2026 · และ Gartner คาดว่ากว่า 40% ของโครงการ agentic AI จะถูกยกเลิกภายในปี 2027</span>
+        </div>
+        <div class="stat">
+          <b>41%</b>
+          <span class="lbl">ของความล้มเหลวมาจาก “ไม่มีเกณฑ์วัดความสำเร็จ”</span>
+          <span class="src">Forrester · อีก 33% จากการเข้าไม่ถึงข้อมูล/เครื่องมือ และ 26% จากการไม่มีระบบประเมินต่อเนื่อง</span>
+        </div>
+        <div class="stat">
+          <b>29%</b>
+          <span class="lbl">ของผู้บริหารเท่านั้นที่วัด ROI ของ AI ได้อย่างมั่นใจ</span>
+          <span class="src">แม้ 79% จะบอกว่าเห็นผลิตภาพเพิ่มขึ้นแล้วก็ตาม — ช่องว่างนี้คือสินค้าของอาจารย์</span>
+        </div>
+        <div class="stat">
+          <b>19%</b>
+          <span class="lbl">ของผู้ใช้ AI อยู่ใน Frontier Zone จริง ๆ</span>
+          <span class="src">Microsoft Work Trend Index 2026 · อีก 50% ค้างอยู่โซนกลาง และ 10% อยู่ในภาวะ “blocked agency”</span>
+        </div>
+        <div class="stat">
+          <b>32%</b>
+          <span class="lbl">ของแรงงานไทยเป็น Frontier Professionals — นำภูมิภาค</span>
+          <span class="src">แต่องค์กรไทยตามไม่ทัน · นี่คือช่องว่างระหว่าง “คนพร้อม” กับ “ระบบไม่พร้อม” ที่อาจารย์เข้าไปยืนได้พอดี</span>
+        </div>
+        <div class="stat">
+          <b>80,000</b>
+          <span class="lbl">คือจำนวนบุคลากร AI ที่ไทยยังขาด</span>
+          <span class="src">พร้อมกับ 56% ของกำลังแรงงานที่ต้อง reskill · MHESI เปิดตัวดัชนี TARI และ 5 กระทรวงเดินแผน THAILAND²</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="grid g2" style="margin-top:26px">
+        <div class="card">
+          <h4>แรงผลักฝั่งกำกับดูแล</h4>
+          <p class="small sub" style="margin:8px 0 0">
+            ISO/IEC 42001 กลายเป็นมาตรฐาน AI governance โดยพฤตินัย คิว audit ยาวเกิน 6 เดือน และเริ่มถูกใส่เป็นเงื่อนไขจัดซื้อ
+            ในกลุ่มการเงินและสุขภาพ — ทำครบแล้วครอบคลุมเอกสาร EU AI Act สำหรับระบบความเสี่ยงสูงได้ราว 70%
+            ฝั่งไทย SET บังคับใช้เกณฑ์เปิดเผยข้อมูลชุดใหม่ตั้งแต่ 1 ก.ค. 2569 และ NACD ออกคู่มือ
+            <em>Director Essentials: Implementing AI Governance</em> เมื่อ ก.ค. 2569
+          </p>
+        </div>
+        <div class="card">
+          <h4>แรงผลักฝั่งงบประมาณ</h4>
+          <p class="small sub" style="margin:8px 0 0">
+            คาดว่า 60% ของ Fortune 100 จะตั้งตำแหน่งดูแล AI governance ภายในปี 2026 · BCG พบว่าโครงการ AI
+            ที่ไม่สอดคล้องกับเป้าธุรกิจกินงบเกินไป 30–40% เพราะต้อง re-scope ซ้ำ ๆ ·
+            เวลาถึงจุดคุ้มทุนกลางอยู่ที่ 5.1 เดือน แต่ 22% ของงานที่ deploy แล้วยังติดลบเมื่อครบ 12 เดือน
+          </p>
+        </div>
+      </div>
+      <p class="small sub" style="margin-top:20px">
+        <strong>อ่านสัญญาณรวม:</strong> ปี 2569–2570 คือช่วงที่องค์กรไทยเปลี่ยนจากคำถาม “AI ทำอะไรได้บ้าง”
+        (คำถามที่อาจารย์ตอบมา 10 ปี) ไปเป็น “แล้วเราจะรู้ได้ยังไงว่ามันคุ้ม และใครรับผิดชอบถ้ามันพลาด”
+        คนที่ตอบคำถามชุดหลังได้ก่อน จะเป็นคนที่ถูกเชิญเข้าห้องบอร์ด ส่วนคนที่ตอบชุดแรกจะยังอยู่ในห้องอบรมชั้นสอง
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap col">
+    <p class="snum">02 — จุดยืน</p>
+    <h2>ช่องที่ว่างอยู่ และมีอาจารย์คนเดียวที่เข้าได้จริง</h2>
+    <p class="sub" style="margin-top:14px">
+      แกนตั้งคือ “พูดภาษาผู้บริหารได้แค่ไหน” แกนนอนคือ “ลงมือทำจริงได้ลึกแค่ไหน”
+      ตลาดไทยมีคนอยู่เต็มสามช่อง แต่ช่องขวาบนแทบว่าง เพราะมันต้องใช้เวลาสิบปีในการสร้างและซื้อลัดไม่ได้
+    </p>
+
+    <div class="mtx">
+      <div class="axl">ภาษาผู้บริหาร →</div>
+      <div class="q">
+        <h4>ที่ปรึกษากลยุทธ์ / บริษัทที่ปรึกษา</h4>
+        <p>เข้าห้องบอร์ดได้ พูดเรื่อง transformation คล่อง แต่เวลาถูกถามว่า “แล้วข้อมูลจริงหน้าตายังไง” มักตอบด้วยสไลด์ ไม่ใช่ระบบ</p>
+      </div>
+      <div class="q you">
+        <span class="tag">จุดยืนของอาจารย์</span>
+        <h4>Practitioner-Advisor</h4>
+        <p>เล่าเป็นภาษาเงินและความเสี่ยงได้ และเปิดหน้าจอทำให้ดูสดได้ในประโยคถัดไป — ความน่าเชื่อถือมาจากการ “ทำให้ดู” ไม่ใช่ “อ้างอิงงานวิจัย”</p>
+      </div>
+      <div class="q">
+        <h4>อาจารย์มหาวิทยาลัย / นักวิชาการ</h4>
+        <p>มีกรอบคิดและงานวิจัยรองรับ แต่มักขาดข้อมูลปฏิบัติการจริงของธุรกิจที่รันอยู่จริง จึงยกตัวอย่างได้แต่เคสต่างประเทศ</p>
+      </div>
+      <div class="q">
+        <h4>เทรนเนอร์เครื่องมือ / ผู้เชี่ยวชาญผลิตภัณฑ์</h4>
+        <p>ทำได้ทุกอย่าง ลึกกว่าใคร แต่ถูกจัดหมวดเป็น “ค่าใช้จ่ายฝึกอบรม” และไม่เคยถูกถามความเห็นตอนวางงบลงทุน</p>
+      </div>
+      <div class="axb">ความลึกในการลงมือทำ →</div>
+    </div>
+
+    <h3 style="margin-top:34px">ประโยคแนะนำตัวใหม่ที่ต้องใช้ให้ติดปาก</h3>
+    <div class="rail">
+      <p class="small" style="margin:0 0 10px">
+        <strong>เดิม:</strong> “ผมเป็น Microsoft MVP สอน Power BI, Power Automate, Power Apps, Copilot Studio และ M365 Copilot ครับ”
+      </p>
+      <p class="small" style="margin:0">
+        <strong>ใหม่:</strong> “ผมช่วยผู้บริหารตอบคำถามที่ตอบยากที่สุดเรื่อง AI — <em>เรารู้ได้อย่างไรว่ามันได้ผล
+        และใครรับผิดชอบเมื่อมันพลาด</em> ผมตอบได้เพราะผมสร้างระบบพวกนี้เองและใช้บริหารบริษัทตัวเองอยู่ทุกวัน
+        และผมเป็น Microsoft MVP มา 9 สมัย”
+      </p>
+    </div>
+    <p class="small sub">
+      สังเกตว่า MVP ย้ายไปอยู่ท้ายประโยค — ไม่ได้ลดค่า แต่เปลี่ยนหน้าที่จาก “สิ่งที่ขาย” เป็น “สิ่งที่ยืนยัน”
+      ในห้องบอร์ด เครดิตที่มาก่อนคำถามจะถูกมองว่าเป็นการขาย เครดิตที่มาหลังคำตอบจะถูกมองว่าเป็นหลักฐาน
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap col">
+    <p class="snum">03 — ทรัพย์สินทางปัญญา</p>
+    <h2>สามชิ้นที่ต้องเป็นของอาจารย์ ไม่ใช่ของ Microsoft</h2>
+    <p class="sub" style="margin-top:14px">
+      Thought leader ไม่ได้วัดกันที่พูดเก่ง แต่วัดกันที่ <strong>มีเฟรมเวิร์กที่คนอื่นหยิบไปใช้แล้วอ้างชื่อเจ้าของ</strong>
+      ตอนนี้อาจารย์ถ่ายทอดกรอบคิดของ Microsoft ได้ดีมาก ก้าวต่อไปคือต้องมีกรอบคิดของตัวเองที่ Microsoft ก็อยากอ้างถึง
+    </p>
+
+    <h3 style="margin-top:32px">ชิ้นที่ 1 — บันไดปัญญาที่เป็นขององค์กร (The Owned Intelligence Ladder)</h3>
+    <p class="small sub">
+      ต่อยอดจากแนวคิด “Owned Intelligence” ของ Microsoft Work Trend Index 2026 แต่แปลงเป็นบันไดวินิจฉัย 5 ขั้นที่ประเมินได้จริง
+      ความคมของมันอยู่ที่ประโยคเดียว: <em>องค์กรส่วนใหญ่จ่ายเงินอยู่ที่ขั้น 1 แต่รายงานบอร์ดเหมือนอยู่ขั้น 5</em>
+    </p>
+
+    <div class="ladder">
+      <div class="rung top">
+        <div class="lv">ขั้น<b>5</b></div>
+        <div>
+          <h4>สินทรัพย์ที่ทบต้น — Compounding Asset</h4>
+          <p>ชัยชนะเล็ก ๆ ของทีมหนึ่งถูกจับเป็นมาตรฐานและขยายทั้งองค์กรโดยอัตโนมัติ ความรู้ขององค์กรโตเร็วกว่าที่คู่แข่งลอกได้ — นี่คือจุดที่ AI กลายเป็นคูเมือง ไม่ใช่ค่าใช้จ่าย</p>
+          <span class="ask">คำถามวินิจฉัย: เดือนที่แล้วมีวิธีทำงานของทีมไหนถูกยกระดับเป็นมาตรฐานกลางบ้าง</span>
+        </div>
+      </div>
+      <div class="rung">
+        <div class="lv">ขั้น<b>4</b></div>
+        <div>
+          <h4>วงจรประเมิน — Evaluation Loop</h4>
+          <p>มีคนที่ถูกระบุชื่อทำหน้าที่รีวิวผลงานของ AI มีตัวชี้วัดที่ผูกกับผลธุรกิจ และมีคนที่มีอำนาจสั่งแก้หรือสั่งหยุด</p>
+          <span class="ask">คำถามวินิจฉัย: ถ้า agent ตัวหนึ่งเริ่มให้คำตอบผิด ใครจะรู้ก่อน และรู้ภายในกี่วัน</span>
+        </div>
+      </div>
+      <div class="rung">
+        <div class="lv">ขั้น<b>3</b></div>
+        <div>
+          <h4>ถอดวิจารณญาณเป็นเกณฑ์ — Judgment Encoding</h4>
+          <p>คำว่า “งานที่ดี” ถูกเขียนออกมาเป็นเกณฑ์ที่ตรวจได้ ไม่ใช่ความรู้สึกในหัวหัวหน้า — <strong>นี่คือขั้นที่องค์กร 90% ตกและเป็นต้นตอของสถิติ 41% ที่ Forrester ชี้</strong></p>
+          <span class="ask">คำถามวินิจฉัย: เอาเกณฑ์ตัดสินว่างานชิ้นนี้ผ่านหรือไม่ผ่านมาให้ดูหน่อยได้ไหม</span>
+        </div>
+      </div>
+      <div class="rung here">
+        <div class="lv">ขั้น<b>2</b></div>
+        <div>
+          <h4>ถอดงานเป็นกระบวนการ — Workflow Capture</h4>
+          <p>งานที่เคยอยู่ในหัวคนถูกถอดเป็นขั้นตอนที่ส่งต่อได้และให้ระบบทำแทนได้บางส่วน องค์กรที่ลงทุน Power Automate อย่างจริงจังจะอยู่ตรงนี้</p>
+          <span class="ask">คำถามวินิจฉัย: ถ้าคนคนนั้นลาออกพรุ่งนี้ กระบวนการยังเดินได้ไหม</span>
+        </div>
+      </div>
+      <div class="rung here">
+        <div class="lv">ขั้น<b>1</b></div>
+        <div>
+          <h4>ใช้เครื่องมือเป็น — Tool Fluency</h4>
+          <p>พนักงานใช้ Copilot / Power BI / Excel ได้คล่อง ประหยัดเวลาส่วนตัวได้จริง แต่ผลลัพธ์ยังกระจัดกระจายอยู่ในเครื่องแต่ละคน <strong>องค์กรไทยส่วนใหญ่จ่ายค่า license อยู่ที่ขั้นนี้</strong></p>
+          <span class="ask">คำถามวินิจฉัย: เวลาที่ประหยัดได้ไปโผล่ในตัวเลขไหนของบริษัท</span>
+        </div>
+      </div>
+    </div>
+    <p class="small sub" style="margin-top:16px">
+      บันไดนี้ทำงานสองหน้าที่พร้อมกัน — เป็นเครื่องมือวินิจฉัยให้ลูกค้า และเป็นคำอธิบายว่าทำไมหลักสูตรเดิมทั้งหมดของ 9Expert
+      ยังจำเป็น (มันคือขั้น 1–2) เพียงแต่ต้องมีขั้น 3–5 มาต่อ ซึ่งเป็นของใหม่ที่อาจารย์ขายได้ในราคาคนละระดับ
+    </p>
+
+    <h3 style="margin-top:38px">ชิ้นที่ 2 — สามคำถามของห้องบอร์ด (The Boardroom Three)</h3>
+    <p class="small sub">
+      เอกสารเข้าบอร์ดหนึ่งหน้าที่ NACD แนะนำคือ: ระบบไหนขึ้นใช้งานจริงแล้ว มันขยับ KPI ตัวไหน และใครเป็นเจ้าของ
+      ผมเสนอให้อาจารย์แปลงเป็นชุดคำถามสามข้อที่จำง่ายและใช้เปิดประชุมได้ทันที
+    </p>
+    <div class="tw">
+      <table>
+        <thead><tr><th>คำถาม</th><th>สิ่งที่มันเปิดโปง</th><th>สิ่งที่ต้องมีเป็นคำตอบ</th></tr></thead>
+        <tbody>
+          <tr><td>ใครรีวิวผลงานของ AI</td><td>ถ้าตอบไม่ได้ แปลว่าไม่มีใครรับผิดชอบคุณภาพ</td><td>ชื่อคน ไม่ใช่ชื่อฝ่าย พร้อมรอบการรีวิว</td></tr>
+          <tr><td>ใครมีอำนาจแก้กระบวนการที่ AI ทำอยู่</td><td>ถ้าตอบว่าฝ่าย IT แปลว่าธุรกิจไม่ได้เป็นเจ้าของ</td><td>สิทธิ์ตัดสินใจที่เขียนไว้ชัด และเงื่อนไขสั่งหยุด</td></tr>
+          <tr><td>ชัยชนะเล็ก ๆ ถูกขยายทั้งองค์กรอย่างไร</td><td>ถ้าตอบไม่ได้ แปลว่ากำลังจ่ายเงินซ้ำเรื่องเดิมทุกแผนก</td><td>กลไกเก็บและกระจายมาตรฐาน ไม่ใช่กลุ่มไลน์</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:34px">ชิ้นที่ 3 — ดัชนีวัดความพร้อม (Owned Intelligence Index)</h3>
+    <p class="small sub">
+      แบบประเมิน 12 ข้อที่ให้คะแนนองค์กรบนบันได 5 ขั้น ทำเป็นระบบออนไลน์ให้กรอกก่อนเข้าสัมมนา
+      แล้วฉายผลรวมของทั้งห้องขึ้นจอในนาทีแรก — <strong>อาจารย์มีความสามารถสร้างแพลตฟอร์มประเมินอยู่แล้ว จึงไม่ต้องลงทุนใหม่</strong>
+      ดัชนีนี้คือสิ่งที่เปลี่ยนอาจารย์จาก “วิทยากร” เป็น “เจ้าของข้อมูลตลาด” เพราะเมื่อเก็บครบ 300–500 องค์กร
+      อาจารย์จะมีงานวิจัยของตัวเองที่สื่อและรัฐอยากอ้างถึง และไม่มีใครในไทยมี
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="col">
+      <p class="snum">04 — ผลิตภัณฑ์ชิ้นแรก</p>
+      <h2>Signature Seminar หนึ่งวัน สำหรับ C-Suite และกรรมการ</h2>
+      <p class="sub" style="margin-top:14px">
+        หลักการออกแบบมีสองข้อ: ผู้บริหารไม่ทนฟังบรรยายเกิน 25 นาทีโดยไม่มีอะไรให้ทำ
+        และทุกคนต้องกลับออกไปพร้อม “ของ” ที่ใช้ได้ในสัปดาห์หน้า ไม่ใช่แรงบันดาลใจที่หมดอายุตอนขับรถกลับบ้าน
+        ผมออกแบบไว้ให้มี <strong>โมเมนต์ที่ออกแบบมาให้เกิดผลทางอารมณ์ 4 จุด</strong> กระจายตลอดวัน
+      </p>
+      <div class="grid g3" style="margin-top:24px">
+        <div class="card"><h4 style="font-size:14px">ชื่อที่เสนอ (เลือก 1)</h4>
+          <p class="small sub" style="margin:8px 0 0">1. <strong>The Judgment Gap — ช่องว่างที่ AI แทนไม่ได้</strong><br>
+          2. <strong>Owned Intelligence: ปัญญาที่ลอกไม่ได้</strong><br>
+          3. <strong>บอร์ดถามอะไร เมื่อ AI ตอบได้ทุกอย่าง</strong></p></div>
+        <div class="card"><h4 style="font-size:14px">ขนาดห้อง</h4>
+          <p class="small sub" style="margin:8px 0 0">25–40 คนสำหรับรุ่น public ราคาสูง (ต้องได้คุยกันจริง) หรือ 60–120 คนสำหรับรุ่นที่องค์กรจ้างจัดให้ผู้บริหารทั้งกลุ่ม</p></div>
+        <div class="card"><h4 style="font-size:14px">สิ่งที่ผู้เข้าร่วมถือกลับ</h4>
+          <p class="small sub" style="margin:8px 0 0">รายงานคะแนนองค์กรตัวเอง · เอกสารเข้าบอร์ด 1 หน้าที่เขียนเสร็จในห้อง · Value case 1 หน้า · เส้นแดงที่ห้ามข้าม</p></div>
+      </div>
+    </div>
+
+    <div class="col">
+    <div class="ros">
+      <div class="slot">
+        <div class="t">08:30<span>ก่อนเริ่ม</span></div>
+        <div>
+          <span class="moment">โมเมนต์ 1</span>
+          <h4>คะแนนของห้องนี้</h4>
+          <p>ทุกคนทำแบบประเมิน Owned Intelligence Index 12 ข้อล่วงหน้าตั้งแต่ตอนลงทะเบียน พอถึงเวลาเปิด จอฉายผลรวมของทั้งห้องแบบไม่ระบุชื่อ
+          พร้อมประโยคเดียวว่า “ค่าเฉลี่ยของห้องนี้อยู่ที่ขั้น 1.7 จาก 5 — และทุกท่านรายงานบอร์ดว่าอยู่ขั้นไหนครับ”</p>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="t">09:00<span>30 นาที</span></div>
+        <div>
+          <h4>เปิด — ปัญหาไม่ได้อยู่ที่ AI</h4>
+          <p>วางตัวเลข 88% ที่ไม่ขึ้น production และ 41% ที่ล้มเพราะไม่มีเกณฑ์วัด แล้วพลิกเป็นข้อสรุปที่ผู้บริหารรู้สึกว่าโดนตัวเอง:
+          ความล้มเหลวของ AI เกือบทั้งหมดคือความล้มเหลวของการบริหารที่มาแสดงตัวช้า</p>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="t">09:30<span>45 นาที</span></div>
+        <div>
+          <span class="moment">โมเมนต์ 2</span>
+          <h4>ผ่าสด — เปิดข้อมูลจริงของ 9Expert บนเวที</h4>
+          <p>อาจารย์เปิดข้อมูลยอดขายและการจองอบรมจริงของบริษัทตัวเอง แล้วให้ AI วิเคราะห์สดต่อหน้าห้อง
+          จุดสำคัญไม่ใช่การโชว์ว่ามันเก่ง แต่คือ <strong>การตั้งใจให้ห้องเห็นตอนที่มันตอบผิดหรือตอบคลุมเครือด้วย</strong>
+          แล้วหยุดตรงนั้นเพื่อชี้ว่า “ตรงนี้คือจุดที่ต้องมีคนตัดสินใจ และนั่นคืองานของท่าน”</p>
+          <ul>
+            <li>ไม่มีวิทยากรคนไหนในไทยกล้าเปิดงบและข้อมูลลูกค้าจริงของตัวเองบนเวที — นี่คือความได้เปรียบที่ลอกไม่ได้</li>
+            <li>เตรียมชุดข้อมูลที่ปิดบังชื่อลูกค้าไว้ล่วงหน้า และซ้อมจุดที่ AI มักพลาดให้แม่น</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="slot brk"><div class="t">10:15<span>15 นาที</span></div><div><h4>พัก</h4></div></div>
+
+      <div class="slot">
+        <div class="t">10:30<span>60 นาที</span></div>
+        <div>
+          <h4>บันได 5 ขั้น และองค์กรของท่านอยู่ตรงไหน</h4>
+          <p>สอนบันไดทีละขั้นพร้อมคำถามวินิจฉัย แล้วให้แต่ละโต๊ะถกกันและปักหมุดองค์กรตัวเองลงบนบันไดที่ติดผนัง
+          จบด้วยการเดินดูว่าทั้งห้องกระจุกอยู่ตรงไหน — ภาพจำที่ได้คือหมุดเกือบทั้งหมดกองอยู่ขั้น 1–2</p>
+        </div>
+      </div>
+
+      <div class="slot brk"><div class="t">11:30<span>60 นาที</span></div><div><h4>พักกลางวัน</h4></div></div>
+
+      <div class="slot">
+        <div class="t">12:30<span>75 นาที</span></div>
+        <div>
+          <span class="moment">โมเมนต์ 3</span>
+          <h4>ลงมือเขียนเอกสารเข้าบอร์ดหนึ่งหน้า</h4>
+          <p>ให้แต่ละคนหยิบโครงการ AI ที่องค์กรตัวเองทำอยู่จริงมาหนึ่งโครงการ แล้วเขียนเอกสารหนึ่งหน้าที่ตอบสามคำถามให้ครบ
+          บวก KPI ที่มันขยับ และชื่อคนที่รับผิดชอบ</p>
+          <ul>
+            <li>บทเรียนที่แท้จริงคือ <strong>คนส่วนใหญ่จะเขียนไม่จบ</strong> เพราะไม่รู้ว่าใครเป็นเจ้าของ — และความอึดอัดตรงนั้นคือสิ่งที่ทำให้เขาจำสัมมนานี้ไปอีกปี</li>
+            <li>ปิดช่วงด้วยการอ่านของจริงจากผู้เข้าร่วม 2–3 คนโดยขออนุญาตก่อน แล้วช่วยกันขัดให้คม</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="t">13:45<span>60 นาที</span></div>
+        <div>
+          <h4>ห้องเรียนภาษาเงิน — value case ที่ CFO ไม่ตีกลับ</h4>
+          <p>สอนว่ามูลค่าของ AI โผล่ได้ 5 รูปแบบ (ต้นทุนที่เลี่ยงได้ · ชั่วโมงที่ประหยัด · งานที่ไม่ต้องเกิด · ความผิดพลาดที่ป้องกันได้ · รายได้ใหม่)
+          และเหตุผลอันดับหนึ่งที่ CFO ประเมิน ROI ไม่ได้คือ <em>ไม่มีใครวัดค่าตั้งต้นก่อนเริ่ม</em></p>
+          <ul>
+            <li>สอนต้นทุนที่คนมองข้าม: ค่า compute ที่พุ่งเร็วในงาน agentic, ค่าคนรีวิว, ค่าแก้เมื่อผิด</li>
+            <li>แนะแนวคิด “useful intelligence per dollar” ที่ CFO ของ OpenAI เสนอ แทนการวัดด้วยจำนวน token</li>
+            <li>ส่งกลับ: value case หนึ่งหน้า พร้อมช่องค่าตั้งต้นที่ต้องไปวัดจริงภายใน 2 สัปดาห์</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="slot brk"><div class="t">14:45<span>15 นาที</span></div><div><h4>พัก</h4></div></div>
+
+      <div class="slot">
+        <div class="t">15:00<span>60 นาที</span></div>
+        <div>
+          <h4>เส้นแดง — สิ่งที่ห้ามปล่อยผ่านเด็ดขาด</h4>
+          <p>ไม่ใช่คลาส compliance แต่เป็นการช่วยผู้บริหารตอบว่า “อะไรที่บริษัทเราจะไม่ยอมให้ AI ทำ”
+          ครอบคลุม ISO/IEC 42001, การจัดชั้นความเสี่ยงแบบ EU AI Act, PDPA ไทย และเกณฑ์เปิดเผยข้อมูลใหม่ของ SET ที่บังคับใช้ 1 ก.ค. 2569</p>
+          <ul>
+            <li>ผลลัพธ์ที่จับต้องได้: รายการเส้นแดง 5 ข้อของแต่ละองค์กร พร้อมเงื่อนไขสั่งหยุดระบบ</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="t">16:00<span>20 นาที</span></div>
+        <div>
+          <span class="moment">โมเมนต์ 4</span>
+          <h4>คำมั่น 30 วัน</h4>
+          <p>ทุกคนเขียนลงการ์ดหนึ่งใบว่าจะ <strong>ตัดสินใจ</strong> อะไรภายใน 30 วัน (ไม่ใช่ “จะไปศึกษาเพิ่ม”) แล้วเขียนอีเมลตัวเองไว้หลังการ์ด
+          ระบบจะส่งกลับไปหาเขาเองในวันที่ 30 พร้อมคำถามข้อเดียวว่าทำแล้วหรือยัง</p>
+          <ul>
+            <li>ตอนปิด ให้เปิดหน้าจอโชว์ flow ที่ทำงานนี้ — <em>บทเรียนสุดท้ายคือการเห็นว่าสิ่งที่เรียนมาทั้งวันถูกใช้กับตัวเองจริง</em></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="t">+30 / +90<span>หลังจบ</span></div>
+        <div>
+          <h4>หางที่ทำให้กลับมาซื้อ</h4>
+          <p>วันที่ 30 ส่งอีเมลติดตามคำมั่นอัตโนมัติ · วันที่ 90 เชิญทำแบบประเมินซ้ำแล้วส่งรายงานว่าองค์กรขยับกี่ขั้น
+          รายงานฉบับนั้นคือใบเสนอราคาที่ดีที่สุดสำหรับงานเฟสถัดไป โดยไม่ต้องขายเลยสักคำ</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:36px">ของที่ต้องผลิตก่อนเปิดขาย</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>ชิ้นงาน</th><th>ใช้ตอนไหน</th><th>ระดับความเร่ง</th></tr></thead>
+        <tbody>
+          <tr><td>แบบประเมิน Owned Intelligence Index 12 ข้อ</td><td>ก่อนงาน + วันที่ 90</td><td>ต้องมีก่อนขายรอบแรก</td></tr>
+          <tr><td>เทมเพลตเอกสารเข้าบอร์ด 1 หน้า</td><td>ช่วงบ่ายแรก</td><td>ต้องมีก่อนขายรอบแรก</td></tr>
+          <tr><td>เทมเพลต value case + ตารางค่าตั้งต้น</td><td>ช่วงบ่ายสอง</td><td>ต้องมีก่อนขายรอบแรก</td></tr>
+          <tr><td>ชุดข้อมูล 9Expert ฉบับปิดบังชื่อสำหรับผ่าสด</td><td>ช่วงเช้า</td><td>ต้องมีก่อนขายรอบแรก</td></tr>
+          <tr><td>เช็กลิสต์เส้นแดง + เงื่อนไขสั่งหยุด</td><td>ช่วงเย็น</td><td>ทำได้ในรอบสอง</td></tr>
+          <tr><td>รายงานเปรียบเทียบอุตสาหกรรม (เมื่อเก็บครบ 100 องค์กร)</td><td>ขายรอบถัด ๆ ไป</td><td>สะสมไปเรื่อย ๆ</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small sub">
+      <strong>ข้อเสนอเรื่องการทดสอบตลาด:</strong> อย่าเพิ่งเปิดขายสาธารณะ ให้จัดรอบ “ไพลอต” แบบเชิญเท่านั้น 15–20 คน
+      จากลูกค้าองค์กรเดิมที่สนิท ไม่คิดเงิน แลกกับสิทธิ์บันทึกวิดีโอ เก็บ feedback และขอ testimonial
+      หลังรอบนั้นค่อยตั้งราคา — และตั้งให้สูงกว่าที่คิดไว้ เพราะราคาคือส่วนหนึ่งของการวางตำแหน่งในตลาดผู้บริหาร
+    </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="col">
+      <p class="snum">05 — วาระการเรียนรู้</p>
+      <h2>ห้าชุดความรู้ที่ต้องเติม และเติมเพื่ออะไร</h2>
+      <p class="sub" style="margin-top:14px">
+        นี่คือส่วนที่อาจารย์ถามถึงตรง ๆ — สิ่งที่ยังขาด ผมจัดลำดับตามผลกระทบต่อความน่าเชื่อถือในห้องบอร์ด ไม่ใช่ตามความยาก
+        ข้อ 1 กับ 2 คือสองข้อที่ถ้าไม่มี จะถูกจับได้ภายใน 10 นาทีแรกของการคุยกับ CFO หรือกรรมการตรวจสอบ
+      </p>
+    </div>
+    <div class="grid g2" style="margin-top:26px">
+
+      <div class="dom">
+        <div class="k">ลำดับ 1 · สำคัญที่สุด</div>
+        <h4>ภาษาการเงินระดับกรรมการ</h4>
+        <p>ห้องบอร์ดตัดสินใจด้วยตัวเลขการเงิน ไม่ใช่ฟีเจอร์ ถ้าอาจารย์อธิบายโครงการ AI เป็น payback period และผลต่อกำไรขั้นต้นได้
+        สถานะจะเปลี่ยนจากผู้ขายเป็นเพื่อนร่วมโต๊ะทันที</p>
+        <dl>
+          <dt>เนื้อหา</dt><dd>อ่านงบสามงบให้เชื่อมกัน · NPV / IRR / payback · unit economics · TCO ของงาน AI รวมค่า compute ที่พุ่งได้เร็ว · การวัดค่าตั้งต้นก่อน deploy</dd>
+          <dt>วิธีเรียน</dt><dd>เรียน finance for non-finance executives หนึ่งคอร์ส แล้วฝึกกับงบของ 9Expert เอง — อาจารย์มีข้อมูล FlowAccount จริงอยู่แล้ว ใช้ฝึกได้ทันที</dd>
+          <dt>วัดว่าได้แล้ว</dt><dd>อธิบายโครงการ AI ของตัวเองให้ผู้สอบบัญชีฟังใน 5 นาทีแล้วเขาไม่ถามกลับ</dd>
+          <dt>กรอบเวลา</dt><dd>3 เดือนแรก</dd>
+        </dl>
+      </div>
+
+      <div class="dom">
+        <div class="k">ลำดับ 2</div>
+        <h4>ธรรมาภิบาลและความเสี่ยงของ AI</h4>
+        <p>เป็นชุดความรู้ที่สร้างรายได้ที่ปรึกษาได้เองแยกจากการอบรม และเป็นเหตุผลที่บอร์ดจะเรียกอาจารย์เข้าไปคุยแม้ไม่มีงบฝึกอบรม</p>
+        <dl>
+          <dt>เนื้อหา</dt><dd>ISO/IEC 42001 · NIST AI RMF · การจัดชั้นความเสี่ยงแบบ EU AI Act · PDPA ไทยและทิศทางกฎหมาย AI ไทย · การผนวกความเสี่ยง AI เข้า ERM เดิม · เกณฑ์เปิดเผยข้อมูลใหม่ของ SET</dd>
+          <dt>วิธีเรียน</dt><dd>สอบ ISO/IEC 42001 Lead Implementer ให้ได้ใบรับรอง — เป็นใบเบิกทางที่บอร์ดเข้าใจทันที และคิวสอบยาว ควรจองแต่เนิ่น</dd>
+          <dt>วัดว่าได้แล้ว</dt><dd>ทำ gap assessment ให้องค์กรหนึ่งได้จบโดยไม่ต้องพึ่งที่ปรึกษาภายนอก</dd>
+          <dt>กรอบเวลา</dt><dd>เดือนที่ 2–8</dd>
+        </dl>
+      </div>
+
+      <div class="dom">
+        <div class="k">ลำดับ 3</div>
+        <h4>การออกแบบโครงสร้างและสิทธิ์ตัดสินใจ</h4>
+        <p>คือแกนของบันไดขั้น 3–4 ที่อาจารย์จะขาย ถ้าไม่มีชุดนี้ จะสอนได้แค่ว่า “ควรมีเจ้าของ” แต่ออกแบบให้ลูกค้าไม่ได้</p>
+        <dl>
+          <dt>เนื้อหา</dt><dd>การออกแบบ operating model · สิทธิ์ตัดสินใจและ RACI · การออกแบบงานที่คนกับ agent ทำร่วมกัน · stage gate และเงื่อนไขสั่งหยุด · การตั้งสภา AI ข้ามสายงาน</dd>
+          <dt>วิธีเรียน</dt><dd>อ่านงานสาย org design ควบกับการถอดโครงสร้างจริงจากลูกค้าองค์กรที่อาจารย์เข้าไปสอนอยู่แล้ว — ทุกครั้งที่ไปสอน ให้เก็บผังการตัดสินใจกลับมาหนึ่งชุด</dd>
+          <dt>วัดว่าได้แล้ว</dt><dd>วาดผังสิทธิ์ตัดสินใจของลูกค้าได้ภายในการคุยครั้งเดียว</dd>
+          <dt>กรอบเวลา</dt><dd>เดือนที่ 3–10</dd>
+        </dl>
+      </div>
+
+      <div class="dom">
+        <div class="k">ลำดับ 4</div>
+        <h4>พฤติกรรมองค์กรและการเปลี่ยนแปลง</h4>
+        <p>ตัวเลข blocked agency 10% ของ Microsoft บอกว่ามีคนที่อยากใช้แต่ถูกระบบขวางไว้ — นี่เป็นปัญหาคน ไม่ใช่ปัญหาเครื่องมือ
+        และเป็นสะพานเชื่อมกับหลักสูตร The Next Human Skill ที่อาจารย์ทำอยู่แล้วพอดี</p>
+        <dl>
+          <dt>เนื้อหา</dt><dd>แรงต้านการเปลี่ยนแปลงและเส้นโค้งการรับเทคโนโลยี · การออกแบบแรงจูงใจ · ความปลอดภัยทางจิตใจเมื่อ AI เข้ามาแทนงานบางส่วน · การสื่อสารเรื่องที่คนกลัว</dd>
+          <dt>วิธีเรียน</dt><dd>ต่อยอดจากความร่วมมือ The Next Human Skill ที่มีอยู่ ให้ฝ่ายที่ถนัดเรื่องคนเป็นคู่หูออกแบบร่วม แทนที่จะเรียนเองทั้งหมด</dd>
+          <dt>วัดว่าได้แล้ว</dt><dd>อธิบายได้ว่าทำไมองค์กรที่มีเครื่องมือครบถึงยังไม่มีใครใช้ โดยไม่โทษว่า “คนไม่ปรับตัว”</dd>
+          <dt>กรอบเวลา</dt><dd>ตลอดทาง ร่วมกับพันธมิตร</dd>
+        </dl>
+      </div>
+
+      <div class="dom" style="grid-column:1/-1">
+        <div class="k">ลำดับ 5 · ชุดที่เปลี่ยนสถานะระยะยาว</div>
+        <h4>การสร้างงานวิจัยของตัวเองและศิลปะการเล่าเรื่องบนเวทีใหญ่</h4>
+        <p>ความต่างระหว่าง “วิทยากรที่เก่ง” กับ “thought leader” คือคนหลังผลิตข้อมูลที่คนอื่นต้องอ้างอิง
+        อาจารย์มีวัตถุดิบครบแล้ว — ฐานลูกค้าองค์กรจำนวนมากที่ยินดีตอบแบบสอบถาม และเครื่องมือวิเคราะห์ที่ทำเองได้ทั้งหมด
+        ขาดแค่วินัยในการทำให้เป็นงานประจำปี</p>
+        <dl>
+          <dt>เนื้อหา</dt><dd>ออกแบบแบบสอบถามที่ไม่นำคำตอบ · สถิติพื้นฐานที่พอสำหรับรายงานอุตสาหกรรม · การเขียนรายงานที่สื่อหยิบไปลงได้ · โครงสร้าง keynote ที่คนจำได้หลังผ่านไปหนึ่งปี · การตั้งชื่อเฟรมเวิร์กและปกป้องความเป็นเจ้าของ</dd>
+          <dt>วิธีเรียน</dt><dd>ทำจริงเลย ปีแรกตั้งเป้าเก็บ 150 องค์กรจากผู้เข้าอบรมเดิม แล้วออก <em>รายงานความพร้อมด้าน AI ขององค์กรไทย ฉบับที่ 1</em> ในปีถัดไป</dd>
+          <dt>วัดว่าได้แล้ว</dt><dd>มีคนอื่นอ้างตัวเลขของอาจารย์ในสไลด์ของเขา โดยที่อาจารย์ไม่ได้ขอ</dd>
+          <dt>กรอบเวลา</dt><dd>เริ่มเก็บข้อมูลตั้งแต่สัมมนารอบไพลอต</dd>
+        </dl>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap col">
+    <p class="snum">06 — การส่งต่อ</p>
+    <h2>ให้รุ่นน้องรับช่วง โดยที่คุณภาพไม่ตกและแบรนด์ไม่เสีย</h2>
+    <p class="sub" style="margin-top:14px">
+      แผนทั้งหมดข้างบนจะเป็นไปไม่ได้เลยถ้าอาจารย์ยังต้องยืนสอน Excel และ Power BI สัปดาห์ละหลายวัน
+      เวลาคือข้อจำกัดจริงข้อเดียวของแผนนี้ การส่งต่อจึงไม่ใช่เรื่องบุคลากร แต่เป็นเงื่อนไขบังคับของกลยุทธ์
+    </p>
+    <p class="small sub">
+      ความเสี่ยงที่ต้องยอมรับตรง ๆ: ลูกค้าจำนวนหนึ่งซื้อเพราะ “อาจารย์เวทสอนเอง” การส่งต่อจะทำให้เสียลูกค้ากลุ่มนั้นไปบางส่วนแน่นอน
+      ทางแก้ไม่ใช่การส่งต่อแบบเงียบ ๆ แต่คือการทำให้ระบบรับรองผู้สอนเป็นจุดขายเสียเอง — “หลักสูตรนี้สอนโดยผู้สอนที่ผ่านการรับรองจากอาจารย์เวท”
+      เป็นคำสัญญาที่ขายได้ ถ้าระบบรับรองมีมาตรฐานจริง
+    </p>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>ขั้น</th><th>สิ่งที่รุ่นน้องทำ</th><th>เกณฑ์ผ่านไปขั้นถัดไป</th></tr></thead>
+        <tbody>
+          <tr><td>1 · เงา</td><td>นั่งเรียนในคลาสจริงเต็มรอบ จดจุดที่ผู้เรียนสะดุด ไม่ใช่จดเนื้อหา</td><td>ส่งรายการ 10 จุดที่ผู้เรียนมักติด พร้อมวิธีแก้ของตัวเอง</td></tr>
+          <tr><td>2 · สอนคู่</td><td>รับผิดชอบ 2–3 ช่วงในคลาสจริง โดยอาจารย์อยู่ในห้อง</td><td>คะแนนประเมินช่วงที่สอนไม่ต่ำกว่าค่าเฉลี่ยของหลักสูตร</td></tr>
+          <tr><td>3 · สอนเดี่ยวมีพี่เลี้ยง</td><td>สอนเต็มรอบเอง มีการถอดบทเรียนกับอาจารย์หลังจบทุกครั้ง</td><td>สอนครบ 3 รอบ คะแนนคงที่ และตอบคำถามนอกสคริปต์ได้</td></tr>
+          <tr><td>4 · รับรอง</td><td>ขึ้นทะเบียนเป็นผู้สอนที่ได้รับการรับรอง ชื่อปรากฏบนเอกสารหลักสูตร</td><td>ทบทวนการรับรองทุกปี พร้อมอัปเดตเนื้อหาที่ตัวเองดูแล</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid g2" style="margin-top:8px">
+      <div class="card">
+        <h4>ส่งต่อได้ (ตั้งเป้าให้จบใน 12 เดือน)</h4>
+        <p class="small sub" style="margin:8px 0 0">Excel ทุกระดับ · Power BI ระดับพื้นฐานถึงกลาง · Power Automate · Power Apps ·
+        การใช้งาน M365 Copilot ระดับผู้ใช้ · Copilot Studio ระดับสร้าง agent พื้นฐาน · หลักสูตร Data Cleansing ด้วย AI ที่ถอดเป็นขั้นตอนแล้ว</p>
+      </div>
+      <div class="card" style="border-color:var(--lime-dk); box-shadow:inset 4px 0 0 var(--lime)">
+        <h4>เก็บไว้เองเท่านั้น</h4>
+        <p class="small sub" style="margin:8px 0 0">Keynote และเวทีสาธารณะ · สัมมนาผู้บริหารทุกรอบ · งานที่ปรึกษาและงานประเมินองค์กร ·
+        การออกแบบหลักสูตรใหม่ · ความสัมพันธ์กับภาครัฐและพันธมิตรระดับสถาบัน · การรับรองผู้สอน</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap col">
+    <p class="snum">07 — เส้นทาง 18 เดือน</p>
+    <h2>ลำดับที่ทำให้แต่ละก้าวจ่ายค่าก้าวถัดไป</h2>
+    <p class="sub" style="margin-top:14px">
+      แผนนี้ออกแบบให้ไม่ต้องหยุดหารายได้เดิมเพื่อไปสร้างของใหม่ — ทุกเฟสมีของที่ขายได้ภายในเฟสนั้นเอง
+    </p>
+
+    <div style="margin-top:22px">
+      <div class="phase">
+        <div class="p">เดือน 1–6<b>สร้างของ</b></div>
+        <ul>
+          <li>เขียนบันได 5 ขั้นให้จบเป็นเอกสารทางการ ตั้งชื่อไทย-อังกฤษให้ลงตัว และใช้ในทุกที่ที่พูด</li>
+          <li>สร้างแบบประเมิน 12 ข้อเป็นระบบออนไลน์ เก็บข้อมูลตั้งแต่วันแรก</li>
+          <li>เริ่มคอร์สการเงินสำหรับผู้บริหาร และจองคิวสอบ ISO/IEC 42001 (คิวยาว ต้องจองก่อน)</li>
+          <li>จัดสัมมนารอบไพลอตแบบเชิญ 15–20 คน ไม่คิดเงิน แลกกับวิดีโอและ testimonial</li>
+          <li>เริ่มระบบรับรองผู้สอนขั้นที่ 1–2 กับรุ่นน้อง 2–3 คน</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <div class="p">เดือน 7–12<b>พิสูจน์</b></div>
+        <ul>
+          <li>เปิดขาย Signature Seminar เต็มรูปแบบ ตั้งเป้า 4–6 รอบ ทั้ง public และ in-house</li>
+          <li>รับงานที่ปรึกษาระยะสั้น 2–3 องค์กรจากผู้เข้าร่วมสัมมนา — ราคาต่อวันต่างจากงานอบรมคนละระดับ</li>
+          <li>สอบ ISO/IEC 42001 ให้ผ่าน แล้วเติมโมดูลธรรมาภิบาลเข้าสัมมนา</li>
+          <li>เก็บข้อมูลแบบประเมินให้ครบ 150 องค์กร</li>
+          <li>รุ่นน้องขึ้นขั้นที่ 3 — อาจารย์ควรลดวันสอนเครื่องมือลงอย่างน้อยครึ่งหนึ่ง</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <div class="p">เดือน 13–18<b>ขยาย</b></div>
+        <ul>
+          <li>ออก <em>รายงานความพร้อมด้าน AI ขององค์กรไทย ฉบับที่ 1</em> — งานวิจัยของตัวเองที่สื่อและรัฐอ้างอิงได้</li>
+          <li>ใช้รายงานเป็นบัตรผ่านเข้าเวทีระดับชาติ สมาคม และงานของ SET หรือหน่วยงานกำกับ</li>
+          <li>ต่อยอด Executive Program แบบ cohort 8–12 สัปดาห์สำหรับคนที่ผ่านสัมมนามาแล้วและอยากทำต่อ</li>
+          <li>เชื่อมเข้าโครงการรัฐที่ทำอยู่ (วิศวกรรม เกษตร) ด้วยเฟรมเวิร์กเดียวกัน — เปลี่ยนงานรัฐจากงานสอนเป็นงานวางมาตรฐาน</li>
+          <li>รุ่นน้องได้รับการรับรองครบ อาจารย์เหลือเฉพาะงานที่แทนไม่ได้</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap col">
+    <p class="snum">08 — เครื่องยนต์รายวัน</p>
+    <h2>ไอเดีย content ทุกเช้า ที่ทุกฉบับต่ออิฐเข้าเป้าเดียวกัน</h2>
+    <p class="sub" style="margin-top:14px">
+      อีเมลเช้ารายวันจะไม่ใช่การส่งข่าว AI มาให้อ่านเล่น แต่ทุกฉบับจะถูกออกแบบให้เป็น “อิฐหนึ่งก้อน”
+      ที่ต่อเข้ากับบันได 5 ขั้นหรือกับสัมมนาโดยตรง ครบหนึ่งปีจะได้วัตถุดิบ keynote และรายงานประจำปีโดยไม่ต้องมานั่งรวบรวมทีหลัง
+    </p>
+
+    <div class="spec">
+      <h3>โครงอีเมลรายวัน · ส่ง 07:00 ทุกวันจันทร์–ศุกร์</h3>
+      <p>อ่านจบใน 3 นาที ใช้ต่อได้ทันทีโดยไม่ต้องเปิดอะไรเพิ่ม</p>
+      <ol class="speclist">
+        <li><span class="n mono">01</span><div><b>สัญญาณหนึ่งข้อ</b><span>ตัวเลขหรือความเคลื่อนไหวจริงจากแหล่งที่อ้างอิงได้ พร้อมลิงก์ — ไม่เอาความเห็นลอย ๆ</span></div></li>
+        <li><span class="n mono">02</span><div><b>แปลเป็นภาษาผู้บริหารไทย</b><span>สองถึงสามประโยคว่าเรื่องนี้กระทบการตัดสินใจขององค์กรไทยอย่างไร และควรอยู่บันไดขั้นไหน</span></div></li>
+        <li><span class="n mono">03</span><div><b>สามมุมทำคอนเทนต์</b><span>หนึ่งโพสต์ LinkedIn / หนึ่งฮุกคลิปสั้น / หนึ่งไอเดียสไลด์ — เขียนให้พร้อมใช้ ไม่ใช่แค่หัวข้อ</span></div></li>
+        <li><span class="n mono">04</span><div><b>คำถามเปิดห้อง</b><span>คำถามหนึ่งข้อที่ถามผู้บริหารแล้วเงียบไปสองวินาที ใช้ได้ทั้งบนเวทีและในการประชุมลูกค้า</span></div></li>
+        <li><span class="n mono">05</span><div><b>อิฐที่ต่อเข้าเป้า</b><span>ระบุชัดว่าวันนี้เพิ่มอะไรให้สัมมนา งานวิจัย หรือวาระการเรียนรู้ข้อไหน พร้อมที่เก็บสะสม</span></div></li>
+      </ol>
+    </div>
+    <p class="small sub" style="margin-top:20px">
+      พร้อมกันนั้นจะมีหน้าเว็บที่รวมทุกฉบับไว้ที่ลิงก์เดิม อัปเดตทุกเช้า ค้นย้อนหลังได้ และแชร์ให้ทีมได้
+      — เพื่อให้ของที่สะสมมาไม่จมอยู่ในกล่องอีเมล
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap col">
+    <h3>แหล่งอ้างอิงที่ใช้ประกอบ</h3>
+    <ol>
+      <li><a href="https://news.microsoft.com/annual-work-trend-index-2026/">Microsoft 2026 Work Trend Index Annual Report</a> — Owned Intelligence, Frontier Zone, blocked agency</li>
+      <li><a href="https://news.microsoft.com/source/asia/2026/08/04/microsoft-unveils-2026-ai-work-trends-for-thailand/">Microsoft Work Trend Index 2026 — Thailand</a> — 32% Frontier Professionals</li>
+      <li><a href="https://www.beri.net/article/ai-agent-adoption-enterprise-2026-gartner-idc">Gartner/IDC 2026: AI agent pilots that never scale</a></li>
+      <li><a href="https://www.digitalapplied.com/blog/agentic-ai-statistics-2026-definitive-collection-150-data-points">Agentic AI Statistics 2026</a> — Forrester root-cause, time-to-value</li>
+      <li><a href="https://www.digitalapplied.com/blog/ai-roi-measurement-framework-2026-cfo-payback-models">AI ROI Measurement Framework 2026 (CFO models)</a></li>
+      <li><a href="https://www.axios.com/2026/07/17/openai-ai-costs-roi-metrics">Axios: OpenAI CFO on “useful intelligence per dollar”</a></li>
+      <li><a href="https://www.nacdonline.org/all-governance/governance-resources/governance-research/director-faqs-and-essentials/implementing-ai-governance/">NACD — Director Essentials: Implementing AI Governance</a></li>
+      <li><a href="https://www.openlayer.com/blog/iso-42001-ai-management-systems-guide">ISO/IEC 42001 guide 2026</a> — audit backlog, EU AI Act coverage</li>
+      <li><a href="https://www.kaohooninternational.com/markets/585915">SET disclosure rules effective 1 July 2026</a></li>
+      <li><a href="https://www.nationthailand.com/business/tech/40068164">Thailand AI Readiness Index (TARI) — MHESI</a></li>
+      <li><a href="https://www.nationthailand.com/news/policy/40068871">Thailand five-ministry skills overhaul (THAILAND²)</a></li>
+      <li><a href="https://ecosystm.io/insights/ai-in-thailand-enterprise-adoption-readiness-enablers/">Ecosystm — AI in Thailand: enterprise adoption &amp; readiness</a></li>
+      <li><a href="https://gloat.com/blog/ai-workforce-trends/">AI Workforce Trends 2026</a> — AI fluency as top talent priority</li>
+      <li><a href="https://www.forbes.com/sites/anjanasusarla/2025/12/27/ai-fluency-as-a-defining-leadership-trait-lessons-for-2026/">Forbes — AI fluency as a defining leadership trait</a></li>
+    </ol>
+    <div class="sig">
+      <span><b>9Expert Training</b> · Knowledge Provider · อย่าหยุดเรียนรู้</span>
+      <span class="mono">จัดทำ 11 สิงหาคม 2569 · เอกสารภายในเพื่อการวางแผน</span>
+    </div>
+  </div>
+</footer>
