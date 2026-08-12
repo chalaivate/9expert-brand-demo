@@ -1,0 +1,1177 @@
+<title>9Expert Tech Radar</title>
+<style>
+/* ============ 9Expert Tech Radar — tokens ============ */
+:root{
+  /* brand */
+  --blue-brand:#2486FF;
+  --blue-deep:#005CFF;
+  --blue-sky:#48B0FF;
+  --lime:#D4F73F;
+  --lime-dk:#B8D930;
+  --navy:#0D1B2A;
+  --slate:#808A95;
+
+  /* light palette (default, un-stamped) */
+  --ground:#F4F7FB;
+  --surface:#FFFFFF;
+  --surface-2:#EDF3FA;
+  --surface-sunk:#E4EDF7;
+  --ink:#0D1B2A;
+  --ink-2:#4A5A6B;
+  --ink-3:#7C8A99;
+  --line:#DCE6F1;
+  --line-strong:#C2D2E4;
+  --accent:#005CFF;
+  --accent-soft:#E3EDFF;
+  --shadow:0 1px 2px rgba(13,27,42,.05), 0 8px 24px rgba(13,27,42,.06);
+  --shadow-lift:0 2px 4px rgba(13,27,42,.06), 0 14px 34px rgba(13,27,42,.11);
+
+  /* badges */
+  --hi-bg:var(--lime); --hi-ink:#0D1B2A;
+  --md-bg:#D8EBFF; --md-ink:#004BCC;
+  --lo-bg:#E6EBF1; --lo-ink:#5E6E7E;
+  --eol-bg:#0D1B2A; --eol-ink:#E4FF6B;
+
+  --font-sans:"LINE Seed Sans TH","IBM Plex Sans Thai","Noto Sans Thai",Sarabun,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  --r-s:8px; --r-m:12px; --r-l:16px; --r-xl:22px; --r-full:9999px;
+  --ease:200ms cubic-bezier(.4,0,.2,1);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#080F18;
+    --surface:#111F2E;
+    --surface-2:#16283A;
+    --surface-sunk:#0C1826;
+    --ink:#F1F6FC;
+    --ink-2:#A9BACB;
+    --ink-3:#7B8C9D;
+    --line:#22384E;
+    --line-strong:#31506D;
+    --accent:#5AA6FF;
+    --accent-soft:#132C4A;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.35);
+    --shadow-lift:0 2px 6px rgba(0,0,0,.45), 0 18px 40px rgba(0,0,0,.5);
+    --md-bg:#123354; --md-ink:#8CC5FF;
+    --lo-bg:#1B2C3D; --lo-ink:#93A5B7;
+    --eol-bg:#D4F73F; --eol-ink:#0D1B2A;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#080F18;
+  --surface:#111F2E;
+  --surface-2:#16283A;
+  --surface-sunk:#0C1826;
+  --ink:#F1F6FC;
+  --ink-2:#A9BACB;
+  --ink-3:#7B8C9D;
+  --line:#22384E;
+  --line-strong:#31506D;
+  --accent:#5AA6FF;
+  --accent-soft:#132C4A;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.35);
+  --shadow-lift:0 2px 6px rgba(0,0,0,.45), 0 18px 40px rgba(0,0,0,.5);
+  --md-bg:#123354; --md-ink:#8CC5FF;
+  --lo-bg:#1B2C3D; --lo-ink:#93A5B7;
+  --eol-bg:#D4F73F; --eol-ink:#0D1B2A;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:var(--font-sans); font-size:15px; line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{margin:0; line-height:1.18; text-wrap:balance; letter-spacing:-.02em; font-weight:800}
+p{margin:0}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--blue-brand); outline-offset:2px; border-radius:4px}
+.wrap{max-width:1240px; margin:0 auto; padding:0 22px}
+.mono{font-family:var(--font-mono); font-variant-numeric:tabular-nums}
+.eyebrow{
+  font-family:var(--font-mono); font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-3); font-weight:600;
+}
+
+/* ============ masthead ============ */
+.masthead{
+  background:linear-gradient(135deg,#0D1B2A 0%,#0B2B57 52%,#005CFF 130%);
+  color:#F8FAFD; position:relative; overflow:hidden;
+  border-bottom:3px solid var(--lime);
+}
+.masthead::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(560px 300px at 88% -10%, rgba(212,247,63,.16), transparent 70%),
+    radial-gradient(700px 380px at 8% 120%, rgba(72,176,255,.22), transparent 70%);
+}
+.mast-inner{position:relative; z-index:1; padding:30px 0 34px}
+.mast-top{display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap}
+.brand{display:flex; align-items:center; gap:11px}
+.brand-mark{
+  width:38px; height:38px; border-radius:11px; display:grid; place-items:center;
+  background:var(--lime); color:#0D1B2A; font-weight:800; font-size:19px; letter-spacing:-.04em;
+  box-shadow:0 0 0 4px rgba(212,247,63,.16);
+}
+.brand-name{font-weight:800; font-size:17px; letter-spacing:-.02em}
+.brand-sub{font-size:11.5px; color:rgba(248,250,253,.62); letter-spacing:.05em; font-family:var(--font-mono)}
+.mast-actions{display:flex; gap:9px; align-items:center}
+.ghost-btn{
+  background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.2); color:#F8FAFD;
+  font-family:var(--font-sans); font-size:13px; font-weight:600; padding:8px 14px;
+  border-radius:var(--r-full); cursor:pointer; transition:var(--ease); white-space:nowrap;
+}
+.ghost-btn:hover{background:rgba(255,255,255,.17); border-color:rgba(255,255,255,.34)}
+
+.mast-title{margin-top:26px; max-width:820px}
+.mast-title .eyebrow{color:var(--lime); opacity:.9}
+.mast-title h1{font-size:clamp(30px,4.6vw,50px); margin-top:9px; letter-spacing:-.035em}
+.mast-title h1 em{font-style:normal; color:var(--lime)}
+.mast-title p{margin-top:13px; font-size:15.5px; color:rgba(248,250,253,.8); max-width:660px}
+
+.mast-meta{
+  margin-top:24px; display:flex; gap:26px; flex-wrap:wrap;
+  padding-top:19px; border-top:1px solid rgba(255,255,255,.15);
+}
+.mm{display:flex; flex-direction:column; gap:2px}
+.mm dt{font-family:var(--font-mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:rgba(248,250,253,.5)}
+.mm dd{margin:0; font-size:14px; font-weight:700; color:#F8FAFD}
+
+/* ============ KPI strip ============ */
+.kpis{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(168px,1fr)); gap:12px;
+  margin-top:-26px; position:relative; z-index:3;
+}
+.kpi{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--r-l);
+  padding:15px 17px; box-shadow:var(--shadow);
+}
+.kpi .n{font-family:var(--font-mono); font-size:29px; font-weight:700; letter-spacing:-.04em; line-height:1.1}
+.kpi .l{font-size:12.5px; color:var(--ink-3); margin-top:3px; font-weight:600}
+.kpi.hot .n{color:var(--blue-deep)}
+:root[data-theme="dark"] .kpi.hot .n{color:var(--lime)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kpi.hot .n{color:var(--lime)}}
+
+/* ============ sections ============ */
+section{margin-top:52px}
+.sec-head{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-bottom:16px}
+.sec-head h2{font-size:22px}
+.sec-head .note{font-size:13.5px; color:var(--ink-3)}
+.rule{height:1px; background:var(--line); margin:14px 0 20px}
+
+/* ============ headline picks ============ */
+.picks{display:grid; grid-template-columns:repeat(auto-fit,minmax(258px,1fr)); gap:13px}
+@media (min-width:1080px){ .picks{grid-template-columns:repeat(5,1fr)} }
+.pick{
+  background:var(--surface); border:1px solid var(--line); border-left:5px solid var(--lime);
+  border-radius:var(--r-m); padding:15px 17px; box-shadow:var(--shadow);
+}
+.pick .k{font-family:var(--font-mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3)}
+.pick h3{font-size:15.5px; margin:6px 0 6px}
+.pick p{font-size:13.5px; color:var(--ink-2); line-height:1.6}
+
+/* ============ filter bar ============ */
+.controls{
+  position:sticky; top:0; z-index:20; background:var(--ground);
+  padding:14px 0 12px; border-bottom:1px solid var(--line);
+  margin-bottom:20px;
+}
+.ctl-row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+.ctl-row + .ctl-row{margin-top:11px}
+.search{
+  flex:1 1 260px; min-width:210px; display:flex; align-items:center; gap:9px;
+  background:var(--surface); border:1px solid var(--line-strong); border-radius:var(--r-full);
+  padding:9px 16px; box-shadow:var(--shadow);
+}
+.search input{
+  border:0; background:transparent; color:var(--ink); font-family:var(--font-sans);
+  font-size:14px; width:100%; outline:none;
+}
+.search svg{flex:none; color:var(--ink-3)}
+.selectish{
+  background:var(--surface); border:1px solid var(--line-strong); color:var(--ink);
+  font-family:var(--font-sans); font-size:13px; font-weight:600; padding:9px 13px;
+  border-radius:var(--r-full); cursor:pointer;
+}
+.grp-label{
+  font-family:var(--font-mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-3); font-weight:600; margin-right:2px; flex:none;
+}
+.chip{
+  border:1px solid var(--line-strong); background:var(--surface); color:var(--ink-2);
+  font-family:var(--font-sans); font-size:12.5px; font-weight:600; padding:6px 13px;
+  border-radius:var(--r-full); cursor:pointer; transition:var(--ease); white-space:nowrap;
+  display:inline-flex; align-items:center; gap:6px;
+}
+.chip:hover{border-color:var(--blue-brand); color:var(--ink)}
+.chip .c{font-family:var(--font-mono); font-size:10.5px; color:var(--ink-3)}
+.chip[aria-pressed="true"]{background:var(--navy); border-color:var(--navy); color:#F8FAFD}
+.chip[aria-pressed="true"] .c{color:var(--lime)}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{background:var(--lime); border-color:var(--lime); color:#0D1B2A}
+:root[data-theme="dark"] .chip[aria-pressed="true"] .c{color:#3C5A00}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .chip[aria-pressed="true"]{background:var(--lime); border-color:var(--lime); color:#0D1B2A}
+  :root:not([data-theme="light"]) .chip[aria-pressed="true"] .c{color:#3C5A00}
+}
+.chip.reset{border-style:dashed; color:var(--ink-3)}
+.result-line{
+  display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;
+  font-size:13px; color:var(--ink-3); margin-bottom:14px;
+}
+.result-line b{color:var(--ink); font-family:var(--font-mono)}
+
+/* progress */
+.prog{display:flex; align-items:center; gap:9px; font-size:12.5px; color:var(--ink-3)}
+.bar{width:120px; height:6px; border-radius:var(--r-full); background:var(--surface-sunk); overflow:hidden}
+.bar i{display:block; height:100%; background:linear-gradient(90deg,var(--blue-brand),var(--lime)); width:0%}
+
+/* ============ item cards ============ */
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(345px,1fr)); gap:14px; align-items:start}
+.card{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--r-l);
+  box-shadow:var(--shadow); display:flex; flex-direction:column; overflow:hidden;
+  transition:transform var(--ease), box-shadow var(--ease), border-color var(--ease);
+}
+.card:hover{transform:translateY(-2px); box-shadow:var(--shadow-lift); border-color:var(--line-strong)}
+.card.done{opacity:.62}
+.card-top{padding:15px 17px 0; display:flex; align-items:center; gap:10px}
+.avatar{
+  width:30px; height:30px; border-radius:9px; flex:none; display:grid; place-items:center;
+  font-size:11.5px; font-weight:800; letter-spacing:-.02em; color:#fff;
+}
+.card-cat{font-size:12px; font-weight:700; color:var(--ink-2); line-height:1.25}
+.card-date{font-family:var(--font-mono); font-size:10.5px; color:var(--ink-3); letter-spacing:.03em}
+.sev{
+  margin-left:auto; flex:none; font-family:var(--font-mono); font-size:10px; font-weight:700;
+  letter-spacing:.1em; text-transform:uppercase; padding:4px 9px; border-radius:var(--r-full);
+}
+.sev.high{background:var(--hi-bg); color:var(--hi-ink)}
+.sev.mid{background:var(--md-bg); color:var(--md-ink)}
+.sev.low{background:var(--lo-bg); color:var(--lo-ink)}
+
+.card-body{padding:11px 17px 15px; display:flex; flex-direction:column; gap:9px; flex:1}
+.card-body h3{font-size:16px; letter-spacing:-.02em}
+.card-body .what{font-size:13.8px; color:var(--ink-2); line-height:1.62}
+.why{
+  background:var(--surface-2); border-radius:var(--r-s); padding:9px 12px;
+  font-size:13px; line-height:1.58; border-left:3px solid var(--blue-brand);
+}
+.why b{font-family:var(--font-mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); display:block; margin-bottom:2px; font-weight:700}
+.tags{display:flex; flex-wrap:wrap; gap:6px}
+.tag{
+  font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:.07em;
+  text-transform:uppercase; padding:3px 8px; border-radius:5px;
+  background:var(--surface-sunk); color:var(--ink-2); border:1px solid var(--line);
+}
+.tag.eol{background:var(--eol-bg); color:var(--eol-ink); border-color:transparent}
+.links{display:flex; flex-wrap:wrap; gap:5px 14px; font-size:12.5px; padding-top:2px}
+.links a{display:inline-flex; align-items:center; gap:4px; font-weight:600}
+.links a::after{content:"↗"; font-size:10px; opacity:.6}
+
+.track{
+  border-top:1px dashed var(--line); background:var(--surface-sunk);
+  padding:10px 17px; display:flex; align-items:center; gap:9px; flex-wrap:wrap;
+}
+.track label{font-family:var(--font-mono); font-size:10px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-3); font-weight:700}
+.track select{
+  font-family:var(--font-sans); font-size:12.5px; font-weight:600; padding:5px 9px;
+  border-radius:var(--r-s); border:1px solid var(--line-strong);
+  background:var(--surface); color:var(--ink); cursor:pointer;
+}
+.track input{
+  flex:1 1 120px; min-width:100px; font-family:var(--font-sans); font-size:12.5px;
+  padding:5px 9px; border-radius:var(--r-s); border:1px solid var(--line-strong);
+  background:var(--surface); color:var(--ink);
+}
+.track input::placeholder{color:var(--ink-3)}
+
+.empty{
+  text-align:center; padding:56px 20px; color:var(--ink-3);
+  border:1px dashed var(--line-strong); border-radius:var(--r-l); background:var(--surface);
+}
+
+/* ============ tables ============ */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:var(--r-l); background:var(--surface); box-shadow:var(--shadow)}
+table{border-collapse:collapse; width:100%; min-width:620px; font-size:13.5px}
+thead th{
+  background:var(--blue-brand); color:#F8FAFD; text-align:left; font-weight:700; font-size:12.5px;
+  padding:11px 15px; white-space:nowrap; letter-spacing:.01em;
+}
+tbody td{padding:11px 15px; border-top:1px solid var(--line); vertical-align:top; color:var(--ink-2)}
+tbody tr:nth-child(odd) td{background:var(--surface-2)}
+tbody td:first-child{color:var(--ink); font-weight:700; white-space:nowrap; font-family:var(--font-mono);
+  border-left:5px solid var(--lime); font-variant-numeric:tabular-nums}
+tbody td strong{color:var(--ink)}
+
+/* ============ gartner ============ */
+.gart{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:13px}
+@media (min-width:1080px){ .gart{grid-template-columns:repeat(3,1fr)} }
+.gcard{
+  background:var(--navy); color:#F1F6FC; border-radius:var(--r-l); padding:19px 20px;
+  border:1px solid transparent; position:relative; overflow:hidden;
+}
+.gcard::before{
+  content:""; position:absolute; right:-30px; top:-30px; width:120px; height:120px;
+  border-radius:50%; background:radial-gradient(circle,rgba(212,247,63,.14),transparent 70%);
+}
+.gcard .eyebrow{color:var(--lime); position:relative}
+.gcard h3{font-size:16.5px; margin:8px 0 9px; position:relative}
+.gcard p{font-size:13.5px; color:rgba(241,246,252,.78); line-height:1.62; position:relative}
+.gstat{
+  display:flex; align-items:baseline; gap:8px; margin-top:12px; position:relative;
+  padding-top:11px; border-top:1px solid rgba(255,255,255,.14);
+}
+.gstat b{font-family:var(--font-mono); font-size:26px; color:var(--lime); letter-spacing:-.03em; line-height:1}
+.gstat span{font-size:12.5px; color:rgba(241,246,252,.66)}
+.gcard .links a{color:var(--lime)}
+
+/* ============ footer ============ */
+footer{
+  margin-top:64px; background:var(--navy); color:rgba(241,246,252,.75);
+  border-top:3px solid var(--lime); padding:34px 0 40px;
+}
+footer h4{color:#F8FAFD; font-size:14.5px; margin-bottom:9px}
+.foot-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:26px}
+footer p, footer li{font-size:13px; line-height:1.65}
+footer ul{margin:0; padding-left:17px}
+footer a{color:var(--blue-sky)}
+.foot-bar{
+  margin-top:26px; padding-top:17px; border-top:1px solid rgba(255,255,255,.13);
+  display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;
+  font-family:var(--font-mono); font-size:11px; letter-spacing:.06em; color:rgba(241,246,252,.5);
+}
+
+@media (max-width:640px){
+  .grid{grid-template-columns:1fr}
+  .mast-meta{gap:16px}
+  .controls{position:static}
+}
+@media print{
+  .controls,.mast-actions,.track{display:none}
+  .card{break-inside:avoid; box-shadow:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important; transition:none !important}
+}
+</style>
+
+<header class="masthead">
+  <div class="wrap mast-inner">
+    <div class="mast-top">
+      <div class="brand">
+        <div class="brand-mark">9</div>
+        <div>
+          <div class="brand-name">9Expert Training</div>
+          <div class="brand-sub">KNOWLEDGE PROVIDER</div>
+        </div>
+      </div>
+      <div class="mast-actions">
+        <button class="ghost-btn" id="themeBtn" type="button">สลับธีม</button>
+        <button class="ghost-btn" id="exportBtn" type="button">ส่งออกสถานะ (CSV)</button>
+        <button class="ghost-btn" id="printBtn" type="button">พิมพ์ / PDF</button>
+      </div>
+    </div>
+
+    <div class="mast-title">
+      <div class="eyebrow">Monthly Technology Radar · ฉบับที่ 01</div>
+      <h1>สิ่งที่เปลี่ยนไปในโลกเทคโนโลยี <em>รอบเดือนล่าสุด</em></h1>
+      <p>สรุปการเปลี่ยนแปลงของ AI, Power Platform, Data และสาย Developer ที่กระทบหลักสูตรและเครื่องมือการสอนของ 9Expert พร้อมสถานะติดตามที่บันทึกไว้ในเครื่องของคุณ</p>
+    </div>
+
+    <dl class="mast-meta">
+      <div class="mm"><dt>ช่วงเวลาที่ครอบคลุม</dt><dd>9 ก.ค. – 12 ส.ค. 2026</dd></div>
+      <div class="mm"><dt>วันที่รวบรวม</dt><dd>12 สิงหาคม 2026</dd></div>
+      <div class="mm"><dt>จำนวนรายการ</dt><dd id="metaCount">—</dd></div>
+      <div class="mm"><dt>รอบถัดไป</dt><dd>ต้นเดือนกันยายน 2026</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="kpis" id="kpis"></div>
+
+  <!-- ============ headline picks ============ -->
+  <section id="picks-sec">
+    <div class="sec-head">
+      <h2>5 เรื่องที่ต้องรู้ก่อนใคร</h2>
+      <span class="note">ถ้ามีเวลาอ่านแค่ 2 นาที ให้อ่านห้าข้อนี้</span>
+    </div>
+    <div class="picks">
+      <article class="pick">
+        <div class="k">โมเดลเรือธงเปลี่ยนมือ</div>
+        <h3>Claude Opus 5 · GPT-5.6 · Gemini 3.6 Flash ออกภายในเดือนเดียว</h3>
+        <p>ทั้งสามค่ายเปลี่ยนโมเดลหลักในรอบ 5 สัปดาห์ ทุกตัวเป็น 1M context และคิดเงินถูกลงต่อหน่วยงาน สไลด์เปรียบเทียบโมเดลในทุกหลักสูตร AI ต้องอัปเดตทันที</p>
+      </article>
+      <article class="pick">
+        <div class="k">ยุคของ Agent เต็มตัว</div>
+        <h3>Copilot Studio Workflows GA + Claude Cowork ขึ้นคลาวด์</h3>
+        <p>Automation ย้ายจาก "กฎที่เขียนไว้" ไปเป็น "เป้าหมายที่ตั้งให้" หลักสูตร Power Automate และ Copilot Studio ต้องเพิ่มบทเรื่อง agentic workflow</p>
+      </article>
+      <article class="pick">
+        <div class="k">เส้นตายที่ต้องเตรียม</div>
+        <h3>o3 และ DALL·E ปิดสิ้นเดือนนี้ · AI Builder credits หมด 1 พ.ย.</h3>
+        <p>มีอย่างน้อย 7 กำหนดการที่กระทบสไลด์ เดโม และการคิดต้นทุนของลูกค้า ดูตารางเส้นตายด้านล่าง</p>
+      </article>
+      <article class="pick">
+        <div class="k">Power BI ทำงานบนเว็บได้จริง</div>
+        <h3>TMDL View บน Service + Copilot แก้ Semantic Model ได้</h3>
+        <p>งาน modeling ที่เคยต้องเปิด Desktop เท่านั้น ย้ายขึ้นเบราว์เซอร์แล้ว เป็นโอกาสเปิดหลักสูตร Power BI สาย Web Modeling</p>
+      </article>
+      <article class="pick">
+        <div class="k">มุมมองจาก Gartner</div>
+        <h3>GenAI ตกสู่ Trough of Disillusionment แต่ Agentic AI ยังพีค</h3>
+        <p>Gartner เตือนว่าโครงการ agentic AI กว่า 40% จะถูกยกเลิกภายในสิ้นปี 2027 จุดขายของ 9Expert คือ "ทำให้ใช้ได้จริง" ไม่ใช่ "ทำให้ตื่นเต้น"</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ filters + items ============ -->
+  <section id="feed-sec">
+    <div class="sec-head">
+      <h2>รายการเปลี่ยนแปลงทั้งหมด</h2>
+      <span class="note">คัดกรองด้วยชิปด้านล่าง แล้วตั้งสถานะติดตามได้ในแต่ละการ์ด</span>
+    </div>
+
+    <div class="controls">
+      <div class="ctl-row">
+        <div class="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <input type="search" id="q" placeholder="ค้นหาชื่อฟีเจอร์ เวอร์ชัน หรือคำสำคัญ…" aria-label="ค้นหา">
+        </div>
+        <select class="selectish" id="sortBy" aria-label="เรียงลำดับ">
+          <option value="impact">เรียงตามผลกระทบ</option>
+          <option value="date">เรียงตามวันที่ล่าสุด</option>
+          <option value="cat">เรียงตามหมวด</option>
+        </select>
+        <button class="chip reset" id="resetBtn" type="button">ล้างตัวกรองทั้งหมด</button>
+      </div>
+
+      <div class="ctl-row" id="catRow"><span class="grp-label">หมวด</span></div>
+      <div class="ctl-row" id="sevRow"><span class="grp-label">ผลกระทบ</span></div>
+      <div class="ctl-row" id="typeRow"><span class="grp-label">ประเภท</span></div>
+      <div class="ctl-row" id="statusRow"><span class="grp-label">สถานะติดตาม</span></div>
+    </div>
+
+    <div class="result-line">
+      <div>แสดง <b id="shown">0</b> จาก <b id="total">0</b> รายการ</div>
+      <div class="prog">
+        <span>ความคืบหน้าการติดตาม</span>
+        <span class="bar"><i id="progBar"></i></span>
+        <b class="mono" id="progText">0%</b>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>ไม่พบรายการที่ตรงกับตัวกรอง — ลองล้างตัวกรองแล้วค้นหาใหม่</div>
+  </section>
+
+  <!-- ============ deadlines ============ -->
+  <section id="deadline-sec">
+    <div class="sec-head">
+      <h2>ปฏิทินเส้นตาย</h2>
+      <span class="note">วันที่ที่ต้องแก้สไลด์ แก้เดโม หรือแจ้งลูกค้าล่วงหน้า</span>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>วันที่</th><th>เรื่อง</th><th>สิ่งที่ 9Expert ต้องทำ</th></tr></thead>
+        <tbody id="deadlineBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ gartner ============ -->
+  <section id="gartner-sec">
+    <div class="sec-head">
+      <h2>มุมมองจาก Gartner</h2>
+      <span class="note">ใช้อ้างอิงในสไลด์เปิดหลักสูตรและการคุยกับลูกค้าองค์กร</span>
+    </div>
+    <div class="gart">
+      <article class="gcard">
+        <div class="eyebrow">Hype Cycle for Agentic AI 2026</div>
+        <h3>Agentic AI ยังอยู่บนยอด Peak of Inflated Expectations</h3>
+        <p>ความสนใจสูงมากแต่ความพร้อมยังตามไม่ทัน Gartner ระบุว่าการใช้งานส่วนใหญ่ยังเป็นขอบเขตแคบ และ agent ที่ทำงานอัตโนมัติเต็มรูปแบบยังไม่พร้อมสำหรับ use case องค์กรส่วนใหญ่ ตัวขยับแรงที่สุดปีนี้คือ AI-ready data และ AI agents</p>
+        <div class="gstat"><b>17%</b><span>ขององค์กรที่ deploy AI agent แล้ว เทียบกับกว่า 60% ที่ตั้งใจทำภายใน 2 ปี</span></div>
+        <div class="links" style="margin-top:11px"><a href="https://www.gartner.com/en/articles/hype-cycle-for-agentic-ai" target="_blank" rel="noopener">Gartner: Hype Cycle for Agentic AI</a></div>
+      </article>
+
+      <article class="gcard">
+        <div class="eyebrow">Hype Cycle for Generative AI 2026</div>
+        <h3>GenAI เข้าสู่ Trough of Disillusionment</h3>
+        <p>องค์กรเริ่มเห็นทั้งศักยภาพและข้อจำกัดชัดขึ้น ผู้นำด้าน AI ยังพิสูจน์คุณค่าทางธุรกิจได้ยาก ขณะที่ LLM กลายเป็นเทคโนโลยีที่สุกงอมที่สุดบนเส้นโค้ง และ GenAI virtual assistant กำลังไต่สู่ Plateau of Productivity</p>
+        <div class="gstat"><b>&lt;30%</b><span>ของผู้นำ AI ที่บอกว่า CEO พอใจกับผลตอบแทนการลงทุน AI</span></div>
+        <div class="links" style="margin-top:11px"><a href="https://www.gartner.com/en/articles/hype-cycle-for-genai" target="_blank" rel="noopener">Gartner: Hype Cycle for GenAI</a></div>
+      </article>
+
+      <article class="gcard">
+        <div class="eyebrow">Prediction</div>
+        <h3>โครงการ Agentic AI กว่า 40% จะถูกยกเลิกภายในสิ้นปี 2027</h3>
+        <p>สาเหตุหลักคือต้นทุนบานปลาย คุณค่าทางธุรกิจไม่ชัด และการควบคุมความเสี่ยงไม่เพียงพอ Gartner ยังเตือนเรื่อง "agent washing" คือการรีแบรนด์ของเดิมให้ดูเป็น agent โดยประเมินว่าผู้ขายตัวจริงมีเพียงราว 130 ราย</p>
+        <div class="gstat"><b>40%+</b><span>ของโครงการ agentic AI ที่คาดว่าจะถูกยกเลิก</span></div>
+        <div class="links" style="margin-top:11px"><a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027" target="_blank" rel="noopener">Gartner Newsroom</a></div>
+      </article>
+
+      <article class="gcard">
+        <div class="eyebrow">Magic Quadrant · Analytics &amp; BI</div>
+        <h3>Microsoft เป็น Leader ต่อเนื่องปีที่ 19</h3>
+        <p>ตลาด BI ทั้งตลาดขยับ agentic analytics, governed semantic layer และ agent ที่ลงมือทำกับข้อมูลกลายเป็นมาตรฐานขั้นต่ำ ไม่ใช่จุดต่างอีกต่อไป จุดแข็งของ Microsoft คือการเชื่อม Power BI กับ Fabric</p>
+        <div class="gstat"><b>19</b><span>ปีติดต่อกันที่ Microsoft อยู่ในกลุ่ม Leaders</span></div>
+        <div class="links" style="margin-top:11px"><a href="https://blog.bismart.com/en/microsoft-leader-gartner-magic-quadrant-analytics-bi-2026" target="_blank" rel="noopener">สรุป MQ 2026 (Bismart)</a></div>
+      </article>
+
+      <article class="gcard">
+        <div class="eyebrow">Magic Quadrant · Enterprise AI Coding Agents</div>
+        <h3>หมวดใหม่ ที่เปลี่ยนจาก "ผู้ช่วย" เป็น "เอเจนต์"</h3>
+        <p>ฉบับแรกภายใต้ชื่อ Enterprise AI Coding Agents ประเมิน 12 ราย กลุ่ม Leaders คือ Anthropic, Cursor, GitHub และ OpenAI ส่วน AWS, Google, Alibaba Cloud และ Cognition อยู่กลุ่ม Challengers ซึ่งเป็นการสลับตำแหน่งจากรายงานยุค code assistant</p>
+        <div class="gstat"><b>~$10B</b><span>ขนาดตลาด enterprise AI coding agent ต่อปี (ประเมิน เม.ย. 2026)</span></div>
+        <div class="links" style="margin-top:11px"><a href="https://virtualizationreview.com/articles/2026/06/05/ai-firms-push-cloud-giants-from-leaders-quadrant-in-gartner-ai-coding-report.aspx" target="_blank" rel="noopener">สรุปผลการจัดอันดับ</a></div>
+      </article>
+
+      <article class="gcard">
+        <div class="eyebrow">Top Strategic Technology Trends</div>
+        <h3>ห้าธีมที่ Gartner ชี้ว่าจะกำหนดทิศทางองค์กร</h3>
+        <p>AI supercomputing platforms, multiagent systems, domain-specific language models, physical AI และ preemptive cybersecurity เป็นชุดเทรนด์ที่ใช้วางแผนหลักสูตรระยะ 12–18 เดือนได้ดี ส่วนชุดเทรนด์ปี 2027 จะเปิดตัวในงาน Symposium ปลายปีนี้</p>
+        <div class="gstat"><b>5</b><span>ธีมหลักที่เกี่ยวข้องกับหลักสูตรสาย AI และ Data โดยตรง</span></div>
+        <div class="links" style="margin-top:11px"><a href="https://www.gartner.com/en/articles/top-technology-trends-2026" target="_blank" rel="noopener">Gartner Top Tech Trends</a></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ recommendations ============ -->
+  <section id="action-sec">
+    <div class="sec-head">
+      <h2>ข้อเสนอเชิงปฏิบัติสำหรับหลักสูตร</h2>
+      <span class="note">แปลงการเปลี่ยนแปลงข้างต้นเป็นงานที่ทำได้จริงในรอบเดือนนี้</span>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>ลำดับ</th><th>สิ่งที่ควรทำ</th><th>เหตุผล</th><th>หลักสูตรที่กระทบ</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><strong>อัปเดตสไลด์เปรียบเทียบโมเดล AI ทุกหลักสูตร</strong></td><td>Opus 5, GPT-5.6 (Sol/Terra/Luna) และ Gemini 3.6 Flash ออกครบภายในเดือนเดียว ราคาและ context window เปลี่ยนหมด</td><td>ทุกหลักสูตรสาย Generative AI</td></tr>
+          <tr><td>2</td><td><strong>เปลี่ยนเดโมที่ยังใช้ o3 และ DALL·E</strong></td><td>o3 ปิด 26 ส.ค. และ DALL·E GPT ปิด 30 ส.ค. เดโมจะพังกลางคลาสถ้าไม่แก้</td><td>ChatGPT for Work, AI for Content</td></tr>
+          <tr><td>3</td><td><strong>เพิ่มบท "Agentic Workflow" ใน Power Automate / Copilot Studio</strong></td><td>Workflows designer GA แล้ว และ harness ใหม่รองรับ agent ที่ทำงานยาวข้ามหลายขั้นตอน</td><td>Power Automate, Copilot Studio</td></tr>
+          <tr><td>4</td><td><strong>เปิด Lab ใหม่ "Power BI Web Modeling"</strong></td><td>TMDL View บน Service และ Copilot ที่แก้ semantic model ได้ ทำให้สอน modeling โดยไม่ต้องลง Desktop ได้แล้ว</td><td>Power BI Advanced, Data Modeling</td></tr>
+          <tr><td>5</td><td><strong>ทำเอกสารเตือนลูกค้าเรื่อง AI Builder credits</strong></td><td>Credit ที่แถมมากับไลเซนส์จะถูกถอด 1 พ.ย. 2026 ต้องย้ายไป Copilot Credits ซึ่งกระทบงบประมาณลูกค้าโดยตรง</td><td>Power Platform Admin, Consulting</td></tr>
+          <tr><td>6</td><td><strong>ปรับ Lab ของ Power Apps ให้ใช้ Modern Controls</strong></td><td>Data grid modern control GA แล้ว ไอคอนเพิ่มเป็น ~180 ตัว และคอนโทรล Fluent UI ชุดเดิมมีเส้นทางเลิกใช้</td><td>Power Apps Canvas, Model-driven</td></tr>
+          <tr><td>7</td><td><strong>แพตช์เครื่องสอน SQL Server ให้เป็น CU7</strong></td><td>อัปเดตความปลอดภัย 14 ก.ค. ปิดช่องโหว่ยกระดับสิทธิ์ CVE-2026-55002 และ CU7 ออก 16 ก.ค.</td><td>SQL Server, Database Admin</td></tr>
+          <tr><td>8</td><td><strong>วางแผนหลักสูตร Python 3.15 ล่วงหน้า</strong></td><td>กำหนดออกตัวจริง 1 ต.ค. 2026 มาพร้อม lazy imports, sampling profiler และ UTF-8 เป็นค่าเริ่มต้น</td><td>Python Fundamentals, Data Science</td></tr>
+          <tr><td>9</td><td><strong>ใส่สถิติ Gartner ในสไลด์เปิดหลักสูตร AI</strong></td><td>ตัวเลข 17% ที่ deploy จริง และ 40% ที่จะถูกยกเลิก ช่วยวางตำแหน่ง 9Expert เป็นผู้สอนที่เน้นใช้งานได้จริง</td><td>ทุกหลักสูตรสาย AI สำหรับองค์กร</td></tr>
+          <tr><td>10</td><td><strong>ทดลอง Fabric Skills กับ Claude Code ในทีมก่อนเปิดสอน</strong></td><td>เป็นชุดเครื่องมือโอเพนซอร์สที่ให้ agent สร้างและแก้ Power BI report กับ semantic model ได้โดยตรง</td><td>Fabric, Power BI, AI for Analysts</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>วิธีอ่านรายงานฉบับนี้</h4>
+        <p>ทุกการ์ดมี 3 ส่วน คือ <strong style="color:#F8FAFD">มีอะไรเปลี่ยน</strong>, <strong style="color:#F8FAFD">ทำไม 9Expert ต้องสนใจ</strong> และลิงก์ต้นทาง ระดับผลกระทบประเมินจากผลต่อหลักสูตรและเครื่องมือที่ใช้สอน ไม่ใช่ความดังของข่าว</p>
+      </div>
+      <div>
+        <h4>การบันทึกสถานะ</h4>
+        <p>สถานะและโน้ตของแต่ละรายการถูกเก็บไว้ใน localStorage ของเบราว์เซอร์ที่คุณเปิดไฟล์นี้ ไม่มีการส่งข้อมูลออกไปที่ใด กดปุ่ม "ส่งออกสถานะ (CSV)" เพื่อนำไปทำต่อใน Excel หรือส่งต่อให้ทีม</p>
+      </div>
+      <div>
+        <h4>ขอบเขตการรวบรวม</h4>
+        <ul>
+          <li>ผู้ให้บริการโมเดล — Anthropic, OpenAI, Google</li>
+          <li>Microsoft — Power Platform, M365 Copilot, Fabric, SQL Server, .NET</li>
+          <li>เครื่องมือ AI — Cowork, Claude Code, Canva, Manus</li>
+          <li>สาย Developer — Python, Machine Learning, MCP</li>
+          <li>บทวิเคราะห์ — Gartner Hype Cycle และ Magic Quadrant</li>
+        </ul>
+      </div>
+      <div>
+        <h4>ทำรอบถัดไป</h4>
+        <p>เก็บไฟล์นี้เป็นแม่แบบ เปลี่ยนช่วงเวลาบนหัวรายงาน แล้วแทนที่ชุดข้อมูลในตัวแปร <span class="mono" style="color:#D4F73F">ITEMS</span> สถานะติดตามของรายการเดิมจะยังอยู่ เพราะผูกกับรหัสรายการไม่ใช่ลำดับ</p>
+      </div>
+    </div>
+    <div class="foot-bar">
+      <span>9EXPERT TRAINING · MONTHLY TECHNOLOGY RADAR · AUG 2026</span>
+      <span>อย่าหยุดเรียนรู้ · สอนสไตล์ใช้งานจริง</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ================= data ================= */
+const CATS = {
+  claude:      {n:"Claude / Anthropic", c:"#C15F3C"},
+  claudecode:  {n:"Claude Code",        c:"#8B5E3C"},
+  chatgpt:     {n:"ChatGPT / OpenAI",   c:"#10A37F"},
+  gemini:      {n:"Gemini / Google",    c:"#4285F4"},
+  powerbi:     {n:"Power BI",           c:"#B8A400"},
+  powerapps:   {n:"Power Apps",         c:"#742774"},
+  powerautomate:{n:"Power Automate",    c:"#0B6A0B"},
+  copilotstudio:{n:"Copilot Studio",    c:"#0F5C9E"},
+  m365copilot: {n:"M365 Copilot",       c:"#2486FF"},
+  excel:       {n:"Excel",              c:"#137245"},
+  powerpoint:  {n:"PowerPoint",         c:"#A63A1E"},
+  fabric:      {n:"Microsoft Fabric",   c:"#1C6B75"},
+  sqlserver:   {n:"SQL Server",         c:"#7A2530"},
+  dotnet:      {n:".NET",               c:"#5B2D8E"},
+  python:      {n:"Python / ML",        c:"#2A5E8C"},
+  canva:       {n:"Canva",              c:"#0C6D8E"},
+  manus:       {n:"Manus AI",           c:"#3E4C59"},
+  adjacent:    {n:"เทคโนโลยีข้างเคียง",  c:"#005CFF"},
+  gartner:     {n:"Gartner",            c:"#0D1B2A"}
+};
+const TYPES = {
+  model:{n:"โมเดลใหม่"}, feature:{n:"ฟีเจอร์ใหม่"}, ga:{n:"GA"}, preview:{n:"Preview"},
+  pricing:{n:"ราคา/ไลเซนส์"}, eol:{n:"เลิกใช้/เส้นตาย"}, security:{n:"ความปลอดภัย"}, research:{n:"บทวิเคราะห์"}
+};
+const SEV = {high:{n:"สูง"}, mid:{n:"กลาง"}, low:{n:"เฝ้าดู"}};
+const STATUSES = ["ยังไม่ได้ดู","กำลังศึกษา","ปรับหลักสูตรแล้ว","ไม่เกี่ยวข้อง"];
+
+const ITEMS = [
+/* ---------- Claude / Anthropic ---------- */
+{id:"opus5", cat:"claude", d:"2026-07-24", sev:"high", t:["model"],
+ h:"Claude Opus 5 ขึ้นเป็นเรือธงตัวใหม่ แทน Opus 4.8",
+ w:"context window 1M token, output สูงสุด 128K, เปิด adaptive thinking เป็นค่าเริ่มต้น และมีระดับ effort ให้เลือก 5 ระดับ ราคาคงเดิมที่ $5/$25 ต่อล้าน token ซึ่งเป็นครึ่งหนึ่งของ Fable 5 ที่ $10/$50 โดยรวม 1M context ไว้แล้วไม่มีค่าธรรมเนียม long-context เพิ่ม",
+ y:"ค่าใช้จ่ายจริงอาจสูงขึ้นแม้ราคาต่อ token เท่าเดิม เพราะ thinking token คิดเป็น output ต้องอธิบายเรื่องนี้ในคลาสที่สอนคุมต้นทุน API",
+ l:[{t:"ประกาศจาก Anthropic", u:"https://www.anthropic.com/news/claude-opus-5"},{t:"เอกสารสิ่งที่เปลี่ยน", u:"https://platform.claude.com/docs/en/about-claude/models/whats-new-opus-5"},{t:"บทวิเคราะห์ VentureBeat", u:"https://venturebeat.com/orchestration/anthropic-launches-claude-opus-5-a-cheaper-ai-model-for-coding-agents-and-enterprise-workflows"}]},
+
+{id:"sonnet5-price", cat:"claude", d:"2026-09-01", sev:"high", t:["pricing","eol"],
+ h:"ราคาโปรโมชัน Claude Sonnet 5 หมดอายุ 31 ส.ค. 2026",
+ w:"Sonnet 5 เปิดตัว 30 มิ.ย. 2026 เป็นโมเดลเริ่มต้นแทน Sonnet 4.6 พร้อม context 1M แบบ native ราคาโปรโมชัน $2/$10 ต่อล้าน token ใช้ได้ถึง 31 ส.ค. จากนั้นขึ้นเป็น $3/$15 ตั้งแต่ 1 ก.ย. 2026",
+ y:"ตัวเลขต้นทุนในสไลด์และไฟล์คำนวณ ROI ที่ใช้สอนอยู่ตอนนี้จะผิดทันทีในเดือนกันยายน ต้องแก้ก่อนคลาสรอบถัดไป",
+ l:[{t:"ตารางราคา Claude ทุกรุ่น", u:"https://benchlm.ai/anthropic/api-pricing"},{t:"เอกสารราคา Anthropic", u:"https://platform.claude.com/docs/en/about-claude/pricing"}]},
+
+{id:"claude-lineup", cat:"claude", d:"2026-08-12", sev:"mid", t:["model"],
+ h:"ไลน์อัปโมเดล Claude ปัจจุบันมี 4 ระดับ",
+ w:"Fable 5 ($10/$50) เป็นตัวท็อป, Opus 5 ($5/$25) เป็นเรือธงใช้งานทั่วไป, Sonnet 5 เป็นค่าเริ่มต้น และ Haiku 4.5 ($1/$5) สำหรับงานเร็วราคาถูก ทั้งนี้ prompt caching ลดค่า input ได้ถึง 90% และ Batch API ลด 50% ทั้ง input และ output",
+ y:"เป็นตารางที่ใช้ได้ทันทีในหลักสูตร AI Model Comparison และช่วยลูกค้าเลือกโมเดลตามงบ",
+ l:[{t:"สรุปราคาทุกรุ่น", u:"https://www.aipricing.guru/anthropic-pricing/"}]},
+
+{id:"cowork-cloud", cat:"claude", d:"2026-07-07", sev:"high", t:["feature","preview"],
+ h:"Claude Cowork ย้ายขึ้นคลาวด์ ทำงานต่อได้แม้ปิดเครื่อง",
+ w:"เริ่มทยอยเปิด 7 ก.ค. 2026 โดยให้ผู้ใช้ Claude Max ก่อนแล้วขยายไปแผนอื่น สั่งงานจากเครื่องหนึ่ง ติดตามผลจากอีกเครื่อง และงานยังเดินต่อโดยไม่ต้องเปิดโน้ตบุ๊กค้างไว้ ก่อนหน้านี้ Cowork ขึ้น GA บน macOS และ Windows เมื่อ 9 เม.ย. 2026 พร้อม role-based access control, group spend limit และ usage analytics",
+ y:"หลักสูตรและบทความเรื่อง Claude Cowork ของ 9Expert ต้องเพิ่มส่วนการใช้งานข้ามอุปกรณ์และการคุมค่าใช้จ่ายระดับทีม",
+ l:[{t:"TechCrunch", u:"https://techcrunch.com/2026/07/07/the-coding-agent-wars-are-spilling-into-the-rest-of-the-office-claude-cowork/"},{t:"NBC News", u:"https://www.nbcnews.com/tech/tech-news/anthropic-will-make-claude-cowork-available-users-cloud-rcna353218"}]},
+
+/* ---------- Claude Code ---------- */
+{id:"cc-july", cat:"claudecode", d:"2026-07-01", sev:"high", t:["feature"],
+ h:"Claude Code v2.1.196–198 เปลี่ยนวิธีทำงานของ subagent",
+ w:"subagent รันเป็น background โดยค่าเริ่มต้น, Claude in Chrome ขึ้น GA, เพิ่ม skill /dataviz, ตั้ง Sonnet 5 เป็นโมเดลเริ่มต้นพร้อม context 1M แบบ native และเพิ่ม organization default model, ชื่อ session ที่อ่านออก, ไฟล์แนบที่คลิกได้ รวมถึงการทำ MCP security hardening",
+ y:"เนื้อหา Lab เรื่อง subagent ในหลักสูตร Claude Code ต้องปรับ เพราะพฤติกรรมค่าเริ่มต้นเปลี่ยนไปจากเดิม",
+ l:[{t:"Claude Code Changelog", u:"https://claudelog.com/claude-code-changelog/"},{t:"สรุปรายรุ่น", u:"https://claudefa.st/blog/guide/changelog"}]},
+
+{id:"cc-nested", cat:"claudecode", d:"2026-07-24", sev:"mid", t:["feature"],
+ h:"subagent ซ้อน subagent ได้ลึกถึง 3 ชั้น",
+ w:"ค่าเริ่มต้นเพิ่มจาก 1 เป็น 3 ชั้น ปิดได้ด้วย CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1 นอกจากนี้ /code-review เปลี่ยนไปรันเป็น background subagent ตั้งแต่ 20 ก.ค. และตั้งแต่ 18 ก.ค. Claude จะไม่เรียก /verify กับ /code-review เองอีกต่อไป ต้องพิมพ์สั่งเอง",
+ y:"เป็นหัวข้อที่ดีสำหรับ Lab ขั้นสูงเรื่องการออกแบบทีม agent และการควบคุมต้นทุนเมื่อ agent แตกตัวเอง",
+ l:[{t:"Changelog Archive", u:"https://claude-world.com/changelog/"}]},
+
+{id:"cc-aug", cat:"claudecode", d:"2026-08-08", sev:"low", t:["feature"],
+ h:"v2.1.226 ปลดเพดาน 200 subagent ต่อ session",
+ w:"session ที่รันยาวไม่ปฏิเสธการสร้าง agent ใหม่แล้ว แต่ยังคงมีเพดานเรื่องจำนวนที่รันพร้อมกันและความลึก พร้อมปรับกฎของ Write tool ให้โมเดลรุ่นใหม่เขียนทับไฟล์ที่ยังไม่ได้อ่านใน session นั้นได้ และปรับเมนู slash command ให้อ่านง่ายขึ้น",
+ y:"กระทบเวิร์กช็อปที่ให้ผู้เรียนรัน session ยาว ๆ ควรอัปเดตเวอร์ชันบนเครื่องสอนก่อนคลาส",
+ l:[{t:"สรุปทุก release", u:"https://www.havoptic.com/tools/claude-code"}]},
+
+/* ---------- ChatGPT / OpenAI ---------- */
+{id:"gpt56", cat:"chatgpt", d:"2026-07-09", sev:"high", t:["model"],
+ h:"GPT-5.6 มาเป็นชุด 3 ตัว คือ Sol, Terra และ Luna",
+ w:"Sol เน้น reasoning ระดับ frontier และงาน agentic ระยะยาว ราคา $5/$30, Terra เป็นตัวใช้งานทั่วไปที่แรงเทียบ GPT-5.5 แต่ถูกลงครึ่งหนึ่ง ราคา $2.50/$15 และ Luna เร็วที่สุดถูกที่สุด ราคา $1/$6 มีสวิตช์ max reasoning และโหมด ultra ที่แตก subagent ทำงานขนานกันในงานยาก ฝั่ง API เพิ่ม Programmatic Tool Calling, Multi-agent beta, prompt cache breakpoint และการคง reasoning ข้ามเทิร์น",
+ y:"เป็นการกลับมาของการเลือกโมเดลตามงาน หลักสูตร ChatGPT ต้องสอนวิธีเลือกระหว่างสามตัวนี้ ไม่ใช่แค่ใช้ตัวเดียว",
+ l:[{t:"OpenAI: Previewing GPT-5.6 Sol", u:"https://openai.com/index/previewing-gpt-5-6-sol/"},{t:"สรุปเชิงลึก", u:"https://kie.ai/blog/gpt-5-6-sol-terra-luna-deep-dive"}]},
+
+{id:"oai-eol", cat:"chatgpt", d:"2026-08-26", sev:"high", t:["eol"],
+ h:"o3, DALL·E GPT และ Atlas ทยอยปิดในเดือนสิงหาคม",
+ w:"o3 ถูกถอดออกจาก ChatGPT วันที่ 26 ส.ค. 2026 หลังครบช่วง sunset 90 วัน, DALL·E GPT ตัวทางการปิด 30 ส.ค. 2026 โดยแนะนำให้ย้ายไปใช้ ChatGPT Images และให้ดาวน์โหลดภาพเก่าเก็บไว้ ส่วน Atlas หยุดทำงานตั้งแต่ 9 ส.ค. 2026",
+ y:"ต้องไล่ตรวจสไลด์ สคริปต์เดโม และคลิปสอนที่ยังอ้างถึงสามตัวนี้ ก่อนที่จะพังกลางคลาส",
+ l:[{t:"ChatGPT Release Notes", u:"https://help.openai.com/en/articles/6825453-chatgpt-release-notes"},{t:"Model Release Notes", u:"https://help.openai.com/en/articles/9624314-model-release-notes"}]},
+
+{id:"oai-aug", cat:"chatgpt", d:"2026-08-05", sev:"mid", t:["feature"],
+ h:"Fast mode รองรับ prompt ยาว และ Voice อัปโหลดไฟล์ได้",
+ w:"Fast mode รองรับ long-context สำหรับ GPT-5.6 Sol, Terra และ Luna โดย prompt ที่เกิน 272K token เร็วกว่า Standard ได้ถึง 2.5 เท่า ส่วน GPT-Live ใน ChatGPT Voice อัปโหลดไฟล์ได้แล้วและใช้กับ Projects ได้ นอกจากนี้ ChatGPT จองร้านอาหารผ่าน OpenTable, Resy และ Yelp ได้ทุกแผน",
+ y:"เนื้อหาเรื่องการวิเคราะห์เอกสารยาวและการใช้เสียงในคลาส Productivity ปรับให้ทันสมัยได้ทันที",
+ l:[{t:"ChatGPT Release Notes", u:"https://help.openai.com/en/articles/6825453-chatgpt-release-notes"}]},
+
+/* ---------- Gemini ---------- */
+{id:"gem36", cat:"gemini", d:"2026-07-21", sev:"high", t:["model"],
+ h:"Gemini 3.6 Flash เป็นม้างานตัวใหม่ ใช้ token น้อยลง 17%",
+ w:"context 1M ราคา $1.50/$7.50 ต่อล้าน token ดีขึ้นทั้งด้าน coding, multimodal และงานความรู้ จุดเด่นคือใช้ขั้นตอน reasoning และการเรียก tool น้อยลงในงานหลายขั้น จึงใช้ output token น้อยลงราว 17% เทียบรุ่นก่อน ออกพร้อมกับ Gemini 3.5 Flash-Lite ที่ให้ 350 token ต่อวินาที สำหรับงาน throughput สูง และ Gemini 3.5 Flash Cyber",
+ y:"เป็นตัวเลือกที่คุ้มที่สุดในกลุ่มสำหรับงาน batch และ automation ควรเพิ่มในตารางเปรียบเทียบต้นทุนต่องาน",
+ l:[{t:"9to5Google", u:"https://9to5google.com/2026/07/21/gemini-3-6-flash-launch/"},{t:"บทวิเคราะห์", u:"https://www.digitalapplied.com/blog/gemini-3-6-flash-launch-analysis-google-workhorse-2026"}]},
+
+{id:"gem-drop", cat:"gemini", d:"2026-07-31", sev:"mid", t:["feature"],
+ h:"Gemini Drop เดือนกรกฎาคม รวม 6 อัปเดต",
+ w:"ไฮไลต์คือ Gemini Spark ผู้ช่วย agentic แบบ 24 ชั่วโมงที่เริ่มเปิดทั่วโลกให้สมาชิก, โหมดเสียงระดับระบบบน Mac ที่เรียกด้วยการกดค้างปุ่ม Fn แล้วถอดเสียงเป็นข้อความสะอาดโดยตัดคำเติมอย่าง อืม ออกให้, ฟีเจอร์สร้าง Avatar, การเชื่อมกับแอปอื่นที่กว้างขึ้น และการสร้างภาพเฉพาะบุคคลผ่าน Personal Intelligence",
+ y:"โหมดเสียงบน Mac เป็นเดโมที่เห็นผลเร็วมากในคลาส Productivity สำหรับผู้บริหาร",
+ l:[{t:"Gemini Drop กรกฎาคม 2026", u:"https://blog.google/products-and-platforms/products/gemini/gemini-drop-july-2026/"},{t:"สรุป 6 อัปเดต", u:"https://www.studioglobal.ai/discover/answers/what-are-the-key-features-and-updates-6a6d5443e314048cd910ddce"}]},
+
+{id:"gem-docs", cat:"gemini", d:"2026-07-15", sev:"mid", t:["feature"],
+ h:"Gemini ใน Google Docs สร้างและแก้ภาพ ไดอะแกรม อินโฟกราฟิกได้",
+ w:"สั่งด้วยภาษาธรรมชาติและระบบเข้าใจบริบทของเอกสารเพื่อสร้างภาพที่เกี่ยวข้อง มาพร้อมกับ Workspace feature drop เดือนกรกฎาคมที่รวมอัปเดตของ Meet และบริการอื่น",
+ y:"เทียบเคียงกับ Copilot ใน Word ได้ตรง ๆ เหมาะทำสไลด์เปรียบเทียบ Google Workspace กับ Microsoft 365 ในคลาสองค์กร",
+ l:[{t:"Google Workspace Blog", u:"https://workspace.google.com/blog/product-announcements/july-2026-workspace-feature-drop"}]},
+
+/* ---------- Power BI ---------- */
+{id:"pbi-tmdl", cat:"powerbi", d:"2026-07-15", sev:"high", t:["feature","preview"],
+ h:"TMDL View ใช้ได้บน Power BI Service แล้ว",
+ w:"นักพัฒนาและ senior analyst เขียนสคริปต์ แก้ไข และ apply การเปลี่ยนแปลงกับ semantic model ได้จาก code editor ในเบราว์เซอร์ โดยไม่ต้องสลับไป Power BI Desktop หรือดาวน์โหลดไฟล์โมเดล พร้อมกับ Model Options ที่ย้ายเข้ามาอยู่ใน Service",
+ y:"เปิดทางทำ Lab ที่ผู้เรียนไม่ต้องลงโปรแกรมบนเครื่องเลย เหมาะกับคลาสออนไลน์และองค์กรที่ล็อกเครื่อง",
+ l:[{t:"Power BI July 2026 Feature Summary", u:"https://community.fabric.microsoft.com/t5/Power-BI-Updates-Blog/Power-BI-July-2026-Feature-Summary/ba-p/5303533"},{t:"บทวิเคราะห์", u:"https://medium.com/microsoft-power-bi/power-bi-july-2026-the-month-the-browser-became-a-real-modeling-tool-0886c711a9e8"}]},
+
+{id:"pbi-cf", cat:"powerbi", d:"2026-07-15", sev:"mid", t:["feature"],
+ h:"Conditional formatting ใช้กับ line chart และ visual ที่มี legend ได้",
+ w:"เป็นคำขอที่ชุมชนรอมานาน นอกจากนี้ยังขยาย modern visual defaults และเพิ่ม Drill Down Scatter PRO ที่รองรับการ drill หลายระดับ, เส้น regression แบบไดนามิก, การไฮไลต์พื้นที่และ threshold รวมถึงการเลือกแบบ lasso",
+ y:"เป็นเนื้อหาที่ใส่เพิ่มได้ทันทีในบท Visualization Formatting ของหลักสูตร Power BI ระดับกลาง",
+ l:[{t:"สรุปฟีเจอร์ 10 ข้อ", u:"https://blog.bismart.com/en/power-bi-july-2026-updates"},{t:"Enterprise DNA", u:"https://enterprisedna.co/resources/news/power-bi-july-2026-feature-summary-tmdl-web-conditional-formatting/"}]},
+
+{id:"pbi-copilot-model", cat:"powerbi", d:"2026-07-01", sev:"mid", t:["preview"],
+ h:"Copilot ช่วยแก้ semantic model ผ่านภาษาธรรมชาติ",
+ w:"Copilot in web modeling อยู่ในสถานะ Preview ช่วยวิเคราะห์และปรับปรุงโมเดลด้วยภาษาธรรมชาติ ตั้งแต่จัดระเบียบชื่อ measure ไปจนถึงสร้าง metric สำคัญ พร้อมคำแนะนำที่ช่วยเรื่อง performance และทำให้โมเดลพร้อมสำหรับ AI มากขึ้น โดยใช้การตั้งค่า Prep for AI ร่วมกับ data agent",
+ y:"คำว่า AI-ready semantic model กำลังกลายเป็นทักษะใหม่ของ BI developer ควรเปิดเป็นหัวข้อใหม่ในหลักสูตร Data Modeling",
+ l:[{t:"Copilot in web modeling (Preview)", u:"https://community.fabric.microsoft.com/t5/Power-BI-Updates-Blog/Copilot-in-web-modeling-Preview/ba-p/5182287"},{t:"เอกสาร Microsoft Learn", u:"https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-semantic-models"}]},
+
+{id:"pbi-api", cat:"powerbi", d:"2026-07-15", sev:"mid", t:["feature"],
+ h:"Org apps มี CRUD API และ paginated report จัดการผ่าน REST ได้",
+ w:"ผู้ดูแลระบบสร้าง อ่าน แก้ไข ลบ และแสดงรายการ org apps กับ audiences ผ่าน API ได้แล้ว ส่วน paginated report รองรับ lifecycle management ผ่าน REST API สำหรับ deployment pipeline และธรรมาภิบาลระดับองค์กร ขณะที่ org app audiences ขยายไปถึงแอปมือถือ iOS และ Android",
+ y:"เป็นเนื้อหาระดับ admin ที่ขายได้กับลูกค้าองค์กรใหญ่ เหมาะเพิ่มในหลักสูตร Power BI Administration",
+ l:[{t:"Power BI July 2026 Feature Summary", u:"https://community.fabric.microsoft.com/t5/Power-BI-Updates-Blog/Power-BI-July-2026-Feature-Summary/ba-p/5303533"}]},
+
+{id:"pbi-aug", cat:"powerbi", d:"2026-08-01", sev:"low", t:["feature"],
+ h:"เดือนสิงหาคม ตั้งค่า semantic model ย้ายไปอยู่ใน side pane",
+ w:"การตั้งค่าเปิดเป็นแผงด้านข้างแทนหน้าเต็ม เพื่อไม่ให้เสียบริบทที่กำลังทำอยู่ และฟังก์ชัน LOOKUP ใน visual calculations เพิ่มโหมด INFERRED ที่คำนวณเองว่าพิกัดที่ให้มาหมายถึงคอลัมน์แกนใด",
+ y:"เป็นรายละเอียดเล็กแต่กระทบภาพหน้าจอในเอกสารประกอบการสอน ควรถ่ายภาพใหม่ตอนอัปเดตรอบหน้า",
+ l:[{t:"Power BI What's New", u:"https://github.com/MicrosoftDocs/powerbi-docs/blob/main/powerbi-docs/fundamentals/whats-new.md"}]},
+
+/* ---------- Power Apps ---------- */
+{id:"pa-datagrid", cat:"powerapps", d:"2026-08-06", sev:"high", t:["ga"],
+ h:"Data grid modern control ขึ้น GA สำหรับ canvas app",
+ w:"เป็นตารางประสิทธิภาพสูงที่แสดงข้อมูลได้หนาแน่นพร้อมช่องค้นหาในตัว สร้างคอลัมน์อัตโนมัติเมื่อเชื่อม data source และปลดล็อกแต่ละคอลัมน์เพื่อปรับแต่งด้วยสูตร Power Fx ได้",
+ y:"เป็นคอนโทรลที่ผู้เรียนถามหามาตลอด ควรแทนที่ Gallery ในบางบทเรียนของ Lab ตารางข้อมูล",
+ l:[{t:"Power Platform July/August 2026 update", u:"https://www.microsoft.com/en-us/power-platform/blog/2026/08/06/whats-new-in-power-platform-july-august-2026-feature-update/"}]},
+
+{id:"pa-modern", cat:"powerapps", d:"2026-08-06", sev:"high", t:["ga","eol"],
+ h:"ชุด Modern controls ครบขึ้น พร้อมเส้นทางเลิกใช้ของคอนโทรลรุ่นเก่า",
+ w:"modern form ใช้ data card รุ่นใหม่และแก้ปัญหาการ binding กับการประเมิน Power Fx รวมถึงพฤติกรรมของ ResetForm และ date picker, toggle กับ checkbox ขึ้น GA, rating รองรับครึ่งดาว, card control ปรับแต่งข้อความได้ และคลังไอคอนขยายจากราว 56 เป็นราว 180 ตัว พร้อมเทมเพลต Fluent 2 ชุดใหม่ ขณะเดียวกัน Microsoft ประกาศแนวทางเลิกใช้คอนโทรล Fluent UI รุ่นเก่าพร้อมคู่มืออัปเกรด",
+ y:"Lab ของ Power Apps ที่ยังใช้คอนโทรลคลาสสิกควรวางแผนย้ายภายในรอบนี้ ก่อนที่เอกสารรุ่นเก่าจะตกยุค",
+ l:[{t:"Power Platform July/August 2026 update", u:"https://www.microsoft.com/en-us/power-platform/blog/2026/08/06/whats-new-in-power-platform-july-august-2026-feature-update/"},{t:"แผนฟีเจอร์ 2026 Wave 1", u:"https://learn.microsoft.com/en-us/power-platform/release-plan/2026wave1/power-apps/planned-features"}]},
+
+/* ---------- Power Automate ---------- */
+{id:"pauto-groups", cat:"powerautomate", d:"2026-08-06", sev:"mid", t:["ga","pricing"],
+ h:"Flow groups แชร์ process license capacity ข้ามหลาย flow ได้",
+ w:"เดิมความจุของ process license ผูกกับ flow เดียว ตอนนี้จัดกลุ่มเพื่อใช้ร่วมกันได้ ช่วยลดจำนวนไลเซนส์ที่ต้องซื้อ พร้อมกับ PGP cryptography สำหรับ desktop flow และเอกสารอ้างอิง trigger action ชุดใหม่",
+ y:"เป็นประเด็นเรื่องต้นทุนที่ลูกค้าองค์กรถามบ่อย ควรเพิ่มเป็นเคสในหลักสูตร Power Automate สำหรับผู้ดูแลระบบ",
+ l:[{t:"Power Platform July/August 2026 update", u:"https://www.microsoft.com/en-us/power-platform/blog/2026/08/06/whats-new-in-power-platform-july-august-2026-feature-update/"}]},
+
+{id:"pauto-cli", cat:"powerautomate", d:"2026-08-06", sev:"mid", t:["ga"],
+ h:"Power Automate plugin ใช้ได้ใน GitHub Copilot CLI และ Claude Code",
+ w:"อยู่ใน Power Platform skills marketplace ให้สร้าง แก้ไข รัน และดีบัก cloud flow ผ่านการสนทนาภาษาธรรมชาติในเทอร์มินัล",
+ y:"เป็นสะพานเชื่อมหลักสูตร Power Automate กับหลักสูตร Claude Code ได้ตรง ๆ เหมาะทำเป็นหลักสูตรใหม่สำหรับ citizen developer สายเทคนิค",
+ l:[{t:"Power Platform July/August 2026 update", u:"https://www.microsoft.com/en-us/power-platform/blog/2026/08/06/whats-new-in-power-platform-july-august-2026-feature-update/"}]},
+
+{id:"pauto-repair", cat:"powerautomate", d:"2026-08-06", sev:"mid", t:["preview"],
+ h:"AI ช่วยซ่อม UI automation ที่พังเอง",
+ w:"อยู่ในสถานะ Preview ช่วยแก้ desktop flow ที่ล้มเพราะหน้าจอแอปเปลี่ยน นอกจากนี้ยังมี normalized schema สำหรับการสร้าง process ในสถานะ Preview และการกู้คืน flow ที่เพิ่งลบไป",
+ y:"ตอบโจทย์ปัญหาที่ผู้เรียนสาย RPA เจอบ่อยที่สุด คือ selector พังเมื่อแอปอัปเดต",
+ l:[{t:"Power Platform July/August 2026 update", u:"https://www.microsoft.com/en-us/power-platform/blog/2026/08/06/whats-new-in-power-platform-july-august-2026-feature-update/"}]},
+
+{id:"pauto-diff", cat:"powerautomate", d:"2026-05-13", sev:"mid", t:["ga"],
+ h:"เปรียบเทียบเวอร์ชันของ flow แบบเคียงข้างกัน",
+ w:"เห็นชัดว่าอะไรถูกเพิ่ม ลบ หรือแก้ พร้อมแสดงความต่างของตัวแปร องค์ประกอบ UI รูปภาพ และคุณสมบัติของ flow ทำให้เห็นภาพรวมทางเทคนิคว่า flow เปลี่ยนไปอย่างไรตามเวลา",
+ y:"เป็นฟีเจอร์ที่ทำให้สอนเรื่อง ALM และการทำงานเป็นทีมใน Power Automate ได้เป็นรูปธรรมขึ้นมาก",
+ l:[{t:"รายละเอียดฟีเจอร์", u:"https://www.azurecurve.co.uk/2026/07/new-functionality-in-microsoft-power-automate-2026-wave-1-compare-flow-versions/"}]},
+
+/* ---------- Copilot Studio ---------- */
+{id:"cs-workflows", cat:"copilotstudio", d:"2026-08-03", sev:"high", t:["ga"],
+ h:"Workflows designer ขึ้น GA แล้ว",
+ w:"ออกแบบ ประเมินผล และ publish agentic automation ได้บน visual canvas โดยไม่ต้องเขียนโค้ด จุดต่างจาก automation แบบเดิมคือ workflow สามารถ reason กับ input ที่ไม่มีโครงสร้างแล้วตัดสินใจเองว่าขั้นถัดไปควรทำอะไร ตัว designer มี layout แบบยืดหยุ่นสลับแนวตั้งแนวนอน, note บน node, ค้นหาบน canvas และการมอบหมาย Human Review กลางกระบวนการ",
+ y:"เป็นการเปลี่ยนกระบวนทัศน์จาก cloud flow เดิม ต้องเพิ่มโมดูลใหม่ในหลักสูตร Copilot Studio และอธิบายความต่างระหว่าง Cloud flow, Agent flow และ Workflow ให้ชัด",
+ l:[{t:"New workflows designer", u:"https://m365admin.handsontek.net/microsoft-copilot-studio-new-workflows-designer/"},{t:"แผน 2026 Wave 1", u:"https://learn.microsoft.com/en-us/power-platform/release-plan/2026wave1/microsoft-copilot-studio/planned-features"}]},
+
+{id:"cs-harness", cat:"copilotstudio", d:"2026-08-01", sev:"mid", t:["feature"],
+ h:"Runtime ใหม่รองรับ agent ที่ทำงานยาวและมุ่งเป้าหมาย",
+ w:"harness ที่สร้างใหม่ทำให้ agent วางแผน ลงมือ และปรับตัวข้ามหลายขั้นตอนภายใน workflow ที่กำหนดไว้ ทีมสามารถฝัง agent เป็น node ในเวิร์กโฟลว์เพื่อจัดการงานที่ซับซ้อนและไม่เป็นเส้นตรง",
+ y:"เป็นคำตอบของคำถามยอดฮิตในคลาสว่า agent ต่างจาก flow อย่างไร ควรทำ Lab เปรียบเทียบสองแบบให้เห็นภาพ",
+ l:[{t:"สรุปอัปเดตสิงหาคม 2026", u:"https://www.hubsite365.com/en-ww/crm-pages/inside-the-new-agent-and-workflow-harness-copilot-studio-updates-august-2026-eb36a7d1-fe43-4b8a-8cf8-f299a1cf44b2.htm"}]},
+
+{id:"cs-credits", cat:"copilotstudio", d:"2026-11-01", sev:"high", t:["pricing","eol"],
+ h:"AI Builder credits ที่แถมมากับไลเซนส์ถูกถอด 1 พ.ย. 2026",
+ w:"credit 5,000 หน่วยที่เคยแถมมากับไลเซนส์ Power Platform และ Dynamics จะหายไป ความสามารถของ AI Builder จะคิดค่าใช้จ่ายผ่าน Copilot Credits ในอัตราที่สูงขึ้น ซื้อได้ทั้งแบบ pay-as-you-go, prepurchase plan และ prepaid pack ส่วนความจุ Dataverse ยังคิด $40/GB/เดือน สำหรับ database โดยมีโควตาเริ่มต้น 15 GB",
+ y:"เป็นเรื่องงบประมาณที่ต้องแจ้งลูกค้าล่วงหน้าอย่างน้อยหนึ่งไตรมาส ควรทำเอกสารสรุปหนึ่งหน้าแจกในคลาส Power Platform Admin",
+ l:[{t:"Power Platform Licensing 2026", u:"https://redresscompliance.com/microsoft-power-platform-licensing-guide-2026.html"},{t:"Copilot Studio Licensing Guide", u:"https://samexpert.com/copilot-studio-licensing-guide/"}]},
+
+/* ---------- M365 Copilot ---------- */
+{id:"m365-models", cat:"m365copilot", d:"2026-07-30", sev:"high", t:["model"],
+ h:"GPT-5.6 และ Claude Sonnet 5 เข้ามาอยู่ใน Microsoft 365 Copilot",
+ w:"GPT-5.6 ปรับให้เหมาะกับงานความรู้ใน Microsoft 365 และให้ reasoning ที่ดีขึ้นกับงานหลายขั้นตอน ส่วน Claude Sonnet 5 ออกแบบมาสำหรับงาน agentic ที่ต้องร่างเอกสาร วิเคราะห์สเปรดชีต และสร้างงานนำเสนอ ใช้ได้ใน Copilot สำหรับ Word, PowerPoint และ Cowork",
+ y:"Copilot ไม่ใช่ OpenAI อย่างเดียวอีกต่อไป เป็นประเด็นที่ต้องอธิบายในทุกคลาส M365 Copilot รวมถึงเรื่องการเลือกโมเดลตามงาน",
+ l:[{t:"Release Notes for Microsoft 365 Copilot", u:"https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes"},{t:"สรุปเดือนกรกฎาคม", u:"https://supersimple365.com/whats-new-in-microsoft-365-and-copilot-july-2026/"}]},
+
+{id:"m365-agents", cat:"m365copilot", d:"2026-07-30", sev:"mid", t:["feature"],
+ h:"@mention เรียก agent ของ Word, Excel และ PowerPoint ได้ใน Copilot Chat",
+ w:"ผู้ใช้สร้างเอกสาร สเปรดชีต และงานนำเสนอได้โดยไม่ต้องออกจากแอป Copilot นอกจากนี้ Copilot Notebooks แปลงโน้ตเป็นไฟล์ Word, Excel หรือ PowerPoint และวาด mind map ได้ พร้อมความสามารถกำหนดขอบเขตแหล่งข้อมูลที่ Copilot จะใช้ตอบ",
+ y:"เป็นวิธีทำงานแบบใหม่ที่ควรเป็นบทเปิดของหลักสูตร M365 Copilot แทนการไล่สอนทีละแอปแบบเดิม",
+ l:[{t:"Release Notes for Microsoft 365 Copilot", u:"https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes"}]},
+
+{id:"m365-admin", cat:"m365copilot", d:"2026-07-30", sev:"mid", t:["preview"],
+ h:"รายงานการใช้งาน Copilot Connectors และ Agent 365 Dashboard",
+ w:"รายงาน Copilot Connectors usage อยู่ใน Public Preview บน Microsoft 365 admin center ช่วยให้ IT เห็นว่าผู้ใช้ได้ประโยชน์จากความรู้ขององค์กรที่เชื่อมเข้ามาอย่างไร ส่วน Agent 365 Dashboard ใน Insights ให้ผู้บริหารดูการใช้งาน agent แยกตามกลุ่ม ติดตาม retention และเปรียบเทียบแนวโน้ม",
+ y:"เป็นเนื้อหาสำหรับหลักสูตรสาย adoption และการวัดผล ซึ่งเป็นคำถามที่ลูกค้าองค์กรถามหลังซื้อ Copilot ไปแล้ว",
+ l:[{t:"Release Notes for Microsoft 365 Copilot", u:"https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes"}]},
+
+/* ---------- Excel ---------- */
+{id:"xl-citations", cat:"excel", d:"2026-07-30", sev:"mid", t:["feature"],
+ h:"Copilot ใน Excel มี inline citation ตรวจสอบที่มาได้",
+ w:"เปิดแต่ละ citation เพื่อยืนยันข้อมูลและดูแหล่งที่มาต้นทางได้ พร้อมกับ synced connector ที่ดึงเนื้อหาขององค์กรเข้ามาวิเคราะห์ด้วย prompt ภาษาธรรมชาติโดยยังเคารพสิทธิ์การเข้าถึงเดิม",
+ y:"แก้ข้อกังวลอันดับหนึ่งของผู้เรียนสายบัญชีและการเงินคือ จะรู้ได้อย่างไรว่า AI ไม่มั่ว ควรทำเป็นเดโมหลักในคลาส Excel + AI",
+ l:[{t:"สรุปฟีเจอร์ Excel กรกฎาคม", u:"https://windowsreport.com/everything-new-in-excel-for-july-2026-citations-connectors-and-more/"}]},
+
+{id:"xl-pbi", cat:"excel", d:"2026-07-30", sev:"high", t:["feature"],
+ h:"Copilot ใน Excel วิเคราะห์บนข้อมูล Power BI ที่ผ่านธรรมาภิบาลได้",
+ w:"แนบรายงาน Power BI จาก work content selector แล้วให้ Copilot วิเคราะห์ผลงานและหาแนวโน้ม เท่ากับนำ business metric ที่เชื่อถือได้เข้ามาอยู่ในกริดของ Excel โดยตรง",
+ y:"เป็นสะพานเชื่อมหลักสูตร Excel กับ Power BI ที่ชัดที่สุดในรอบนี้ ควรทำเป็น Lab ร่วมระหว่างสองหลักสูตร",
+ l:[{t:"สรุปฟีเจอร์ Excel กรกฎาคม", u:"https://windowsreport.com/everything-new-in-excel-for-july-2026-citations-connectors-and-more/"}]},
+
+{id:"xl-brandkit", cat:"excel", d:"2026-07-30", sev:"mid", t:["feature"],
+ h:"Brand Kit skill จัดรูปแบบเวิร์กบุ๊กตาม CI ขององค์กรอัตโนมัติ",
+ w:"Copilot ดึงสี ฟอนต์ และโลโก้ที่อนุมัติแล้วจาก Microsoft 365 brand center มาใช้กับตารางและกราฟ ทำให้ทุกรายงานเป็นไปตามคู่มือแบรนด์ นอกจากนี้ Copilot ยังวิเคราะห์คอลัมน์ข้อความที่ไม่มีโครงสร้าง เช่น คำตอบแบบสอบถาม แล้วสร้างหมวดหรือแท็กให้แต่ละรายการได้",
+ y:"ตรงกับสิ่งที่ 9Expert ทำอยู่แล้วเรื่อง CI ใช้เป็นตัวอย่างสอนได้ดี และการจัดหมวดข้อความเป็นเนื้อหาใหม่สำหรับคลาสวิเคราะห์แบบสอบถาม",
+ l:[{t:"สรุปฟีเจอร์ Excel กรกฎาคม", u:"https://windowsreport.com/everything-new-in-excel-for-july-2026-citations-connectors-and-more/"}]},
+
+{id:"xl-autosave", cat:"excel", d:"2026-07-30", sev:"mid", t:["feature"],
+ h:"ไม่ต้องเปิด AutoSave ก็ใช้ Copilot ใน Excel ได้แล้ว",
+ w:"เดิม Excel บน Windows และ Mac บังคับให้เปิด AutoSave ก่อนจึงจะใช้ Copilot ได้ ตอนนี้ยกเลิกข้อบังคับนั้นแล้ว แม้ Excel จะยังเตือนให้เปิดอยู่ก็ตาม พร้อมกันนี้ GPT-5.6 และ Claude Opus 5 ใช้งานได้ใน Copilot ของ Excel",
+ y:"เป็นอุปสรรคอันดับต้น ๆ ในคลาสที่ผู้เรียนใช้ไฟล์บนเครื่องตัวเอง ตอนนี้หายไปแล้ว ทำให้ Lab ลื่นขึ้นมาก",
+ l:[{t:"สรุปฟีเจอร์ Excel กรกฎาคม", u:"https://windowsreport.com/everything-new-in-excel-for-july-2026-citations-connectors-and-more/"}]},
+
+/* ---------- PowerPoint ---------- */
+{id:"ppt-agent", cat:"powerpoint", d:"2026-07-30", sev:"high", t:["feature"],
+ h:"Agent Mode ใน PowerPoint สร้างสไลด์จากไฟล์ ประชุม และอีเมลของคุณ",
+ w:"เป็นการตั้งค่าใน Copilot ที่เปลี่ยน AI จากผู้ตอบคำถามเกี่ยวกับสไลด์ ไปเป็น agent ที่สร้างและแก้งานนำเสนอให้โดยตรง โดยอ้างอิงเนื้อหาขององค์กรผ่าน Work IQ ซึ่งเข้าใจบทบาท รูปแบบการสื่อสาร การตัดสินใจในอดีต และบริบทของโปรเจกต์",
+ y:"เป็นฟีเจอร์ที่ทำให้คลาส PowerPoint ต้องเปลี่ยนโจทย์จาก ทำสไลด์ให้สวย เป็น กำกับ AI ให้ทำสไลด์ที่ถูกต้อง ซึ่งเป็นทักษะคนละชุด",
+ l:[{t:"Agent Mode in PowerPoint", u:"https://thesignal.substack.com/p/agent-mode-in-powerpoint"},{t:"Computerworld", u:"https://www.computerworld.com/article/4163305/agent-mode-is-now-available-in-microsoft-word-excel-and-powerpoint.html"}]},
+
+/* ---------- Fabric ---------- */
+{id:"fab-july", cat:"fabric", d:"2026-07-31", sev:"high", t:["ga","preview"],
+ h:"Fabric กรกฎาคม 2026 ยกเครื่อง Spark, Lakehouse และ Real-Time Intelligence",
+ w:"Lakehouse Query Explorer ขึ้น GA ให้ query ข้อมูลได้ทันที, materialized lake views มี analytics และ insights แบบ GA พร้อม Event-Driven Refresh ในสถานะ Preview, ฝั่ง Spark มี Python UDF และ Scala UDF ที่เร็วขึ้นรวมถึงรองรับ complex data type ใน native execution engine, remote shuffle manager ช่วย scale down อย่างมีประสิทธิภาพในสถานะ Preview และการเข้ารหัสข้อมูล shuffle ด้วย customer-managed key ขึ้น GA พร้อม Fabric Runtime 2.0",
+ y:"หลักสูตร Fabric สาย Data Engineering ต้องอัปเดตทั้ง Runtime และ Lab ที่ใช้ Spark UDF",
+ l:[{t:"Fabric July 2026 Feature Summary", u:"https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Fabric-July-2026-Feature-Summary/ba-p/5325823"},{t:"สรุปโดย Talos", u:"https://talos.com.au/fabric-power-bi-jul-2026"}]},
+
+{id:"fab-health", cat:"fabric", d:"2026-07-31", sev:"mid", t:["feature"],
+ h:"ตรวจสุขภาพตาราง Lakehouse ด้วย stored procedure เดียว",
+ w:"sp_get_table_health_metrics เป็น T-SQL stored procedure ที่ชี้ปัญหา layout ที่พบบ่อย เช่น ไฟล์เล็กเกินไปและการกระจัดกระจายของข้อมูล ทำให้ optimize เชิงรุกได้และนำไปต่อกับ pipeline ได้ ส่วน query optimizer เพิ่ม usage-based resource estimation ที่แก้ทั้งการประเมินต่ำและสูงเกินไปโดยใช้จำนวนแถวจริงจากรอบก่อน",
+ y:"เป็นเนื้อหาที่จับต้องได้สำหรับคลาส Fabric Performance Tuning ซึ่งเดิมสอนยากเพราะไม่มีเครื่องมือชี้วัดชัด",
+ l:[{t:"Fabric July 2026 Feature Summary", u:"https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Fabric-July-2026-Feature-Summary/ba-p/5325823"}]},
+
+{id:"fab-skills", cat:"fabric", d:"2026-06-20", sev:"high", t:["feature"],
+ h:"Fabric Skills ให้ AI agent สร้างและแก้ Power BI report ได้โดยตรง",
+ w:"เป็นชุดเครื่องมือโอเพนซอร์สที่บอก AI assistant อย่าง GitHub Copilot CLI, VS Code Copilot, Claude Code, Cursor และ Windsurf ว่าต้องทำงานกับ Fabric อย่างไรให้ถูกต้อง ส่วน Power BI Report Authoring Agent Skills ทำให้ agent ออกแบบ สร้าง ตรวจสอบ และ publish รายงานได้ทั้งชุดจากคำอธิบายหรือภาพหน้าจอ",
+ y:"เป็นทิศทางที่จะเปลี่ยนอาชีพ BI developer มากที่สุดในรอบนี้ ควรทดลองในทีมก่อนแล้วออกแบบเป็นหลักสูตรใหม่",
+ l:[{t:"Fabric Skills สำหรับ Claude และ Copilot", u:"https://enterprisedna.co/resources/news/microsoft-fabric-skills-claude-github-copilot-power-bi-june-2026/"}]},
+
+/* ---------- SQL Server ---------- */
+{id:"sql-cu7", cat:"sqlserver", d:"2026-07-16", sev:"high", t:["security"],
+ h:"SQL Server 2025 CU7 และแพตช์ความปลอดภัยเดือนกรกฎาคม",
+ w:"แพตช์ความปลอดภัย KB5102333 และ KB5101346 ออกวันที่ 14 ก.ค. 2026 ปิดช่องโหว่ยกระดับสิทธิ์ CVE-2026-55002 จากนั้น Cumulative Update 7 ออกวันที่ 16 ก.ค. 2026 เป็นบิลด์ 17.0.4065.4 ซึ่งรวมการแก้ไข 10 รายการหลังจาก CU6",
+ y:"เครื่องที่ใช้สอนและเครื่อง Lab ต้องอัปเดต เพราะเป็นช่องโหว่ยกระดับสิทธิ์ที่ผู้เรียนมีสิทธิ์เข้าถึงระบบอยู่แล้ว",
+ l:[{t:"KB5102333 (GDR)", u:"https://support.microsoft.com/en-us/servicing/sql/sql-server-2025/general-distribution-release/kb5102333-july"},{t:"CU7 KB5096981", u:"https://support.microsoft.com/en-us/servicing/sql/sql-server-2025/cumulative-update/kb5096981-cu7"},{t:"ตารางบิลด์ทั้งหมด", u:"https://sqlserverupdates.com/sql-server-2025-updates/"}]},
+
+{id:"sql-msdasql", cat:"sqlserver", d:"2026-07-16", sev:"mid", t:["eol"],
+ h:"ปัญหาที่ทราบแล้ว linked server ผ่าน MSDASQL อาจล้มเหลว",
+ w:"คิวรี linked server ที่ใช้ provider MSDASQL คือ OLE DB Provider for ODBC Drivers และระบุ provider string อาจล้มเหลว เพราะ Database Engine เพิ่มการตรวจสอบการเชื่อมต่อที่เข้มขึ้น จนปฏิเสธการเชื่อมต่อของ linked server บางรูปแบบ",
+ y:"ถ้า Lab ของหลักสูตร SQL Server มีตัวอย่าง linked server แบบนี้ ต้องทดสอบใหม่ก่อนคลาสถัดไป",
+ l:[{t:"CU7 KB5096981", u:"https://support.microsoft.com/en-us/servicing/sql/sql-server-2025/cumulative-update/kb5096981-cu7"}]},
+
+{id:"sql-vector", cat:"sqlserver", d:"2026-08-12", sev:"mid", t:["feature","preview"],
+ h:"สถานะฟีเจอร์ vector ใน SQL Server 2025 ยังผสมกันอยู่",
+ w:"ชนิดข้อมูล VECTOR และฟังก์ชันอย่าง VECTOR_DISTANCE ที่รองรับ cosine, Euclidean และ dot product ขึ้น GA แล้วพร้อมใช้ในงาน production ส่วน vector index และ half-precision vector ยังติดสถานะ preview อยู่ ทั้งนี้ SQL Server 2025 ขึ้น GA ตั้งแต่ 18 พ.ย. 2025",
+ y:"ต้องระบุสถานะให้ชัดในคลาส เพราะลูกค้ามักเข้าใจว่าฟีเจอร์ AI ทั้งชุดพร้อมใช้ production แล้ว ซึ่งยังไม่ใช่",
+ l:[{t:"Vector Search & Vector Index", u:"https://learn.microsoft.com/en-us/sql/sql-server/ai/vectors?view=sql-server-ver17"},{t:"Azure SQL Dev Corner", u:"https://devblogs.microsoft.com/azure-sql/sql-server-2025-embraces-vectors-setting-the-foundation-for-empowering-your-data-with-ai/"}]},
+
+/* ---------- .NET ---------- */
+{id:"net11p6", cat:"dotnet", d:"2026-07-14", sev:"mid", t:["preview"],
+ h:".NET 11 Preview 6 ปล่อย C# unions ออกจากสถานะ preview",
+ w:"ใช้ union ได้โดยไม่ต้องเปิดแฟล็ก preview อีกต่อไป พร้อมตั้ง OpenAPI 3.2 เป็นค่าเริ่มต้น และ MAUI ย้ายมาใช้ CoreCLR โดยแอปมือถือจะใช้ CoreCLR อย่างเดียวนับจากนี้ นอกจากนี้ยังมี Microsoft Agent Framework ที่รวม Semantic Kernel กับ AutoGen เข้าด้วยกัน รองรับหลายรูปแบบเวิร์กโฟลว์และโปรโตคอล AG-UI สำหรับการโต้ตอบระหว่างคนกับ agent",
+ y:"C# unions เป็นการเปลี่ยนภาษาระดับที่ต้องเพิ่มบทใหม่ ส่วน Agent Framework เปิดโอกาสทำหลักสูตร .NET สาย AI Agent",
+ l:[{t:"สรุป .NET 11 Preview 6", u:"https://www.ntcompatible.com/story/net-11-preview-6-lands-july-security-patches-unions-and-the-november-10-deadline/"},{t:"เปรียบเทียบ .NET 10 กับ 11", u:"https://www.gapvelocity.ai/blog/dotnet-10-vs-dotnet-11"}]},
+
+{id:"net-patch", cat:"dotnet", d:"2026-07-14", sev:"high", t:["security"],
+ h:"แพตช์ .NET 8.0.29, 9.0.18 และ 10.0.10 ปิดช่องโหว่ 17 รายการ",
+ w:"ออกวันที่ 14 ก.ค. 2026 เป็น servicing update ที่ปิดช่องโหว่ระดับวิกฤต 17 รายการ ทั้งนี้ .NET 10 ยังเป็นเส้นทาง LTS ที่แนะนำสำหรับ production โดยรองรับถึงเดือนพฤศจิกายน 2028 พร้อมการปรับปรุง JIT และ post-quantum cryptography",
+ y:"เครื่อง Lab ของหลักสูตร .NET ต้องอัปเดต SDK ให้ตรงรุ่นก่อนเปิดคลาส",
+ l:[{t:"ดาวน์โหลด .NET 10", u:"https://dotnet.microsoft.com/en-us/download/dotnet/10.0"},{t:"นโยบายการสนับสนุน", u:"https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core"}]},
+
+{id:"net11-ga", cat:"dotnet", d:"2026-11-10", sev:"mid", t:["eol"],
+ h:"กำหนดออก .NET 11 ตัวจริงคือ 10 พฤศจิกายน 2026",
+ w:"เป็นเส้นตายที่ทีมพัฒนาต้องวางแผนอัปเกรด โดย .NET 10 ยังเป็น LTS ที่รองรับถึงพฤศจิกายน 2028 จึงเลือกได้ว่าจะขึ้น .NET 11 ทันทีหรือรอรอบ LTS ถัดไป",
+ y:"ควรวางแผนอัปเดตเนื้อหาหลักสูตร .NET ล่วงหน้าตั้งแต่เดือนกันยายน เพื่อให้พร้อมสอนทันหลังวันเปิดตัว",
+ l:[{t:"Release notes .NET", u:"https://github.com/dotnet/core/blob/main/release-notes/10.0/README.md"}]},
+
+/* ---------- Python / ML ---------- */
+{id:"py315", cat:"python", d:"2026-10-01", sev:"high", t:["eol","feature"],
+ h:"Python 3.15 กำหนดออกตัวจริง 1 ตุลาคม 2026",
+ w:"ผ่าน feature freeze และเข้าสู่ beta ตั้งแต่ 7 พ.ค. 2026 ตอนนี้อยู่ในช่วง release candidate ของขึ้นสำคัญคือ stable ABI สำหรับ free-threaded CPython, lazy imports ที่ทำให้เริ่มโปรแกรมเร็วขึ้น, sampling profiler ที่แทบไม่มี overhead ตาม PEP 799, ใช้ UTF-8 เป็นค่าเริ่มต้น, PEP 798 ที่ให้ใช้ * และ ** ใน comprehension และ JIT ที่เร็วขึ้นราว 8–9% บน x86-64 Linux กับ 12–13% บน AArch64 macOS",
+ y:"เป็นรุ่นที่มีของใหม่เยอะพอจะทำเป็นหัวข้อ What's New แยกได้ ควรเตรียมสไลด์ตั้งแต่เดือนกันยายนเพื่อสอนได้ทันตุลาคม",
+ l:[{t:"PEP 790 Release Schedule", u:"https://peps.python.org/pep-0790/"},{t:"สถานะเวอร์ชัน Python", u:"https://devguide.python.org/versions/"},{t:"The Register: feature freeze", u:"https://www.theregister.com/devops/2026/05/11/feature-freeze-for-python-315-as-first-beta-released/5237934"}]},
+
+{id:"pandas3", cat:"python", d:"2026-01-21", sev:"high", t:["feature"],
+ h:"pandas 3.0 เปลี่ยนค่าเริ่มต้นเป็น PyArrow strings และ copy-on-write",
+ w:"เลิกใช้ชนิดข้อมูล NumPy object แบบเดิมและหันไปใช้ Apache Arrow เป็น backend พร้อมนำ copy-on-write มาเป็นค่าเริ่มต้น และเพิ่ม API แบบ expression ผ่าน pd.col() ที่เขียนคล้าย Polars",
+ y:"โค้ดตัวอย่างในหลักสูตร Python for Data Analysis จำนวนมากจะมีพฤติกรรมต่างไปจากเดิม โดยเฉพาะส่วนที่พึ่งการแก้ไขข้อมูลผ่าน view ต้องไล่ทดสอบใหม่ทั้งชุด",
+ l:[{t:"pandas บน PyPI", u:"https://pypi.org/project/pandas/"},{t:"บทวิเคราะห์ ecosystem 2026", u:"https://dev.to/dataformathub/python-data-processing-2026-deep-dive-into-pandas-polars-and-duckdb-2c1"}]},
+
+{id:"sklearn", cat:"python", d:"2026-06-02", sev:"mid", t:["feature"],
+ h:"scikit-learn 1.9.0 และการรัน GPU ผ่าน Array API",
+ w:"เวอร์ชัน 1.9.0 ออกวันที่ 2 มิ.ย. 2026 รองรับ Python หลายรุ่นรวมถึง 3.14 ต่อยอดจาก 1.8 ที่เพิ่ม native Array API ทำให้คำนวณบน GPU ได้โดยรับ array ของ PyTorch และ CuPy ตรง ๆ ฝั่ง Extension for Scikit-learn ออกรุ่น 2026.0.0 ซึ่งถอดของที่ deprecated ออกหลายรายการ",
+ y:"เปิดทางสอน Machine Learning บน GPU โดยไม่ต้องเปลี่ยนไปเขียน deep learning framework ซึ่งเป็นจุดที่ผู้เรียนสายวิเคราะห์ข้อมูลติดมานาน",
+ l:[{t:"scikit-learn Releases", u:"https://github.com/scikit-learn/scikit-learn/releases"},{t:"scikit-learn บน PyPI", u:"https://pypi.org/project/scikit-learn/"}]},
+
+{id:"polars", cat:"python", d:"2026-08-01", sev:"mid", t:["research"],
+ h:"Polars และ DuckDB กินส่วนแบ่งงานประมวลผลข้อมูลขนาดใหญ่",
+ w:"เบนช์มาร์กปี 2026 ชี้ว่า Polars เร็วกว่า pandas ราว 5 ถึง 30 เท่าในงานส่วนใหญ่ ขณะที่ pandas ยังชนะในงานชุดข้อมูลเล็กแบบโต้ตอบ งานที่ต้องส่งต่อให้ scikit-learn หรือ matplotlib และงานที่เน้นข้อความ แนวทางที่ได้ผลคือใช้ DuckDB เตรียมข้อมูลด้วย SQL ใช้ Polars ในขั้นกลางที่ต้องการความเร็ว แล้วส่งกลับมา pandas ตอนวิเคราะห์และสร้างโมเดล",
+ y:"ควรเพิ่มบทเลือกเครื่องมือให้เหมาะกับงาน แทนการสอน pandas อย่างเดียว เป็นจุดขายที่ทำให้หลักสูตรดูทันสมัย",
+ l:[{t:"เปรียบเทียบ Polars กับ pandas", u:"https://www.danilchenko.dev/posts/polars-vs-pandas/"},{t:"คู่มือเชิงปฏิบัติ", u:"https://pythondatabench.com/article/beyond-pandas-practical-guide-polars-duckdb-python-data-science"}]},
+
+/* ---------- Canva ---------- */
+{id:"canva-july", cat:"canva", d:"2026-07-31", sev:"mid", t:["feature"],
+ h:"Canva กรกฎาคม 2026 เน้น Style Match และการคุมแบรนด์",
+ w:"Style Match เปลี่ยนภาพถ่ายให้เป็นกราฟิกที่ตรงกับแบรนด์ได้ทันที, Brand Kits มี workflow อนุมัติที่ฉลาดขึ้นและเก็บวิดีโอของแบรนด์ได้, AI Post Writer สร้างแคปชันโซเชียลจากงานออกแบบโดยตรง, publish brand template ได้ในคลิกเดียว, แนบภาพในคอมเมนต์เพื่อให้ฟีดแบ็กชัดขึ้น, ปรับ presenter notes, เชื่อมกับ CI HUB และเว็บไซต์รองรับนามสกุลโดเมนใหม่พร้อมตั้ง DNS อัตโนมัติ",
+ y:"Brand Kit และ Style Match ตรงกับสิ่งที่ 9Expert สอนเรื่อง CI พอดี ใช้เป็นเดโมเปรียบเทียบกับ Brand Kit ของ Microsoft 365 ได้",
+ l:[{t:"What's New in Canva July 2026", u:"https://www.canva.com/design-school/resources/whats-new-canva-july26"}]},
+
+{id:"canva-ai2", cat:"canva", d:"2026-04-16", sev:"low", t:["feature"],
+ h:"พื้นฐานที่อัปเดตกรกฎาคมต่อยอดมาจาก Canva AI 2.0",
+ w:"Canva AI 2.0 มาพร้อมโมเดลที่เร็วขึ้นและอินเทอร์เฟซแบบสนทนา รวม 9 ความสามารถที่ AI ลงมือแทนผู้ใช้ได้ ทั้งจัด layout เลือกฟอนต์ และเลือกสี ส่วน Magic Studio รวม Magic Design, Dream Lab, Magic Write, Canva Sheets และ Magic Charts เข้าด้วยกันแบบรู้จักแบรนด์ โดยปีนี้เพิ่ม style transfer ที่อัปโหลดภาพอ้างอิงแล้วให้ Dream Lab สร้างภาพใหม่ตามสไตล์นั้น",
+ y:"เป็นบริบทที่ต้องรู้ก่อนสอนฟีเจอร์เดือนกรกฎาคม เพราะหลายอย่างต่อยอดจากชุดนี้",
+ l:[{t:"Forbes: Canva AI 2.0", u:"https://www.forbes.com/sites/marksparrow/2026/04/16/canva-ai-20-launches-with-new-features-and-conversational-ai/"}]},
+
+/* ---------- Manus ---------- */
+{id:"manus", cat:"manus", d:"2026-05-30", sev:"low", t:["feature"],
+ h:"Manus ยังเดินหน้าต่อหลังดีลกับ Meta ถูกระงับ",
+ w:"หน่วยงานกำกับดูแลของจีนระงับแผนที่ Meta จะซื้อ Manus เมื่อเดือนเมษายน 2026 บริษัทจึงยังเป็นอิสระและปล่อยอัปเดตต่อ ทั้ง Scheduled Tasks 2.0 และ connector ใหม่ในเดือนพฤษภาคม ก่อนหน้านี้รุ่น 1.6 เพิ่ม Chat Mode ที่เร็วขึ้น, Wide Research ที่แตก sub-agent ทำงานขนานข้ามหลายแหล่ง และแบ่งระดับโมเดลเป็น Lite, ปกติ และ Max ส่วนแอปเดสก์ท็อปเดือนมีนาคมมีฟีเจอร์ My Computer ที่ให้ agent รันคำสั่งเทอร์มินัล อ่านไฟล์ และใช้เครื่องมือที่ติดตั้งไว้",
+ y:"เป็นตัวเทียบที่ดีกับ Claude Cowork ในคลาสเปรียบเทียบ AI agent ควรติดตามแต่ยังไม่จำเป็นต้องเปิดเป็นหลักสูตรแยก",
+ l:[{t:"สถานะ Manus ปี 2026", u:"https://codersera.com/blog/manus-ai-2026-status-meta-block-desktop-app/"},{t:"Changelog ฉบับเต็ม", u:"https://manusmate.ai/manus-ai-news"}]},
+
+/* ---------- Adjacent ---------- */
+{id:"mcp-spec", cat:"adjacent", d:"2026-07-28", sev:"high", t:["feature"],
+ h:"MCP สเปกใหม่ 2026-07-28 เปลี่ยนเป็นโปรโตคอลแบบ stateless",
+ w:"เปลี่ยนจากโปรโตคอลสองทางที่มี state ไปเป็น request และ response แบบ stateless ทำให้ scale แนวนอนได้ทันทีและใช้การ route แบบ HTTP มาตรฐาน เซิร์ฟเวอร์ที่เคยต้องใช้ sticky session และ shared session store ตอนนี้วางหลัง round-robin load balancer ธรรมดาได้ พร้อม Multi Round-Trip Requests, header-based routing, ผลลัพธ์ list ที่ cache ได้, การรัดกุมเรื่อง authorization, กรอบ extensions ที่เป็นทางการโดยมี Tasks จาก AWS เป็นตัวแรก, MCP Apps และนโยบาย deprecation",
+ y:"MCP กลายเป็นมาตรฐานกลางที่ทุกแพลตฟอร์มรองรับ ทั้ง ChatGPT, Claude, Gemini, Microsoft Copilot, VS Code และ Cursor ควรมีหลักสูตร MCP ของตัวเองได้แล้ว",
+ l:[{t:"ประกาศสเปก 2026-07-28", u:"https://blog.modelcontextprotocol.io/posts/2026-07-28/"},{t:"MCP Roadmap 2026", u:"https://tedt.org/MCPs-2026-Roadmap/"}]},
+
+{id:"agent365", cat:"adjacent", d:"2026-05-01", sev:"mid", t:["ga","pricing"],
+ h:"Microsoft Agent 365 เป็นชั้นควบคุม AI agent ขององค์กร",
+ w:"ขึ้น GA เมื่อ 1 พ.ค. 2026 ใช้ค้นหา สังเกตการณ์ กำกับ และรักษาความปลอดภัยให้ agent ทั้งของ Microsoft และของค่ายอื่น ครอบคลุมทั้ง agent ที่รันบนเครื่อง บน SaaS และบนคลาวด์ โดย Defender กับ Intune บล็อก agent ที่ไม่ได้รับการจัดการบนเครื่อง Windows ได้ และ registry sync เชื่อมกับ AWS Bedrock กับ Google Cloud เพื่อทำ inventory และ lifecycle พื้นฐาน ราคาอยู่ที่ 15 ดอลลาร์ต่อผู้ใช้ต่อเดือน หรือรวมอยู่ใน Microsoft 365 E7",
+ y:"เป็นหัวข้อที่ผู้บริหารและฝ่าย IT ถามมากขึ้นเรื่อย ๆ ควรทำเป็นหลักสูตรครึ่งวันเรื่อง AI Agent Governance",
+ l:[{t:"Microsoft Security Blog", u:"https://www.microsoft.com/en-us/security/blog/2026/05/01/microsoft-agent-365-now-generally-available-expands-capabilities-and-integrations/"},{t:"บทวิเคราะห์ Forbes", u:"https://www.forbes.com/sites/janakirammsv/2026/06/09/microsoft-makes-governance-the-gate-for-enterprise-ai-agents/"}]},
+
+{id:"ghcopilot", cat:"adjacent", d:"2026-08-07", sev:"mid", t:["feature","eol"],
+ h:"GitHub Copilot เพิ่มฟีดแบ็กระดับ element และ side chat",
+ w:"เบราว์เซอร์ในตัวรองรับการเลือก element บนหน้าเว็บแล้วแนบคอมเมนต์ส่งให้ agent ได้อย่างแม่นยำ โดยใส่หมายเหตุหลายจุดก่อนส่งได้, dictation ใช้โมเดลหลายภาษาแบบ on-device ที่เก็บเสียงไว้ในเครื่อง และพิมพ์ /btw เพื่อเปิด side chat ถามคำถามแทรกโดยไม่ขัดจังหวะงานที่ agent ทำอยู่ ฝั่งโมเดลเริ่มทยอยเปิด Kimi K3 ตั้งแต่ 6 ส.ค. และจะเลิกใช้โมเดลหลายตัวในทุกประสบการณ์ของ Copilot ตั้งแต่ 1 ก.ย. 2026",
+ y:"ถ้าหลักสูตร GitHub Copilot ยังเดโมด้วยโมเดลที่จะถูกถอด ต้องเปลี่ยนก่อนต้นเดือนกันยายน",
+ l:[{t:"GitHub Changelog", u:"https://github.blog/changelog/2026-08-07-github-copilot-weekly-releases-august-3/"},{t:"ประกาศ deprecation", u:"https://github.blog/changelog/2026-07-31-upcoming-august-2026-model-deprecations-in-github-copilot/"}]},
+
+{id:"vs-agent", cat:"adjacent", d:"2026-07-30", sev:"low", t:["preview"],
+ h:"Visual Studio อัปเดตกรกฎาคม เพิ่ม Agent แบบ preview",
+ w:"Copilot Chat มีตัวเลือก Agent (Preview) ใน agent picker ซึ่งสร้างบน GitHub Copilot SDK ตัวเดียวกับที่ขับเคลื่อน GitHub Copilot CLI ให้คำตอบสั้นและอ่านง่ายขึ้น พร้อม skill สำเร็จรูปสำหรับ .NET และ Azure, custom instruction ระดับองค์กร, บริบทของ Git branch ในแชท และตัวเลือกค้นหา C++ build tools",
+ y:"เป็นเนื้อหาเสริมสำหรับหลักสูตร .NET ที่ผู้เรียนใช้ Visual Studio เป็นหลัก",
+ l:[{t:"Visual Studio Blog", u:"https://devblogs.microsoft.com/visualstudio/visual-studio-july-update-meet-the-new-agent-powered-by-copilot-sdk/"},{t:"GitHub Changelog", u:"https://github.blog/changelog/2026-07-30-github-copilot-in-visual-studio-july-update/"}]}
+];
+
+const DEADLINES = [
+  ["9 ส.ค. 2026","Atlas ของ OpenAI หยุดทำงาน","ถอดออกจากสไลด์และเอกสารประกอบทุกฉบับ"],
+  ["26 ส.ค. 2026","o3 ถูกถอดออกจาก ChatGPT","เปลี่ยนเดโมที่ยังเลือก o3 ไปใช้ GPT-5.6 Terra หรือ Sol"],
+  ["30 ส.ค. 2026","DALL·E GPT ตัวทางการปิดให้บริการ","ย้ายเนื้อหาสร้างภาพไปใช้ ChatGPT Images และดาวน์โหลดภาพเก่าเก็บไว้"],
+  ["31 ส.ค. 2026","ราคาโปรโมชัน Claude Sonnet 5 สิ้นสุด","อัปเดตไฟล์คำนวณต้นทุนเป็น $3/$15 ตั้งแต่ 1 ก.ย."],
+  ["1 ก.ย. 2026","GitHub Copilot เลิกใช้โมเดลหลายตัว","ตรวจสอบว่าโมเดลที่ใช้ในเดโมยังอยู่หรือไม่"],
+  ["1 ต.ค. 2026","Python 3.15 ออกตัวจริง","เตรียมสไลด์ What's New ให้เสร็จภายในกันยายน"],
+  ["1 พ.ย. 2026","AI Builder credits ที่แถมมากับไลเซนส์ถูกถอด","แจ้งลูกค้าองค์กรและเตรียมเอกสารเรื่อง Copilot Credits"],
+  ["10 พ.ย. 2026",".NET 11 ออกตัวจริง","วางแผนอัปเดตหลักสูตร .NET ตั้งแต่กันยายน"]
+];
+
+/* ================= state ================= */
+const LS_KEY = "9e-techradar-2026-08";
+let track = {};
+try { track = JSON.parse(localStorage.getItem(LS_KEY) || "{}"); } catch(e){ track = {}; }
+const save = () => { try { localStorage.setItem(LS_KEY, JSON.stringify(track)); } catch(e){} };
+
+const filters = { cat:new Set(), sev:new Set(), type:new Set(), status:new Set(), q:"" };
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const initials = k => ({claude:"CL",claudecode:"CC",chatgpt:"GP",gemini:"GE",powerbi:"BI",powerapps:"PA",
+  powerautomate:"FL",copilotstudio:"CS",m365copilot:"M3",excel:"XL",powerpoint:"PP",fabric:"FB",
+  sqlserver:"SQ",dotnet:".N",python:"PY",canva:"CV",manus:"MA",adjacent:"++",gartner:"GA"}[k] || "··");
+const thDate = iso => {
+  const M=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+  const [y,m,d] = iso.split("-").map(Number);
+  return `${d} ${M[m-1]} ${y}`;
+};
+const statusOf = id => (track[id] && track[id].s) || STATUSES[0];
+
+/* ================= build chips ================= */
+function chipRow(rowId, entries, key){
+  const row = document.getElementById(rowId);
+  entries.forEach(([val,label,count])=>{
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed","false");
+    b.innerHTML = esc(label) + (count!==undefined ? ` <span class="c">${count}</span>` : "");
+    b.addEventListener("click", ()=>{
+      const on = b.getAttribute("aria-pressed") === "true";
+      b.setAttribute("aria-pressed", on ? "false" : "true");
+      on ? filters[key].delete(val) : filters[key].add(val);
+      render();
+    });
+    row.appendChild(b);
+  });
+}
+
+const countBy = (fn) => ITEMS.reduce((a,i)=>{ const k=fn(i); (Array.isArray(k)?k:[k]).forEach(x=>a[x]=(a[x]||0)+1); return a; },{});
+const catCounts = countBy(i=>i.cat);
+const sevCounts = countBy(i=>i.sev);
+const typeCounts = countBy(i=>i.t);
+
+chipRow("catRow", Object.keys(CATS).filter(k=>catCounts[k]).map(k=>[k,CATS[k].n,catCounts[k]]), "cat");
+chipRow("sevRow", ["high","mid","low"].filter(k=>sevCounts[k]).map(k=>[k,SEV[k].n,sevCounts[k]]), "sev");
+chipRow("typeRow", Object.keys(TYPES).filter(k=>typeCounts[k]).map(k=>[k,TYPES[k].n,typeCounts[k]]), "type");
+chipRow("statusRow", STATUSES.map(s=>[s,s]), "status");
+
+/* ================= KPI ================= */
+function renderKpis(){
+  const hi = ITEMS.filter(i=>i.sev==="high").length;
+  const eol = ITEMS.filter(i=>i.t.includes("eol")).length;
+  const cats = new Set(ITEMS.map(i=>i.cat)).size;
+  const models = ITEMS.filter(i=>i.t.includes("model")).length;
+  const html = [
+    [ITEMS.length,"รายการที่รวบรวม",""],
+    [hi,"ผลกระทบระดับสูง","hot"],
+    [models,"โมเดล AI ที่เปลี่ยนแปลง",""],
+    [eol,"เส้นตาย / เลิกใช้",""],
+    [cats,"หมวดเทคโนโลยี",""]
+  ].map(([n,l,c])=>`<div class="kpi ${c}"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+  document.getElementById("kpis").innerHTML = html;
+  document.getElementById("metaCount").textContent = ITEMS.length + " รายการ";
+}
+
+/* ================= card ================= */
+function card(i){
+  const cat = CATS[i.cat];
+  const st = statusOf(i.id);
+  const note = (track[i.id] && track[i.id].n) || "";
+  const done = st === "ปรับหลักสูตรแล้ว" || st === "ไม่เกี่ยวข้อง";
+  return `
+  <article class="card${done?" done":""}" data-id="${i.id}">
+    <div class="card-top">
+      <div class="avatar" style="background:${cat.c}">${initials(i.cat)}</div>
+      <div>
+        <div class="card-cat">${esc(cat.n)}</div>
+        <div class="card-date">${thDate(i.d)}</div>
+      </div>
+      <span class="sev ${i.sev}">${SEV[i.sev].n}</span>
+    </div>
+    <div class="card-body">
+      <h3>${esc(i.h)}</h3>
+      <p class="what">${esc(i.w)}</p>
+      <div class="why"><b>ทำไม 9Expert ต้องสนใจ</b>${esc(i.y)}</div>
+      <div class="tags">${i.t.map(t=>`<span class="tag${t==="eol"?" eol":""}">${TYPES[t].n}</span>`).join("")}</div>
+      <div class="links">${i.l.map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`).join("")}</div>
+    </div>
+    <div class="track">
+      <label for="s-${i.id}">สถานะ</label>
+      <select id="s-${i.id}" data-role="status">${STATUSES.map(s=>`<option${s===st?" selected":""}>${s}</option>`).join("")}</select>
+      <input type="text" data-role="note" value="${esc(note)}" placeholder="โน้ตของผู้รับผิดชอบ…" aria-label="โน้ตสำหรับ ${esc(i.h)}">
+    </div>
+  </article>`;
+}
+
+/* ================= render ================= */
+const SEV_RANK = {high:0, mid:1, low:2};
+function render(){
+  const q = filters.q.trim().toLowerCase();
+  let list = ITEMS.filter(i=>{
+    if(filters.cat.size && !filters.cat.has(i.cat)) return false;
+    if(filters.sev.size && !filters.sev.has(i.sev)) return false;
+    if(filters.type.size && !i.t.some(t=>filters.type.has(t))) return false;
+    if(filters.status.size && !filters.status.has(statusOf(i.id))) return false;
+    if(q){
+      const hay = (i.h + " " + i.w + " " + i.y + " " + CATS[i.cat].n + " " + i.t.map(t=>TYPES[t].n).join(" ")).toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const sort = document.getElementById("sortBy").value;
+  list.sort((a,b)=>{
+    if(sort==="date") return b.d.localeCompare(a.d);
+    if(sort==="cat"){
+      const ka=Object.keys(CATS).indexOf(a.cat), kb=Object.keys(CATS).indexOf(b.cat);
+      return ka-kb || SEV_RANK[a.sev]-SEV_RANK[b.sev];
+    }
+    return SEV_RANK[a.sev]-SEV_RANK[b.sev] || b.d.localeCompare(a.d);
+  });
+
+  document.getElementById("grid").innerHTML = list.map(card).join("");
+  document.getElementById("empty").hidden = list.length > 0;
+  document.getElementById("shown").textContent = list.length;
+  document.getElementById("total").textContent = ITEMS.length;
+
+  const handled = ITEMS.filter(i=>statusOf(i.id) !== STATUSES[0]).length;
+  const pct = Math.round(handled / ITEMS.length * 100);
+  document.getElementById("progBar").style.width = pct + "%";
+  document.getElementById("progText").textContent = pct + "%";
+}
+
+/* ================= events ================= */
+document.getElementById("grid").addEventListener("change", e=>{
+  const t = e.target, art = t.closest(".card"); if(!art) return;
+  const id = art.dataset.id;
+  track[id] = track[id] || {};
+  if(t.dataset.role === "status"){ track[id].s = t.value; save(); render(); }
+  if(t.dataset.role === "note"){ track[id].n = t.value; save(); }
+});
+document.getElementById("grid").addEventListener("input", e=>{
+  if(e.target.dataset.role !== "note") return;
+  const id = e.target.closest(".card").dataset.id;
+  track[id] = track[id] || {}; track[id].n = e.target.value; save();
+});
+
+let qt;
+document.getElementById("q").addEventListener("input", e=>{
+  clearTimeout(qt); qt = setTimeout(()=>{ filters.q = e.target.value; render(); }, 140);
+});
+document.getElementById("sortBy").addEventListener("change", render);
+document.getElementById("resetBtn").addEventListener("click", ()=>{
+  ["cat","sev","type","status"].forEach(k=>filters[k].clear());
+  filters.q = ""; document.getElementById("q").value = "";
+  document.querySelectorAll('.chip[aria-pressed="true"]').forEach(c=>c.setAttribute("aria-pressed","false"));
+  render();
+});
+
+document.getElementById("themeBtn").addEventListener("click", ()=>{
+  const cur = document.documentElement.getAttribute("data-theme");
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const now = cur ? cur : (prefersDark ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", now === "dark" ? "light" : "dark");
+});
+document.getElementById("printBtn").addEventListener("click", ()=>window.print());
+
+document.getElementById("exportBtn").addEventListener("click", ()=>{
+  const rows = [["รหัส","หมวด","วันที่","ผลกระทบ","ประเภท","หัวข้อ","สถานะ","โน้ต","ลิงก์หลัก"]];
+  ITEMS.forEach(i=>rows.push([
+    i.id, CATS[i.cat].n, i.d, SEV[i.sev].n, i.t.map(t=>TYPES[t].n).join(" / "),
+    i.h, statusOf(i.id), (track[i.id]&&track[i.id].n)||"", i.l[0] ? i.l[0].u : ""
+  ]));
+  const csv = "﻿" + rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8"}));
+  a.download = "9expert-tech-radar-2026-08.csv";
+  a.click(); URL.revokeObjectURL(a.href);
+});
+
+/* ================= deadlines ================= */
+document.getElementById("deadlineBody").innerHTML = DEADLINES
+  .map(([d,w,a])=>`<tr><td>${esc(d)}</td><td><strong>${esc(w)}</strong></td><td>${esc(a)}</td></tr>`).join("");
+
+renderKpis();
+render();
+</script>
